@@ -3276,9 +3276,6 @@ msgstr "Zgjidhni cilat artikuj validimi për faqe duhet të kontrollojnë rishik
 msgid "Choose your AI provider"
 msgstr "Zgjidhni ofruesin tuaj të IA-së"
 
-msgid "Choose your assistant"
-msgstr "Zgjidhni asistentin tuaj"
-
 msgid "Ciências da Natureza - Ensino Fundamental"
 msgstr "Ciências da Natureza - Ensino Fundamental"
 
@@ -4615,6 +4612,9 @@ msgstr "Lëshoni një .zip të eksportuar nga ADT Studio."
 
 msgid "Drop a part <0>.zip</0> here, or browse"
 msgstr "Lëshoni një pjesë <0>.zip</0> këtu, ose shfletoni"
+
+msgid "Drop a PDF and I'll read it. Together we pick the best settings for this book."
+msgstr "Lëshoni një PDF dhe unë e lexoj. Së bashku zgjedhim cilësimet më të mira për këtë libër."
 
 msgid "Drop a ZIP archive here"
 msgstr "Lëshoni një arkiv ZIP këtu"
@@ -6794,9 +6794,6 @@ msgstr "Nuk u ekzekutua këtu. Hapni librin dhe ekzekutojeni nga faqja e tij."
 
 msgid "It has an interactive activity."
 msgstr "Ka një aktivitet interaktiv."
-
-msgid "It helps the same way whichever you pick."
-msgstr "Ndihmon njësoj, cilindo që të zgjidhni."
 
 msgid "It is mostly text, like an article or a report."
 msgstr "Është kryesisht tekst, si një artikull ose raport."

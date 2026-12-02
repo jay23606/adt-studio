@@ -9,15 +9,15 @@ import { Orb } from "./Orb"
 /**
  * Pick the assistant: a grid of the characters (and the calm light), each a radio button, so the
  * arrow keys move between them. Saved on this machine; every Add Book screen follows at once.
- * `compact` for the top bar's popover, roomy for Settings.
+ * Settings → Appearance only.
  */
-export function AssistantPicker({ compact = false, label }: { compact?: boolean; label: string }) {
+export function AssistantPicker({ label }: { label: string }) {
   const { i18n } = useLingui()
   const [prefs, setPrefs] = useAssistantPrefs()
   const name = useId()
-  const art = compact ? 52 : 76
+  const art = 64
   return (
-    <div role="radiogroup" aria-label={label} className={cn("grid", compact ? "grid-cols-3 gap-1.5" : "grid-cols-3 gap-3 sm:grid-cols-5")}>
+    <div role="radiogroup" aria-label={label} className="grid grid-cols-3 gap-2.5">
       {ASSISTANT_OPTIONS.map((option) => {
         const selected = prefs.assistant === option.id
         const look = i18n._(option.look)
@@ -27,7 +27,7 @@ export function AssistantPicker({ compact = false, label }: { compact?: boolean;
             title={look}
             className={cn(
               "group relative flex cursor-pointer flex-col items-center gap-1 rounded-xl bg-card text-center transition-[box-shadow,transform] duration-200",
-              compact ? "px-1 pb-1.5 pt-2" : "px-2 pb-2.5 pt-3",
+              "px-2 pb-2 pt-2.5",
               "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/60",
               "motion-safe:hover:-translate-y-0.5",
               selected
@@ -51,7 +51,7 @@ export function AssistantPicker({ compact = false, label }: { compact?: boolean;
                 <img src={assistantArt(option.id, "avatar")} alt="" draggable={false} className="size-full object-contain" />
               )}
             </span>
-            <span className={cn("max-w-full truncate font-semibold", compact ? "text-[12px]" : "text-[13px]", selected ? "text-brand-700" : "text-foreground")}>
+            <span className={cn("max-w-full truncate text-[13px] font-semibold", selected ? "text-brand-700" : "text-foreground")}>
               {i18n._(option.label)}
             </span>
             {selected && (

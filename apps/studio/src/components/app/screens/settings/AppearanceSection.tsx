@@ -8,6 +8,7 @@ import { THEME_OPTIONS, type ThemeMode, type ThemeOption } from "./options"
 import { readThemeMode, setThemeMode } from "@/lib/theme"
 import { SETTINGS_ANCHORS } from "./nav"
 import { AssistantPicker } from "@/components/wizard/auto/guided/shared/AssistantPicker"
+import { AssistantPreview } from "@/components/wizard/auto/guided/shared/AssistantPreview"
 
 const EASE = "ease-[cubic-bezier(0.23,1,0.32,1)]"
 
@@ -117,7 +118,8 @@ export function AppearanceSection() {
       <p className="mb-3 text-[13px] text-muted-foreground">
         <Trans>Who helps you in Add Book. It helps the same way whichever you pick.</Trans>
       </p>
-      <div id={SETTINGS_ANCHORS.assistant} className="mb-6 scroll-mt-24">
+      <div id={SETTINGS_ANCHORS.assistant} className="mb-6 grid scroll-mt-24 gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+        <AssistantPreview />
         <AssistantPicker label={t`Assistant`} />
       </div>
 

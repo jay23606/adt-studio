@@ -3276,9 +3276,6 @@ msgstr "Choisissez quels éléments de validation par page les réviseurs doiven
 msgid "Choose your AI provider"
 msgstr "Choisissez votre fournisseur d'IA"
 
-msgid "Choose your assistant"
-msgstr "Choisissez votre assistant"
-
 msgid "Ciências da Natureza - Ensino Fundamental"
 msgstr "Ciências da Natureza - Ensino Fundamental"
 
@@ -4615,6 +4612,9 @@ msgstr "Déposez un .zip exporté depuis ADT Studio."
 
 msgid "Drop a part <0>.zip</0> here, or browse"
 msgstr "Déposez une partie <0>.zip</0> ici ou parcourez"
+
+msgid "Drop a PDF and I'll read it. Together we pick the best settings for this book."
+msgstr "Déposez un PDF et je le lis. Ensemble, nous choisissons les meilleurs réglages pour ce livre."
 
 msgid "Drop a ZIP archive here"
 msgstr "Déposez une archive ZIP ici"
@@ -6794,9 +6794,6 @@ msgstr "Cela n'a pas tourné ici. Ouvrez le livre et lancez-le depuis sa page."
 
 msgid "It has an interactive activity."
 msgstr "La page contient une activité interactive."
-
-msgid "It helps the same way whichever you pick."
-msgstr "Il aide de la même façon, quel que soit votre choix."
 
 msgid "It is mostly text, like an article or a report."
 msgstr "C'est surtout du texte, comme un article ou un rapport."

@@ -108,13 +108,13 @@ const THEME_ENTRIES: SettingsSearchEntry[] = [
     anchor: SETTINGS_ANCHORS.reduceMotion,
   },
   {
-    id: "settings-theme-serious-assistant",
+    id: "settings-theme-assistant",
     kind: "option",
     section: "theme",
-    label: msg`Serious mode`,
-    hint: msg`In Add Book, the assistant is a calm light instead of the wizard character.`,
-    keywords: msg`assistant wizard character calm serious orb add book`,
-    anchor: SETTINGS_ANCHORS.seriousAssistant,
+    label: msg`Assistant`,
+    hint: msg`Who helps you in Add Book. It helps the same way whichever you pick.`,
+    keywords: msg`assistant wizard character book calm light serious orb add book`,
+    anchor: SETTINGS_ANCHORS.assistant,
   },
 ]
 

@@ -2356,14 +2356,23 @@ msgstr "I caktuar"
 msgid "Assignment evidence"
 msgstr "Dëshmitë e caktimit"
 
-msgid "Assistant style"
-msgstr "Stili i asistentit"
+msgid "Assistant"
+msgstr "Asistenti"
 
-msgid "assistant wizard character calm serious orb add book"
-msgstr "asistent magjistar personazh i qetë serioz sferë shto libër"
+#~ msgid "Assistant style"
+#~ msgstr "Stili i asistentit"
+
+msgid "assistant wizard character book calm light serious orb add book"
+msgstr "asistent magjistar personazh libër dritë e qetë serioz sferë shto libër"
+
+#~ msgid "assistant wizard character calm serious orb add book"
+#~ msgstr "asistent magjistar personazh i qetë serioz sferë shto libër"
 
 msgid "at least {storage}"
 msgstr "të paktën {storage}"
+
+msgid "Athletic"
+msgstr "Sportiv"
 
 msgid "Attach an image variable"
 msgstr "Bashkëngjit një variabël imazhi"
@@ -2882,6 +2891,9 @@ msgstr "Kuti anësore"
 msgid "Calls"
 msgstr "Thirrje"
 
+msgid "Calm light"
+msgstr "Dritë e qetë"
+
 msgid "Can I change it later?"
 msgstr "A mund ta ndryshoj më vonë?"
 
@@ -3264,8 +3276,14 @@ msgstr "Zgjidhni cilat artikuj validimi për faqe duhet të kontrollojnë rishik
 msgid "Choose your AI provider"
 msgstr "Zgjidhni ofruesin tuaj të IA-së"
 
+msgid "Choose your assistant"
+msgstr "Zgjidhni asistentin tuaj"
+
 msgid "Ciências da Natureza - Ensino Fundamental"
 msgstr "Ciências da Natureza - Ensino Fundamental"
+
+msgid "Classic"
+msgstr "Klasik"
 
 msgid "Classic Storybook"
 msgstr "Libër Klasik Tregimesh"
@@ -4902,6 +4920,9 @@ msgstr "Cilësimet e ElevenLabs"
 msgid "ElevenLabs Voice"
 msgstr "Zëri i ElevenLabs"
 
+msgid "Emo"
+msgstr "Emo"
+
 msgid "emoji"
 msgstr "emoji"
 
@@ -6021,6 +6042,9 @@ msgstr "Niveli Shkollor"
 msgid "Grammar and fluency"
 msgstr "Gramatika dhe rrjedhshmëria"
 
+msgid "Green, with round glasses and a test tube"
+msgstr "E gjelbër, me syze të rrumbullakëta dhe një epruvetë"
+
 msgid "Grid view"
 msgstr "Pamje rrjeti"
 
@@ -6552,8 +6576,8 @@ msgstr "Importuar:"
 msgid "Importing..."
 msgstr "Duke importuar..."
 
-msgid "In Add Book, the assistant is a calm light instead of the wizard character."
-msgstr "Te Shto Libër, asistenti është një dritë e qetë në vend të personazhit të magjistarit."
+#~ msgid "In Add Book, the assistant is a calm light instead of the wizard character."
+#~ msgstr "Te Shto Libër, asistenti është një dritë e qetë në vend të personazhit të magjistarit."
 
 msgid "In book:"
 msgstr "Në libër:"
@@ -6770,6 +6794,9 @@ msgstr "Nuk u ekzekutua këtu. Hapni librin dhe ekzekutojeni nga faqja e tij."
 
 msgid "It has an interactive activity."
 msgstr "Ka një aktivitet interaktiv."
+
+msgid "It helps the same way whichever you pick."
+msgstr "Ndihmon njësoj, cilindo që të zgjidhni."
 
 msgid "It is mostly text, like an article or a report."
 msgstr "Është kryesisht tekst, si një artikull ose raport."
@@ -7795,6 +7822,9 @@ msgstr "Metodë"
 msgid "Middle"
 msgstr "Mesi"
 
+msgid "Midnight blue, with stars and a helmet"
+msgstr "Blu i errët, me yje dhe një helmetë"
+
 msgid "Min complexity"
 msgstr "Kompleksiteti minimal"
 
@@ -8121,6 +8151,9 @@ msgstr "nevojitet përditësim"
 msgid "Needs your attention"
 msgstr "Kërkon vëmendjen tuaj"
 
+msgid "Nerdy"
+msgstr "Studioz"
+
 msgid "Never"
 msgstr "Kurrë"
 
@@ -8291,6 +8324,9 @@ msgstr "pa ndryshime"
 
 msgid "No changes flagged on this page"
 msgstr "Nuk janë sinjalizuar ndryshime në këtë faqe"
+
+msgid "No character: a soft light and a neutral name"
+msgstr "Pa personazh: një dritë e butë dhe një emër neutral"
 
 msgid "No Cloudflare account to share from"
 msgstr "Asnjë llogari Cloudflare nga e cila të ndahet"
@@ -9321,6 +9357,9 @@ msgstr "ose kliko për të shfletuar — TTF, OTF, WOFF, WOFF2 (maks. 15 MB)"
 msgid "Or share on a new link with the choices above"
 msgstr "Ose ndajeni në një lidhje të re me zgjedhjet më sipër"
 
+msgid "Orange, with a sweatband and a whistle"
+msgstr "Portokalli, me shirit djerse dhe bilbil"
+
 msgid "Ordering"
 msgstr "Radhitje"
 
@@ -10009,6 +10048,9 @@ msgstr "Figurat mbarojnë në skaj të faqes, para palosjes."
 msgid "Pin not on this version"
 msgstr "Pin nuk është në këtë version"
 
+msgid "Pink, with hearts and a bow"
+msgstr "Rozë, me zemra dhe një fjongo"
+
 msgid "Pinned"
 msgstr "E fiksuar"
 
@@ -10365,6 +10407,9 @@ msgstr "Nxirr tekst, imazhe dhe strukturë nga çdo PDF."
 
 msgid "Pulls the book's metadata — title, author, language — from the PDF."
 msgstr "Nxjerr metadatat e librit — titullin, autorin, gjuhën — nga PDF-ja."
+
+msgid "Purple, with a fringe over one eye"
+msgstr "Vjollcë, me balluke mbi një sy"
 
 msgid "Put a private copy online. Readers open it in their browser — nothing to install."
 msgstr "Vendosni një kopje private në internet. Lexuesit e hapin në shfletues — pa instaluar asgjë."
@@ -12148,8 +12193,8 @@ msgstr "serioz"
 msgid "Serious"
 msgstr "Serioz"
 
-msgid "Serious mode"
-msgstr "Modaliteti serioz"
+#~ msgid "Serious mode"
+#~ msgstr "Modaliteti serioz"
 
 msgid "Service not answering — this list will fill in once it does."
 msgstr "Shërbimi nuk po përgjigjet — kjo listë do të plotësohet sapo të përgjigjet."
@@ -12701,6 +12746,9 @@ msgstr "Burimi kërkon shqyrtim: {sources}"
 msgid "Source PDF"
 msgstr "PDF Burim"
 
+msgid "Space"
+msgstr "Hapësinor"
+
 msgid "Space around"
 msgstr "Hapësirë rreth"
 
@@ -13160,6 +13208,12 @@ msgstr "Prompt Përmbledhjeje"
 msgid "Sun"
 msgstr "Diell"
 
+msgid "Sunny"
+msgstr "Me diell"
+
+msgid "Sweet"
+msgstr "I ëmbël"
+
 msgid "Switch languages in a tap."
 msgstr "Ndërro gjuhë me një prekje."
 
@@ -13258,6 +13312,9 @@ msgstr "Detyrat po Ekzekutohen"
 
 msgid "Teaching the pixels new tricks..."
 msgstr "Duke i mësuar pikselëve truke të reja..."
+
+msgid "Teal, with leaves, calm"
+msgstr "Gurkali, me gjethe, i qetë"
 
 msgid "Technical documentation"
 msgstr "Dokumentacion teknik"
@@ -13451,6 +13508,9 @@ msgstr "Asistenti është i ri dhe mund të gabojë në ndonjë sugjerim, ndaj k
 
 msgid "The back cover of the book."
 msgstr "Kapaku i pasëm i librit."
+
+msgid "The blue book with the star wand"
+msgstr "Libri blu me shkopin me yll"
 
 msgid "The book asks the reader to write or mark answers."
 msgstr "Libri i kërkon lexuesit të shkruajë ose të shënojë përgjigje."
@@ -15673,6 +15733,9 @@ msgstr "Kush mund ta hapë"
 msgid "Who can open the link and for how long. Changes apply to everyone at once."
 msgstr "Kush mund ta hapë lidhjen dhe për sa kohë. Ndryshimet vlejnë për të gjithë njëherësh."
 
+msgid "Who helps you in Add Book. It helps the same way whichever you pick."
+msgstr "Kush ju ndihmon te Shto Libër. Ndihmon njësoj, cilindo që të zgjidhni."
+
 msgid "Who joined"
 msgstr "Kush u bashkua"
 
@@ -15779,6 +15842,9 @@ msgstr "Shkruani fjalinë tuaj me një shënues {0}."
 #. placeholder {0}: root.version
 msgid "Written on version {0} of this book"
 msgstr "Shkruar në versionin {0} të këtij libri"
+
+msgid "Yellow, with sunglasses"
+msgstr "I verdhë, me syze dielli"
 
 msgid "Yes"
 msgstr "Po"
@@ -16020,6 +16086,9 @@ msgstr "Shërbimi juaj i ndarjes ka nevojë së pari për një përditësim"
 
 msgid "Z → A"
 msgstr "Z → A"
+
+msgid "Zen"
+msgstr "Zen"
 
 msgid "Zoom in"
 msgstr "Zmadhim"

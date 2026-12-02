@@ -7,7 +7,7 @@ import { ComingSoon, SettingsCard, SettingsHeading, SettingsLead, SettingRow } f
 import { THEME_OPTIONS, type ThemeMode, type ThemeOption } from "./options"
 import { readThemeMode, setThemeMode } from "@/lib/theme"
 import { SETTINGS_ANCHORS } from "./nav"
-import { useAssistantPrefs } from "@/hooks/use-assistant-prefs"
+import { AssistantPicker } from "@/components/wizard/auto/guided/shared/AssistantPicker"
 
 const EASE = "ease-[cubic-bezier(0.23,1,0.32,1)]"
 
@@ -83,7 +83,6 @@ function ThemeCard({ th, selected, onSelect, index }: { th: ThemeOption; selecte
 export function AppearanceSection() {
   const { t } = useLingui()
   const [theme, setTheme] = useState<ThemeMode>(readThemeMode)
-  const [assistant, setAssistant] = useAssistantPrefs()
 
   return (
     <>
@@ -112,14 +111,17 @@ export function AppearanceSection() {
         ))}
       </div>
 
+      <div className="mb-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+        <Trans>Assistant</Trans>
+      </div>
+      <p className="mb-3 text-[13px] text-muted-foreground">
+        <Trans>Who helps you in Add Book. It helps the same way whichever you pick.</Trans>
+      </p>
+      <div id={SETTINGS_ANCHORS.assistant} className="mb-6 scroll-mt-24">
+        <AssistantPicker label={t`Assistant`} />
+      </div>
+
       <SettingsCard>
-        <SettingRow
-          anchorId={SETTINGS_ANCHORS.seriousAssistant}
-          title={<Trans>Serious mode</Trans>}
-          subtitle={<Trans>In Add Book, the assistant is a calm light instead of the wizard character.</Trans>}
-        >
-          <Switch checked={assistant.serious} onCheckedChange={(serious) => setAssistant({ serious })} aria-label={t`Serious mode`} />
-        </SettingRow>
         <SettingRow
           anchorId={SETTINGS_ANCHORS.reduceMotion}
           title={

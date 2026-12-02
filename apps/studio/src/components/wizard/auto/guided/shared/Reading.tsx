@@ -5,7 +5,8 @@ import type { EngineRun } from "../../engine/useEngineRun"
 import { Chip } from "./bubbles"
 import { ScanPages } from "./ScanPages"
 import { Orb } from "./Orb"
-import { useSerious } from "./useSerious"
+import { useAssistantId } from "./useSerious"
+import { assistantArt } from "./assistants"
 
 /** The assistant's line while the engine reads, and a way out when it's slow. */
 export function ReadingMessage({ run, rec, onManual }: { run: EngineRun; rec: SetupRecommendation | null; onManual: () => void }) {
@@ -30,7 +31,8 @@ export function ReadingMessage({ run, rec, onManual }: { run: EngineRun; rec: Se
  * Before the page count is known it says it's opening the file.
  */
 export function ReadingCard({ file, pageCount, done = false }: { file: File | null; pageCount: number; /** The reading is over (back here from a later step): no scan, no moving bar. */ done?: boolean }) {
-  const serious = useSerious()
+  const id = useAssistantId()
+  const serious = id === "orb"
   return (
     <div className="gd-reading flex w-full flex-col items-center gap-5 rounded-[22px] border-2 border-[var(--gd-step)] bg-[var(--lc-bubble)] px-6 py-10 text-center lg:py-[clamp(40px,calc(var(--gd-vh,1vh)*7),84px)]" style={{ viewTransitionName: "gd-drop" }}>
       {done ? (
@@ -43,6 +45,11 @@ export function ReadingCard({ file, pageCount, done = false }: { file: File | nu
             // Serious mode: the orb of light, pulsing as it reads, in the wizard's box; the beam leaves from its edge.
             <span aria-hidden className="relative z-10 grid h-[88px] w-[99px] shrink-0 place-items-center justify-end [--orb:76px] sm:h-[136px] sm:w-[153px] sm:[--orb:118px]">
               <Orb mood="thinking" className="translate-x-[14%]" />
+            </span>
+          ) : id !== "wizard" ? (
+            // Another book from the cast: its reading pose in the wizard's box (only the classic wizard has a scanning picture).
+            <span aria-hidden className="relative z-10 h-[88px] w-[99px] shrink-0 sm:h-[136px] sm:w-[153px]">
+              <img src={assistantArt(id, "reading")} alt="" draggable={false} className="size-full object-contain object-right" />
             </span>
           ) : (
             // The wizard, cropped at its wand tip so the picture's own beam never reaches the pages.

@@ -9,7 +9,8 @@ import { Illustration } from "../core/Illustration"
 import { usePageScale } from "../core/usePageScale"
 import { useWide } from "../auto/guided/layout/useWide"
 import { Orb } from "../auto/guided/shared/Orb"
-import { useSerious } from "../auto/guided/shared/useSerious"
+import { useAssistantId } from "../auto/guided/shared/useSerious"
+import { assistantArt } from "../auto/guided/shared/assistants"
 import "../core/look.css"
 import "./start.css"
 
@@ -25,7 +26,7 @@ const NAMES = { auto: { card: "gd-bubble", art: "gd-orb" }, manual: { card: "st-
  * One way to set the book up: a single soft card (a button) with its picture, its name and one
  * line. `suggested` keeps its arrow in view, a quiet nudge; the other's arrow comes in on hover.
  */
-function Option({ artNode, way, picked, art, fallback, title, tag, text, suggested, index, onPick }: { /** Drawn instead of the `art` picture (serious mode: the orb). */ artNode?: ReactNode; way: "auto" | "manual"; picked: boolean; art: string; fallback: ReactNode; title: ReactNode; tag?: ReactNode; text: ReactNode; suggested?: boolean; index: number; onPick: () => void }) {
+function Option({ artNode, way, picked, art, fallback, title, tag, text, suggested, index, onPick }: { /** Drawn instead of the `art` picture (the picked assistant when it isn't the classic wizard). */ artNode?: ReactNode; way: "auto" | "manual"; picked: boolean; art: string; fallback: ReactNode; title: ReactNode; tag?: ReactNode; text: ReactNode; suggested?: boolean; index: number; onPick: () => void }) {
   const id = useId()
   const names = picked ? NAMES[way] : null
   return (
@@ -81,7 +82,7 @@ function Option({ artNode, way, picked, art, fallback, title, tag, text, suggest
  */
 export function ModeChoice({ onAuto, onManual, entrance = true }: { onAuto: () => void; onManual: () => void; entrance?: boolean }) {
   const { t } = useLingui()
-  const serious = useSerious()
+  const assistant = useAssistantId()
   // Like the assistant's pages: centred in the window, scaled up on big windows, and the same
   // column as the assistant's, so the top bar doesn't move on the way in.
   const scroller = useRef<HTMLDivElement>(null)
@@ -125,7 +126,7 @@ export function ModeChoice({ onAuto, onManual, entrance = true }: { onAuto: () =
               index={1}
               suggested
               art="wizard-hello"
-              artNode={serious ? <span className="grid h-full w-full place-items-center"><Orb size={104} /></span> : undefined}
+              artNode={assistant === "orb" ? <span className="grid h-full w-full place-items-center"><Orb size={104} /></span> : assistant !== "wizard" ? <span className="relative grid h-full w-full place-items-center"><img src={assistantArt(assistant, "hello")} alt="" aria-hidden draggable={false} className="absolute inset-0 h-full w-full object-contain" /></span> : undefined}
               fallback={<Sparkles className="size-10 text-brand-500" />}
               title={<Trans>With the assistant</Trans>}
               tag={<BetaTag quiet />}

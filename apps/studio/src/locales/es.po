@@ -2354,14 +2354,23 @@ msgstr "Asignado"
 msgid "Assignment evidence"
 msgstr "Evidencia de asignación"
 
-msgid "Assistant style"
-msgstr "Estilo del asistente"
+msgid "Assistant"
+msgstr "Asistente"
 
-msgid "assistant wizard character calm serious orb add book"
-msgstr "asistente mago personaje tranquilo serio esfera agregar libro"
+#~ msgid "Assistant style"
+#~ msgstr "Estilo del asistente"
+
+msgid "assistant wizard character book calm light serious orb add book"
+msgstr "asistente mago personaje libro luz tranquila serio orbe agregar libro"
+
+#~ msgid "assistant wizard character calm serious orb add book"
+#~ msgstr "asistente mago personaje tranquilo serio esfera agregar libro"
 
 msgid "at least {storage}"
 msgstr "al menos {storage}"
+
+msgid "Athletic"
+msgstr "Atlético"
 
 msgid "Attach an image variable"
 msgstr "Adjuntar una variable de imagen"
@@ -2880,6 +2889,9 @@ msgstr "Recuadro"
 msgid "Calls"
 msgstr "Llamadas"
 
+msgid "Calm light"
+msgstr "Luz tranquila"
+
 msgid "Can I change it later?"
 msgstr "¿Puedo cambiarlo después?"
 
@@ -3262,8 +3274,14 @@ msgstr "Elija qué ítems de validación por página deben comprobar los revisor
 msgid "Choose your AI provider"
 msgstr "Elige tu proveedor de IA"
 
+msgid "Choose your assistant"
+msgstr "Elige tu asistente"
+
 msgid "Ciências da Natureza - Ensino Fundamental"
 msgstr "Ciencias de la Naturaleza - Educación Primaria"
+
+msgid "Classic"
+msgstr "Clásico"
 
 msgid "Classic Storybook"
 msgstr "Libro infantil clásico"
@@ -4900,6 +4918,9 @@ msgstr "Ajustes de ElevenLabs"
 msgid "ElevenLabs Voice"
 msgstr "Voz de ElevenLabs"
 
+msgid "Emo"
+msgstr "Emo"
+
 msgid "emoji"
 msgstr "emoji"
 
@@ -6019,6 +6040,9 @@ msgstr "Nivel de Grado"
 msgid "Grammar and fluency"
 msgstr "Gramática y fluidez"
 
+msgid "Green, with round glasses and a test tube"
+msgstr "Verde, con gafas redondas y un tubo de ensayo"
+
 msgid "Grid view"
 msgstr "Vista de cuadrícula"
 
@@ -6550,8 +6574,8 @@ msgstr "Importado:"
 msgid "Importing..."
 msgstr "Importando..."
 
-msgid "In Add Book, the assistant is a calm light instead of the wizard character."
-msgstr "En Agregar libro, el asistente es una luz tranquila en lugar del personaje del mago."
+#~ msgid "In Add Book, the assistant is a calm light instead of the wizard character."
+#~ msgstr "En Agregar libro, el asistente es una luz tranquila en lugar del personaje del mago."
 
 msgid "In book:"
 msgstr "En el libro:"
@@ -6768,6 +6792,9 @@ msgstr "No se ejecutó aquí. Abre el libro y ejecútalo desde su página."
 
 msgid "It has an interactive activity."
 msgstr "Tiene una actividad interactiva."
+
+msgid "It helps the same way whichever you pick."
+msgstr "Ayuda de la misma manera, elijas el que elijas."
 
 msgid "It is mostly text, like an article or a report."
 msgstr "Es casi todo texto, como un artículo o un informe."
@@ -7793,6 +7820,9 @@ msgstr "Método"
 msgid "Middle"
 msgstr "Medio"
 
+msgid "Midnight blue, with stars and a helmet"
+msgstr "Azul medianoche, con estrellas y un casco"
+
 msgid "Min complexity"
 msgstr "Complejidad mínima"
 
@@ -8119,6 +8149,9 @@ msgstr "necesita actualización"
 msgid "Needs your attention"
 msgstr "Necesita tu atención"
 
+msgid "Nerdy"
+msgstr "Empollón"
+
 msgid "Never"
 msgstr "Nunca"
 
@@ -8289,6 +8322,9 @@ msgstr "sin cambios"
 
 msgid "No changes flagged on this page"
 msgstr "No hay cambios señalados en esta página"
+
+msgid "No character: a soft light and a neutral name"
+msgstr "Sin personaje: una luz suave y un nombre neutro"
 
 msgid "No Cloudflare account to share from"
 msgstr "No hay ninguna cuenta de Cloudflare desde la que compartir"
@@ -9319,6 +9355,9 @@ msgstr "o haz clic para explorar — TTF, OTF, WOFF, WOFF2 (máx. 15 MB)"
 msgid "Or share on a new link with the choices above"
 msgstr "O comparte en un enlace nuevo con las opciones de arriba"
 
+msgid "Orange, with a sweatband and a whistle"
+msgstr "Naranja, con muñequera y silbato"
+
 msgid "Ordering"
 msgstr "Secuencia"
 
@@ -10007,6 +10046,9 @@ msgstr "Las imágenes terminan en el borde de la página, antes del pliegue."
 msgid "Pin not on this version"
 msgstr "Pin no en esta versión"
 
+msgid "Pink, with hearts and a bow"
+msgstr "Rosa, con corazones y un lazo"
+
 msgid "Pinned"
 msgstr "Fijada"
 
@@ -10363,6 +10405,9 @@ msgstr "Extrae texto, imágenes y estructura de cualquier PDF."
 
 msgid "Pulls the book's metadata — title, author, language — from the PDF."
 msgstr "Extrae los metadatos del libro — título, autor, idioma — del PDF."
+
+msgid "Purple, with a fringe over one eye"
+msgstr "Morado, con flequillo sobre un ojo"
 
 msgid "Put a private copy online. Readers open it in their browser — nothing to install."
 msgstr "Pon una copia privada en línea. Los lectores la abren en su navegador, sin instalar nada."
@@ -12146,8 +12191,8 @@ msgstr "grave"
 msgid "Serious"
 msgstr "Grave"
 
-msgid "Serious mode"
-msgstr "Modo serio"
+#~ msgid "Serious mode"
+#~ msgstr "Modo serio"
 
 msgid "Service not answering — this list will fill in once it does."
 msgstr "Servicio no responde: esta lista se completará cuando lo haga."
@@ -12699,6 +12744,9 @@ msgstr "La fuente requiere revisión: {sources}"
 msgid "Source PDF"
 msgstr "PDF Fuente"
 
+msgid "Space"
+msgstr "Espacial"
+
 msgid "Space around"
 msgstr "Espacio alrededor"
 
@@ -13158,6 +13206,12 @@ msgstr "Indicación de resumen"
 msgid "Sun"
 msgstr "Sol"
 
+msgid "Sunny"
+msgstr "Soleado"
+
+msgid "Sweet"
+msgstr "Dulce"
+
 msgid "Switch languages in a tap."
 msgstr "Cambia de idioma con un toque."
 
@@ -13256,6 +13310,9 @@ msgstr "Tareas en Ejecución"
 
 msgid "Teaching the pixels new tricks..."
 msgstr "Enseñando nuevos trucos a los píxeles..."
+
+msgid "Teal, with leaves, calm"
+msgstr "Verde azulado, con hojas, tranquilo"
 
 msgid "Technical documentation"
 msgstr "Documentación técnica"
@@ -13449,6 +13506,9 @@ msgstr "El asistente es nuevo y puede equivocarse en alguna sugerencia, así que
 
 msgid "The back cover of the book."
 msgstr "La contraportada del libro."
+
+msgid "The blue book with the star wand"
+msgstr "El libro azul con la varita de estrella"
 
 msgid "The book asks the reader to write or mark answers."
 msgstr "El libro pide al lector que escriba o marque respuestas."
@@ -15671,6 +15731,9 @@ msgstr "Quién puede abrirlo"
 msgid "Who can open the link and for how long. Changes apply to everyone at once."
 msgstr "Quién puede abrir el enlace y por cuánto tiempo. Los cambios se aplican a todos a la vez."
 
+msgid "Who helps you in Add Book. It helps the same way whichever you pick."
+msgstr "Quién te ayuda en Agregar libro. Ayuda de la misma manera, elijas el que elijas."
+
 msgid "Who joined"
 msgstr "Quién se unió"
 
@@ -15777,6 +15840,9 @@ msgstr "Escribe tu oración con un marcador {0}."
 #. placeholder {0}: root.version
 msgid "Written on version {0} of this book"
 msgstr "Escrito en la versión {0} de este libro"
+
+msgid "Yellow, with sunglasses"
+msgstr "Amarillo, con gafas de sol"
 
 msgid "Yes"
 msgstr "Sí"
@@ -16018,6 +16084,9 @@ msgstr "Tu servicio para compartir necesita una actualización primero"
 
 msgid "Z → A"
 msgstr "Z → A"
+
+msgid "Zen"
+msgstr "Zen"
 
 msgid "Zoom in"
 msgstr "Acercar"

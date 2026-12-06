@@ -21,7 +21,6 @@ export function EndBar({ run, status, onOpen, cheer }: { run: CreateRun; status:
     const active = document.activeElement
     if (!active || active === document.body || !active.isConnected) open.current?.focus({ preventScroll: true })
   }, [done])
-  const seg = status.tone === "busy" ? "bg-[var(--gd-step)]" : status.tone === "warn" ? "bg-amber-400" : "bg-emerald-500"
   return (
     <>
       <div aria-hidden className="h-[76px]" />
@@ -29,11 +28,6 @@ export function EndBar({ run, status, onOpen, cheer }: { run: CreateRun; status:
         <div className="mx-auto flex w-full max-w-[760px] items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:max-w-[880px]">
           <div className="flex min-w-0 flex-col gap-1.5">
             <span className="text-[14px] font-semibold">{status.text}</span>
-            <span aria-hidden className="flex gap-1">
-              {Array.from({ length: 6 }, (_, i) => (
-                <span key={i} className={cn("h-1 w-7 rounded-full transition-colors duration-500", seg)} style={{ transitionDelay: `${i * 60}ms` }} />
-              ))}
-            </span>
           </div>
           <div className="flex items-center gap-2">
             <span className="relative">

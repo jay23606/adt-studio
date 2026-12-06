@@ -19,7 +19,6 @@ import { useCreateRun } from "./shared/useCreateRun"
 import { Bubble } from "./Bubble"
 import { CheckFlow } from "./check/CheckFlow"
 import { confirmedVariety } from "./check/screens"
-import { CheckBars } from "./check/CheckBars"
 import { CheckSays } from "./check/CheckSays"
 import { CheckSaysContext } from "./check/WizardReply"
 import { useCheck } from "./check/useCheck"
@@ -52,7 +51,7 @@ const READY_MS = 1100
  * Guided: Add Book as four steps (Upload · Reading · Check · Set up). On Upload and Reading the
  * ADT Assistant's one bubble sits under the stepper, its words replaced at every step; on Check each
  * screen asks its question and the assistant answers under it. Check is small screens (one
- * decision each, with bars beside the stepper); its last screen, the summary, is step 4: the book
+ * decision each, counted in the stepper's Check pill); its last screen, the summary, is step 4: the book
  * as a card to name, which stays on screen, read-only, once Set up book is pressed. The steps
  * already done open again from the stepper until the book is set up.
  */
@@ -86,22 +85,24 @@ export function Guided({ onManual, active = true }: { onManual: () => void; acti
   const lastRun = create.runs[create.runs.length - 1]
   const values = useScreenValues(rec, chat.derived, flow.pageCount)
 
-  // A big book, or the user's first book: Pages starts on a sample of the pages (once per PDF,
-  // only while every page is still chosen); "Use all pages" is one click away. Only the first-book
-  // rule waits for the library to load.
+  // The user's first book (unless it's short): Pages starts on a sample of the pages (once per PDF,
+  // only while every page is still chosen); "Use all pages" is one click away. It waits for the
+  // library to load. Any other book keeps all its pages; a big one only gets a warning.
   const firstBook = useFirstBook()
+  // Keyed on the reading itself, not the file: right after Change PDF the old book's reading is
+  // still here for a render, and keying on the file would mark the new PDF as sampled with it.
   const sampled = useRef<unknown>(null)
   useEffect(() => {
-    if (!rec || sampled.current === fileKey) return
+    if (!rec || sampled.current === rec) return
     const why = sampleDecision(flow.pageCount, firstBook)
     if (why === "wait") return
-    sampled.current = fileKey
+    sampled.current = rec
     if (!why || form.state.values.scope !== "whole") return
     const [a, b] = sampleRange(rec, flow.pageCount)
     form.setFieldValue("startPage", String(a))
     form.setFieldValue("endPage", String(b))
     form.setFieldValue("scope", "range")
-  }, [rec, firstBook, fileKey])
+  }, [rec, firstBook, flow.pageCount])
 
   // A new PDF starts again from Reading.
   useEffect(() => {
@@ -144,6 +145,11 @@ export function Guided({ onManual, active = true }: { onManual: () => void; acti
 
   const shown = stepShown(view, at)
   // Set up opens from the stepper while on Check once every Check screen is passed (it is the summary).
+  // How far into Check: the screens passed, out of those before the summary (the stepper's Check pill fills with it).
+  const checkScreens = check.screens.filter((s) => s !== "name")
+  const checkIndex = check.screens.indexOf(check.at)
+  const checkPassed = checkScreens.filter((s, i) => i < checkIndex || check.done.includes(s)).length
+  const checkPlace = check.at === "name" ? null : { n: checkIndex + 1, total: checkScreens.length, passed: checkPassed }
   const ahead: StepId | null = at === "check" && check.screens.every((s) => s === "name" || check.done.includes(s)) ? "create" : null
 
   const manual = () => {
@@ -161,6 +167,8 @@ export function Guided({ onManual, active = true }: { onManual: () => void; acti
     if (variety) form.setFieldValue("editingLanguage", variety)
     void create.start(chat.derived.effective, rec.id)
   }
+  // "Try again" after a failed set-up goes through the summary's own button (name check, variety, settle time).
+  const retry = useRef<() => void>(onCreate)
   const onRename = () => {
     flushSync(() => {
       setView(null)
@@ -175,7 +183,6 @@ export function Guided({ onManual, active = true }: { onManual: () => void; acti
   let says: ReactNode
   let swap: string = shown
   let panel: ReactNode = null
-  let bars: ReactNode = null
   if (shown === "upload") {
     says = <UploadSays flow={flow} rejected={!!rejectedAt && !validFile} />
     swap = `upload-${rejectedAt}-${flow.error ?? ""}-${validFile}-${!!flow.file}`
@@ -195,10 +202,9 @@ export function Guided({ onManual, active = true }: { onManual: () => void; acti
     swap = `check-${check.at}`
     const made = lastRun && lastRun.status !== "failed" ? lastRun : null
     const atEnd = shown === "create"
-    says = atEnd && lastRun ? <CreateSays run={lastRun} onRetry={onCreate} onRename={onRename} /> : <CheckSays rec={rec} derived={chat.derived} screen={check.at} file={flow.file} pageCount={flow.pageCount} />
+    says = atEnd && lastRun ? <CreateSays run={lastRun} onRetry={() => retry.current()} onRename={onRename} /> : <CheckSays rec={rec} derived={chat.derived} screen={check.at} file={flow.file} pageCount={flow.pageCount} />
     const ended = made && atEnd ? { run: made, onOpen: () => made.label && create.open(made.label) } : null
-    panel = revealed && <CheckFlow rec={rec} chat={chat} check={check} values={values} file={flow.file} pageCount={flow.pageCount} locked={create.locked} ended={ended} cover={flow.cover} active={active} onCreate={onCreate} />
-    bars = <CheckBars screens={check.screens.filter((s) => s !== "name")} at={check.at} done={check.done} />
+    panel = revealed && <CheckFlow rec={rec} chat={chat} check={check} values={values} file={flow.file} pageCount={flow.pageCount} locked={create.locked} ended={ended} cover={flow.cover} active={active} onCreate={onCreate} pressRef={retry} />
   }
 
   const busy = (shown === "reading" && !failure && !rec) || (shown === "create" && !!lastRun && (lastRun.status === "saving" || lastRun.status === "extracting"))
@@ -236,14 +242,14 @@ export function Guided({ onManual, active = true }: { onManual: () => void; acti
           <input ref={flow.inputRef} type="file" accept="application/pdf" className="hidden" onChange={flow.onInputChange} />
 
           {/* scroll-padding: a control moved to by keyboard scrolls clear of the fixed bottom bar. */}
-          <div ref={scroller} data-gd-scroller className="relative flex-1 overflow-y-auto overflow-x-hidden scroll-pb-[var(--gd-bar-h,96px)]">
+          <div ref={scroller} data-gd-scroller className="relative flex-1 overflow-y-auto overflow-x-hidden scroll-pb-[var(--gd-bar-h,96px)] has-[[data-chat-style]]:[scrollbar-gutter:stable]">
             {/* One column per step, and the stepper takes the same width, so its ends line up with the
                 bubble and the content. On big windows the whole page scales up (zoom) instead of
                 floating small in the middle; on short ones the spacing tightens. */}
             <div ref={page} className="mx-auto flex w-full flex-col px-4 pb-6 pt-6 sm:px-6 sm:pt-8 [@media(max-height:800px)]:pt-4" style={{ zoom: scale, "--gd-vh": `${vh}px` } as CSSProperties}>
               <div className={cn("gd-col mx-auto w-full", column)}>
-                {/* Once the book exists, the PDF's row (See pages, Change PDF) has nothing left to do. */}
-                {shown !== "create" && lastRun?.status !== "done" && <PdfRow flow={flow} locked={creating} />}
+                {/* Once Set up book is pressed, the PDF's row (See pages, Change PDF) goes: the PDF can't change any more. A failed set-up brings it back. */}
+                {(!lastRun || lastRun.status === "failed") && <PdfRow flow={flow} locked={creating} />}
                 <Stepper
                   at={at}
                   shown={shown}
@@ -251,6 +257,7 @@ export function Guided({ onManual, active = true }: { onManual: () => void; acti
                   locked={create.locked}
                   complete={lastRun?.status === "done"}
                   ahead={ahead}
+                  checkPlace={shown === "check" ? checkPlace : null}
                   onGo={(s) =>
                     morph(() => {
                       // Check and Set up are where the flow is (moving between them moves Check's screen), so no step is left on view.
@@ -259,7 +266,6 @@ export function Guided({ onManual, active = true }: { onManual: () => void; acti
                       setView(s === "check" || s === "create" || s === at ? null : s)
                     })
                   }
-                  checkBars={bars}
                 />
               </div>
               <div className={cn("gd-col mx-auto mt-7 w-full lg:mt-9 [@media(max-height:800px)]:mt-3", column, (shown === "check" || shown === "create") && "mt-6 lg:mt-8 [@media(max-height:820px)]:mt-2 lg:[@media(max-height:820px)]:mt-2")}>
@@ -272,7 +278,7 @@ export function Guided({ onManual, active = true }: { onManual: () => void; acti
                     </Bubble>
                   )}
                   <CheckSaysContext.Provider value={shown === "check" || shown === "create" ? says : null}>
-                    <Morph swap={`${shown}-${!!panel}`} name="gd-panel" className={cn("-mx-2 mt-4 [@media(max-height:800px)]:mt-3", shown === "check" && "mt-0")} inner="px-2 pb-3 pt-1">
+                    <Morph swap={`${shown === "create" ? "check" : shown}-${!!panel}`} name="gd-panel" className={cn("-mx-2 mt-4 [@media(max-height:800px)]:mt-3", shown === "check" && "mt-0")} inner="px-2 pb-3 pt-1">
                       {panel}
                     </Morph>
                   </CheckSaysContext.Provider>

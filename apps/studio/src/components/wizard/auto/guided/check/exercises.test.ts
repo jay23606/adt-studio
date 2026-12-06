@@ -1,6 +1,19 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { setupFactsKey, type SetupFact, type SetupRecommendation } from "@adt/types"
 import { exercisesYesNo } from "./exercises"
+
+// The Lingui macros are compile-time; the root vitest config does not load the
+// plugin, so stand them in the way the other studio unit tests do.
+vi.mock("@lingui/core/macro", () => ({
+  msg(strings: TemplateStringsArray, ...values: unknown[]) {
+    let text = ""
+    for (let i = 0; i < strings.length; i += 1) {
+      text += strings[i]
+      if (i < values.length) text += String(values[i])
+    }
+    return { id: text }
+  },
+}))
 
 const base = { genre: "textbook", composition: "text-mostly", diagrams: "none" }
 const row = (activities: boolean) => ({ activitiesGenerator: { value: activities, rule: "x" } })

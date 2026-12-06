@@ -6752,7 +6752,7 @@ msgid "Importing..."
 msgstr "Duke importuar..."
 
 msgid "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
-msgstr "Te Shto Libër, ju lexon PDF-në bashkë me ju dhe sugjeron cilësimet më të mira. Zgjidhni atë që ju pëlqen: ndihmon njësoj, cilindo që të zgjidhni."
+msgstr "Te Shto Libër, e lexon PDF-në tuaj bashkë me ju dhe sugjeron cilësimet më të mira. Zgjidhni atë që ju pëlqen: ndihmon njësoj, cilindo që të zgjidhni."
 
 #~ msgid "In Add Book, the assistant is a calm light instead of the wizard character."
 #~ msgstr "Te Shto Libër, asistenti është një dritë e qetë në vend të personazhit të magjistarit."

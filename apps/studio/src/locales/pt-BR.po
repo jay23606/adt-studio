@@ -988,7 +988,7 @@ msgid "<0>Done.</0> “{name}” is set up. Set up an AI provider in Settings, t
 msgstr "<0>Pronto.</0> “{name}” está configurado. Configure um provedor de IA em Configurações e depois inicie a conversão pela página do livro."
 
 msgid "<0>Drop a PDF and I'll read it.</0> Together we pick the best settings for this book; nothing is converted until you start it from the book page."
-msgstr "<0>Solte um PDF e eu o leio.</0> Juntos escolhemos as melhores configurações para este livro; nada é convertido até você iniciar pela página do livro."
+msgstr "<0>Arraste seu PDF para cá que eu leio para você.</0> Juntos escolhemos as melhores configurações para este livro; nada é convertido até você iniciar pela página do livro."
 
 msgid "<0>Each page stands on its own.</0> I didn't find pictures running across two pages, so every PDF page becomes one screen."
 msgstr "<0>Cada página é independente.</0> Não encontrei ilustrações ocupando a página dupla, então cada página do PDF vira uma tela."
@@ -4736,7 +4736,7 @@ msgid "Drop the bundle on any static host to serve the book as a website."
 msgstr "Publique o pacote em qualquer hospedagem estática para disponibilizar o livro como um site."
 
 msgid "Drop your PDF here"
-msgstr "Solte seu PDF aqui"
+msgstr "Arraste seu PDF para cá"
 
 msgid "Drop ZIP here"
 msgstr "Solte o ZIP aqui"

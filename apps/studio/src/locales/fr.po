@@ -6752,7 +6752,7 @@ msgid "Importing..."
 msgstr "Importation..."
 
 msgid "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
-msgstr "Dans Ajouter un livre, il lit votre PDF avec vous et suggère les meilleurs réglages. Choisissez celui qui vous plaît : il aide de la même façon, quel que soit votre choix."
+msgstr "Dans Ajouter un livre, il lit votre PDF avec vous et suggère les meilleurs réglages. Choisissez celui qui vous plaît : il aide de la même façon."
 
 #~ msgid "In Add Book, the assistant is a calm light instead of the wizard character."
 #~ msgstr "Dans Ajouter un livre, l’assistant est une lumière calme au lieu du personnage du magicien."

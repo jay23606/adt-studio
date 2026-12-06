@@ -22,7 +22,7 @@ export function AssistantScene(_props: OnboardingStepProps) {
   return (
     <div className={`animate-onboarding-fade-in flex h-full w-full items-stretch gap-7 px-10 py-7 ${ACCENT}`}>
       <div className="flex w-[46%] min-w-0 flex-col justify-center">
-        <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ob-accent-strong)]">
+        <div className="mb-2.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ob-accent-strong)]">
           <Sparkles className="h-4 w-4" strokeWidth={2.4} />
           <Trans>Your assistant</Trans>
         </div>

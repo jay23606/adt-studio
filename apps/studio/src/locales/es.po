@@ -4721,7 +4721,7 @@ msgid "Drop a part <0>.zip</0> here, or browse"
 msgstr "Suelta una parte <0>.zip</0> aquí o examina"
 
 msgid "Drop a PDF and I'll read it. Together we pick the best settings for this book."
-msgstr "Suelta un PDF y lo leo. Juntos elegimos la mejor configuración para este libro."
+msgstr "Arrastra aquí tu PDF y lo leo por ti. Juntos elegimos la mejor configuración para este libro."
 
 msgid "Drop a ZIP archive here"
 msgstr "Suelta aquí un archivo ZIP"
@@ -6749,6 +6749,9 @@ msgstr "Importado:"
 msgid "Importing..."
 msgstr "Importando..."
 
+msgid "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
+msgstr "En Agregar libro lee tu PDF contigo y te sugiere la mejor configuración. Elige el que más te guste: ayuda igual sea cual sea."
+
 #~ msgid "In Add Book, the assistant is a calm light instead of the wizard character."
 #~ msgstr "En Agregar libro, el asistente es una luz tranquila en lugar del personaje del mago."
 
@@ -6967,9 +6970,6 @@ msgstr "Contiene rutas de archivo inesperadas. Usa un archivo .zip exportado des
 
 msgid "It didn't run here. Open the book and run it from its page."
 msgstr "No se ejecutó aquí. Abre el libro y ejecútalo desde su página."
-
-msgid "It guides you through adding each book. Pick the one you like: it helps the same way whichever you choose."
-msgstr "Te guía al añadir cada libro. Elige el que más te guste: ayuda igual sea cual sea."
 
 msgid "It has an interactive activity."
 msgstr "Tiene una actividad interactiva."

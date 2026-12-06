@@ -6751,6 +6751,9 @@ msgstr "Importuar:"
 msgid "Importing..."
 msgstr "Duke importuar..."
 
+msgid "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
+msgstr "Te Shto Libër, ju lexon PDF-në bashkë me ju dhe sugjeron cilësimet më të mira. Zgjidhni atë që ju pëlqen: ndihmon njësoj, cilindo që të zgjidhni."
+
 #~ msgid "In Add Book, the assistant is a calm light instead of the wizard character."
 #~ msgstr "Te Shto Libër, asistenti është një dritë e qetë në vend të personazhit të magjistarit."
 
@@ -6969,9 +6972,6 @@ msgstr "Ai përmban shtigje skedarësh të papritura. Përdorni një skedar .zip
 
 msgid "It didn't run here. Open the book and run it from its page."
 msgstr "Nuk u ekzekutua këtu. Hapni librin dhe ekzekutojeni nga faqja e tij."
-
-msgid "It guides you through adding each book. Pick the one you like: it helps the same way whichever you choose."
-msgstr "Ju udhëheq gjatë shtimit të çdo libri. Zgjidhni atë që ju pëlqen: ndihmon njësoj, cilindo që të zgjidhni."
 
 msgid "It has an interactive activity."
 msgstr "Ka një aktivitet interaktiv."

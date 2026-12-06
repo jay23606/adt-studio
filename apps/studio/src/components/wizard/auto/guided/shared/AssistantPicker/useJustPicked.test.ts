@@ -1,19 +1,21 @@
 import { describe, expect, it } from "vitest"
-import { nextPick, reactsTo } from "./useJustPicked"
+import { reactsTo, settlePick, type Pick } from "./useJustPicked"
 
 describe("the pick a reaction plays for", () => {
-  it("counts every pick, so each one mounts a fresh reaction", () => {
-    const first = nextPick(null, "emo")
-    expect(first).toEqual({ id: "emo", n: 1 })
-    const second = nextPick(first, "orb")
-    expect(second).toEqual({ id: "orb", n: 2 })
-    expect(nextPick(second, "emo")).toEqual({ id: "emo", n: 3 })
-  })
-
   it("reacts only for the assistant just picked here", () => {
+    const pick: Pick = { id: "space", n: 1 }
     expect(reactsTo(null, "wizard")).toBe(false)
-    const pick = nextPick(null, "space")
     expect(reactsTo(pick, "space")).toBe(true)
     expect(reactsTo(pick, "wizard")).toBe(false)
+  })
+
+  it("drops the pick once the saved assistant changes elsewhere, so coming back never replays the cheer", () => {
+    const pick: Pick = { id: "emo", n: 1 }
+    expect(settlePick(pick, "emo")).toBe(pick)
+    expect(settlePick(null, "emo")).toBeNull()
+    // Another window switches to the wizard, then back to Emo: nothing reacts.
+    const afterWizard = settlePick(pick, "wizard")
+    expect(afterWizard).toBeNull()
+    expect(reactsTo(settlePick(afterWizard, "emo"), "emo")).toBe(false)
   })
 })

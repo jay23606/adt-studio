@@ -22,7 +22,7 @@ export function AssistantScene(_props: OnboardingStepProps) {
   return (
     <div className={`animate-onboarding-fade-in flex h-full w-full items-stretch gap-7 px-10 py-7 ${ACCENT}`}>
       <div className="flex w-[46%] min-w-0 flex-col justify-center">
-        <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ob-accent)]">
+        <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ob-accent-strong)]">
           <Sparkles className="h-4 w-4" strokeWidth={2.4} />
           <Trans>Your assistant</Trans>
         </div>
@@ -30,7 +30,7 @@ export function AssistantScene(_props: OnboardingStepProps) {
           <Trans>Meet your assistant</Trans>
         </h2>
         <p className="mt-2.5 text-[14px] leading-relaxed text-[var(--ob-muted)]">
-          <Trans>It guides you through adding each book. Pick the one you like: it helps the same way whichever you choose.</Trans>
+          <Trans>In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose.</Trans>
         </p>
         <AssistantPicker label={t`Assistant`} pick={pick} onPick={choose} size="compact" className={`mt-4 ${ACCENT}`} />
       </div>

@@ -1,5 +1,5 @@
-import { useCallback, useState } from "react"
-import { setAssistantPrefs, type AssistantId } from "@/hooks/use-assistant-prefs"
+import { useCallback, useRef, useState } from "react"
+import { setAssistantPrefs, useAssistantPrefs, type AssistantId } from "@/hooks/use-assistant-prefs"
 
 /**
  * A pick the person just made: which assistant, and a count that goes up with every pick. The
@@ -12,9 +12,13 @@ export interface Pick {
   n: number
 }
 
-/** The pick after `id` is picked. */
-export function nextPick(previous: Pick | null, id: AssistantId): Pick {
-  return { id, n: (previous?.n ?? 0) + 1 }
+/**
+ * The pick still in force once the saved assistant is `saved`: none once it changed some other way
+ * (another window, Add Book's top bar), so coming back to the same assistant later never replays
+ * the cheer.
+ */
+export function settlePick(pick: Pick | null, saved: AssistantId): Pick | null {
+  return pick && pick.id !== saved ? null : pick
 }
 
 /** Whether `pick` is a reaction `id` should play (the person just picked it). */
@@ -27,10 +31,17 @@ export function reactsTo(pick: Pick | null, id: AssistantId): pick is Pick {
  * made here, and `choose`, which saves the assistant and records the pick.
  */
 export function useJustPicked() {
+  const [prefs] = useAssistantPrefs()
   const [pick, setPick] = useState<Pick | null>(null)
+  // The count only goes up (even after a pick is dropped), so every pick has its own key.
+  const count = useRef(0)
+  const settled = settlePick(pick, prefs.assistant)
+  // Dropped during render, so no child ever sees the stale pick next to the new assistant.
+  if (settled !== pick) setPick(settled)
   const choose = useCallback((id: AssistantId) => {
     setAssistantPrefs({ assistant: id })
-    setPick((previous) => nextPick(previous, id))
+    count.current += 1
+    setPick({ id, n: count.current })
   }, [])
-  return { pick, choose }
+  return { pick: settled, choose }
 }

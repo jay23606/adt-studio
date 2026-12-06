@@ -6749,6 +6749,9 @@ msgstr "Imported:"
 msgid "Importing..."
 msgstr "Importing..."
 
+msgid "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
+msgstr "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
+
 #~ msgid "In Add Book, the assistant is a calm light instead of the wizard character."
 #~ msgstr "In Add Book, the assistant is a calm light instead of the wizard character."
 
@@ -6967,9 +6970,6 @@ msgstr "It contains unexpected file paths. Use a .zip exported from ADT Studio."
 
 msgid "It didn't run here. Open the book and run it from its page."
 msgstr "It didn't run here. Open the book and run it from its page."
-
-msgid "It guides you through adding each book. Pick the one you like: it helps the same way whichever you choose."
-msgstr "It guides you through adding each book. Pick the one you like: it helps the same way whichever you choose."
 
 msgid "It has an interactive activity."
 msgstr "It has an interactive activity."

@@ -30,7 +30,9 @@ interface Shown {
  * elsewhere (another window) only crossfades. Reduced motion: crossfades only.
  * Decoration only (aria-hidden): the picker announces the pick.
  *   layout  "row": figure left, bubble right (Settings). "column": bubble above, figure below
- *           with its name under it (the onboarding stage).
+ *           with its look under it (the onboarding stage: says what the pick is, the calm light
+ *           included; it changes with the figure, not before it).
+ * The bubble's words only animate when the speaker's name changes (to or from the calm light).
  */
 export function AssistantStage({ pick, size, layout = "row", className }: { pick: Pick | null; size: number; layout?: "row" | "column"; className?: string }) {
   const { i18n } = useLingui()
@@ -56,7 +58,7 @@ export function AssistantStage({ pick, size, layout = "row", className }: { pick
   )
   const bubble = (
     <Bubble tail={layout === "row" ? "left" : "down"}>
-      <span key={id} className="ap-say block">
+      <span key={name} className="ap-say block">
         <strong className="font-semibold">{name}:</strong> <Trans>Drop a PDF and I&apos;ll read it. Together we pick the best settings for this book.</Trans>
       </span>
     </Bubble>
@@ -75,12 +77,12 @@ export function AssistantStage({ pick, size, layout = "row", className }: { pick
       <div className="w-full max-w-[300px]">{bubble}</div>
       <div className="relative mt-3">
         {/* A soft floor shadow, so the character stands on the stage (the light floats: none). */}
-        {id !== "orb" && <span className="absolute bottom-[4%] left-1/2 h-[9%] w-[52%] -translate-x-1/2 rounded-[50%] bg-black/10 blur-[6px] dark:bg-black/40" />}
+        {shown.id !== "orb" && <span className="absolute bottom-[4%] left-1/2 h-[9%] w-[52%] -translate-x-1/2 rounded-[50%] bg-black/10 blur-[6px] dark:bg-black/40" />}
         <div className="relative">{figure}</div>
       </div>
-      <span key={id} className="ap-say mt-2 rounded-full bg-card/90 px-3 py-1 text-[12.5px] font-semibold text-foreground shadow-[0_0_0_1px_var(--border),0_4px_12px_-6px_rgba(0,0,0,0.25)]">
-        {i18n._(assistantOption(id).label)}
-      </span>
+      <p key={shown.k} className="ap-caption mt-2 min-h-[2lh] max-w-[300px] text-balance text-center text-[13px] leading-snug text-foreground/75">
+        {i18n._(assistantOption(shown.id).look)}
+      </p>
     </div>
   )
 }

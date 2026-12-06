@@ -2431,7 +2431,7 @@ msgstr "Modelo do assistente salvo"
 #~ msgstr "Estilo do assistente"
 
 msgid "assistant wizard character book calm light serious orb add book"
-msgstr "assistente mago personagem livro luz calma sério orbe adicionar livro"
+msgstr "assistente mago personagem livro luz tranquila sério orbe adicionar livro"
 
 #~ msgid "assistant wizard character calm serious orb add book"
 #~ msgstr "assistente mago personagem calmo sério esfera adicionar livro"
@@ -2964,7 +2964,7 @@ msgid "Calls"
 msgstr "Chamadas"
 
 msgid "Calm light"
-msgstr "Luz calma"
+msgstr "Luz tranquila"
 
 msgid "Can I change it later?"
 msgstr "Posso mudar depois?"
@@ -4721,7 +4721,7 @@ msgid "Drop a part <0>.zip</0> here, or browse"
 msgstr "Solte aqui uma parte <0>.zip</0> ou escolha um arquivo"
 
 msgid "Drop a PDF and I'll read it. Together we pick the best settings for this book."
-msgstr "Solte um PDF e eu o leio. Juntos escolhemos as melhores configurações para este livro."
+msgstr "Arraste seu PDF para cá que eu leio para você. Juntos escolhemos as melhores configurações para este livro."
 
 msgid "Drop a ZIP archive here"
 msgstr "Solte um arquivo ZIP aqui"
@@ -6749,6 +6749,9 @@ msgstr "Importado:"
 msgid "Importing..."
 msgstr "Importando..."
 
+msgid "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
+msgstr "No Adicionar livro, ele lê seu PDF com você e sugere as melhores configurações. Escolha o que preferir: ele ajuda do mesmo jeito, seja qual for."
+
 #~ msgid "In Add Book, the assistant is a calm light instead of the wizard character."
 #~ msgstr "Em Adicionar livro, o assistente é uma luz calma em vez do personagem mago."
 
@@ -6967,9 +6970,6 @@ msgstr "Ele contém caminhos de arquivo inesperados. Use um arquivo .zip exporta
 
 msgid "It didn't run here. Open the book and run it from its page."
 msgstr "Não rodou aqui. Abra o livro e rode pela página dele."
-
-msgid "It guides you through adding each book. Pick the one you like: it helps the same way whichever you choose."
-msgstr "Ele guia você ao adicionar cada livro. Escolha o que preferir: ele ajuda do mesmo jeito, seja qual for."
 
 msgid "It has an interactive activity."
 msgstr "Tem uma atividade interativa."
@@ -13421,7 +13421,7 @@ msgid "Sun"
 msgstr "Sol"
 
 msgid "Sunny"
-msgstr "Solar"
+msgstr "Descolado"
 
 msgid "Sweet"
 msgstr "Fofo"

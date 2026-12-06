@@ -741,6 +741,9 @@ msgstr "{pdfFilename} · {pageCount} faqe"
 msgid "{pendingActivities} {pendingActivities, plural, one {activity page also needs} other {activity pages also need}} a fix"
 msgstr "{pendingActivities} {pendingActivities, plural, one {faqe aktiviteti ka} other {faqe aktivitetesh kanë}} gjithashtu nevojë për rregullim"
 
+msgid "{picked} is now your assistant."
+msgstr "{picked} tani është asistenti juaj."
+
 msgid "{position} of {total}"
 msgstr "{position} nga {total}"
 
@@ -6967,6 +6970,9 @@ msgstr "Ai përmban shtigje skedarësh të papritura. Përdorni një skedar .zip
 msgid "It didn't run here. Open the book and run it from its page."
 msgstr "Nuk u ekzekutua këtu. Hapni librin dhe ekzekutojeni nga faqja e tij."
 
+msgid "It guides you through adding each book. Pick the one you like: it helps the same way whichever you choose."
+msgstr "Ju udhëheq gjatë shtimit të çdo libri. Zgjidhni atë që ju pëlqen: ndihmon njësoj, cilindo që të zgjidhni."
+
 msgid "It has an interactive activity."
 msgstr "Ka një aktivitet interaktiv."
 
@@ -7895,6 +7901,9 @@ msgstr "Referenca mjekësore"
 
 msgid "Medium"
 msgstr "Mesatar"
+
+msgid "Meet your assistant"
+msgstr "Njihuni me asistentin tuaj"
 
 msgid "Merge"
 msgstr "Bashko"
@@ -16133,6 +16142,9 @@ msgstr "Ju pyetët:"
 msgid "You can change it later"
 msgstr "Mund ta ndryshosh më vonë"
 
+msgid "You can change it later in Settings → Appearance."
+msgstr "Mund ta ndryshoni më vonë te Cilësime → Pamja."
+
 msgid "You can change it until you set up the book. To have the finished book in more languages, add them later from the book's Translate step."
 msgstr "Mund ta ndryshoni derisa ta konfiguroni librin. Që libri i përfunduar të jetë në më shumë gjuhë, shtojini më vonë nga hapi Përkthe i librit."
 
@@ -16247,6 +16259,9 @@ msgstr "IA-ja juaj, çelësat tuaj."
 
 msgid "Your answer"
 msgstr "Përgjigjja jote"
+
+msgid "Your assistant"
+msgstr "Asistenti juaj"
 
 msgid "Your book"
 msgstr "Libri yt"

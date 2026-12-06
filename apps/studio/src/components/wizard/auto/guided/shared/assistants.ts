@@ -36,3 +36,8 @@ export const ASSISTANT_OPTIONS: AssistantOption[] = ASSISTANT_IDS.map((id) => ({
 export function assistantArt(id: Exclude<AssistantId, "orb">, art: AssistantArt): string {
   return id === "wizard" ? `/add-book/wizard-${art}.png` : `/add-book/assistants/${id}/${art}.webp`
 }
+
+/** The picker's entry for `id` (its label and look). */
+export function assistantOption(id: AssistantId): AssistantOption {
+  return ASSISTANT_OPTIONS.find((option) => option.id === id) ?? ASSISTANT_OPTIONS[0]
+}

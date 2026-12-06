@@ -741,6 +741,9 @@ msgstr "{pdfFilename} · {pageCount} pages"
 msgid "{pendingActivities} {pendingActivities, plural, one {activity page also needs} other {activity pages also need}} a fix"
 msgstr "{pendingActivities} {pendingActivities, plural, one {page d’activité a} other {pages d’activité ont}} aussi besoin d’une correction"
 
+msgid "{picked} is now your assistant."
+msgstr "{picked} est désormais votre assistant."
+
 msgid "{position} of {total}"
 msgstr "{position} sur {total}"
 
@@ -6967,6 +6970,9 @@ msgstr "Il contient des chemins de fichiers inattendus. Utilisez un fichier .zip
 msgid "It didn't run here. Open the book and run it from its page."
 msgstr "Cela n'a pas tourné ici. Ouvrez le livre et lancez-le depuis sa page."
 
+msgid "It guides you through adding each book. Pick the one you like: it helps the same way whichever you choose."
+msgstr "Il vous guide pour ajouter chaque livre. Choisissez celui qui vous plaît : il aide de la même façon, quel que soit votre choix."
+
 msgid "It has an interactive activity."
 msgstr "La page contient une activité interactive."
 
@@ -7895,6 +7901,9 @@ msgstr "Références médicales"
 
 msgid "Medium"
 msgstr "Moyen"
+
+msgid "Meet your assistant"
+msgstr "Découvrez votre assistant"
 
 msgid "Merge"
 msgstr "Fusionner"
@@ -16133,6 +16142,9 @@ msgstr "Vous avez demandé :"
 msgid "You can change it later"
 msgstr "Vous pourrez changer ce choix plus tard"
 
+msgid "You can change it later in Settings → Appearance."
+msgstr "Vous pourrez le changer plus tard dans Paramètres → Apparence."
+
 msgid "You can change it until you set up the book. To have the finished book in more languages, add them later from the book's Translate step."
 msgstr "Vous pouvez la changer jusqu'à la création du livre. Pour avoir le livre final en plusieurs langues, ajoutez-les plus tard depuis l'étape Traduire du livre."
 
@@ -16247,6 +16259,9 @@ msgstr "Votre IA, vos clés."
 
 msgid "Your answer"
 msgstr "Votre réponse"
+
+msgid "Your assistant"
+msgstr "Votre assistant"
 
 msgid "Your book"
 msgstr "Votre livre"

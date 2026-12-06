@@ -739,6 +739,9 @@ msgstr "{pdfFilename} · {pageCount} páginas"
 msgid "{pendingActivities} {pendingActivities, plural, one {activity page also needs} other {activity pages also need}} a fix"
 msgstr "{pendingActivities} {pendingActivities, plural, one {página de atividade também precisa} other {páginas de atividade também precisam}} de uma correção"
 
+msgid "{picked} is now your assistant."
+msgstr "{picked} agora é seu assistente."
+
 msgid "{position} of {total}"
 msgstr "{position} de {total}"
 
@@ -6965,6 +6968,9 @@ msgstr "Ele contém caminhos de arquivo inesperados. Use um arquivo .zip exporta
 msgid "It didn't run here. Open the book and run it from its page."
 msgstr "Não rodou aqui. Abra o livro e rode pela página dele."
 
+msgid "It guides you through adding each book. Pick the one you like: it helps the same way whichever you choose."
+msgstr "Ele guia você ao adicionar cada livro. Escolha o que preferir: ele ajuda do mesmo jeito, seja qual for."
+
 msgid "It has an interactive activity."
 msgstr "Tem uma atividade interativa."
 
@@ -7893,6 +7899,9 @@ msgstr "Referências médicas"
 
 msgid "Medium"
 msgstr "Médio"
+
+msgid "Meet your assistant"
+msgstr "Conheça seu assistente"
 
 msgid "Merge"
 msgstr "Mesclar"
@@ -16131,6 +16140,9 @@ msgstr "Você perguntou:"
 msgid "You can change it later"
 msgstr "Você pode mudar depois"
 
+msgid "You can change it later in Settings → Appearance."
+msgstr "Você pode trocar depois em Configurações → Aparência."
+
 msgid "You can change it until you set up the book. To have the finished book in more languages, add them later from the book's Translate step."
 msgstr "Você pode mudar até configurar o livro. Para ter o livro pronto em mais idiomas, adicione-os depois na etapa Traduzir do livro."
 
@@ -16245,6 +16257,9 @@ msgstr "Sua IA, suas chaves."
 
 msgid "Your answer"
 msgstr "Sua resposta"
+
+msgid "Your assistant"
+msgstr "Seu assistente"
 
 msgid "Your book"
 msgstr "Seu livro"

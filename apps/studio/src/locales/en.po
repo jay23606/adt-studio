@@ -739,6 +739,9 @@ msgstr "{pdfFilename} · {pageCount} pages"
 msgid "{pendingActivities} {pendingActivities, plural, one {activity page also needs} other {activity pages also need}} a fix"
 msgstr "{pendingActivities} {pendingActivities, plural, one {activity page also needs} other {activity pages also need}} a fix"
 
+msgid "{picked} is now your assistant."
+msgstr "{picked} is now your assistant."
+
 msgid "{position} of {total}"
 msgstr "{position} of {total}"
 
@@ -6965,6 +6968,9 @@ msgstr "It contains unexpected file paths. Use a .zip exported from ADT Studio."
 msgid "It didn't run here. Open the book and run it from its page."
 msgstr "It didn't run here. Open the book and run it from its page."
 
+msgid "It guides you through adding each book. Pick the one you like: it helps the same way whichever you choose."
+msgstr "It guides you through adding each book. Pick the one you like: it helps the same way whichever you choose."
+
 msgid "It has an interactive activity."
 msgstr "It has an interactive activity."
 
@@ -7893,6 +7899,9 @@ msgstr "Medical references"
 
 msgid "Medium"
 msgstr "Medium"
+
+msgid "Meet your assistant"
+msgstr "Meet your assistant"
 
 msgid "Merge"
 msgstr "Merge"
@@ -16131,6 +16140,9 @@ msgstr "You asked:"
 msgid "You can change it later"
 msgstr "You can change it later"
 
+msgid "You can change it later in Settings → Appearance."
+msgstr "You can change it later in Settings → Appearance."
+
 msgid "You can change it until you set up the book. To have the finished book in more languages, add them later from the book's Translate step."
 msgstr "You can change it until you set up the book. To have the finished book in more languages, add them later from the book's Translate step."
 
@@ -16245,6 +16257,9 @@ msgstr "Your AI, your keys."
 
 msgid "Your answer"
 msgstr "Your answer"
+
+msgid "Your assistant"
+msgstr "Your assistant"
 
 msgid "Your book"
 msgstr "Your book"

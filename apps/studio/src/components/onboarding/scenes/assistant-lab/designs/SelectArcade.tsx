@@ -40,9 +40,9 @@ function cursorPath(w: number, h: number) {
 }
 
 /**
- * Character select, arcade cut: a "Player 1" card on the left with the picked one big and live and
+ * Character select, arcade cut: a card on the left with the picked one big and live and
  * its name on a slanted plate, and a 3×3 roster of clipped-corner tiles on the right (native radios).
- * A thick "1P" cursor slides to the pick; the plate stamps in and the character shakes once.
+ * A thick cursor slides to the pick; the plate stamps in and the character shakes once.
  * "Surprise me" runs the cursor across the roster before it lands.
  */
 export function SelectArcade({ cast }: VariantProps) {
@@ -134,12 +134,9 @@ export function SelectArcade({ cast }: VariantProps) {
       style={{ "--spot-accent": accent, "--sa4-accent": accent, "--sa4-under": fx > 0 ? tint.under : accent } as CSSProperties}
       className={`sa4-root animate-onboarding-fade-in flex h-full w-full items-stretch gap-6 px-10 py-6 ${ACCENT}`}
     >
-      {/* The player card */}
+      {/* The picked one */}
       <section aria-label={t`Your pick`} className="sa4-card relative flex w-[45%] min-w-0 flex-col items-center overflow-hidden rounded-2xl border border-[var(--ob-border)] px-5 pb-4 pt-4">
         {fx > 0 && <span key={`wipe-${fx}`} aria-hidden className="sa4-wipe" />}
-        <div aria-hidden className="sa4-p1 relative self-start">
-          <Trans comment="Arcade-style label on the card that shows the picked assistant; means 'your pick'">Player 1</Trans>
-        </div>
         <div className="relative flex min-h-0 w-full flex-1 flex-col items-center justify-center">
           <SpotBubble key={greet.n} words={greet.words} shown={greet.shown} name={name(current)} look="comic" shape="rounded" className="mb-2 max-w-[290px] text-[14px]" />
           <div key={`shake-${fx}`} className={fx > 0 ? "sa4-shake" : undefined}>
@@ -227,7 +224,6 @@ export function SelectArcade({ cast }: VariantProps) {
               <svg width={box.w} height={box.h} className="absolute inset-0 overflow-visible">
                 <path d={cursorPath(box.w, box.h)} fill="none" strokeWidth={STROKE} className="sa4-cursor-line" />
               </svg>
-              <span className="sa4-1p">1P</span>
             </div>
           )}
         </div>

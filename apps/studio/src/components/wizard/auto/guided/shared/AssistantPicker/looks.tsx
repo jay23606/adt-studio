@@ -75,7 +75,7 @@ const coin = (c: string) => (
 const bokeh = (c: string) => <circle r="9" fill={c} opacity=".35" />
 
 export const LOOKS: Record<AssistantId, Look> = {
-  wizard: { accent: "#ffd65c", vibe: msg`Classic and cheerful`, motion: "twinkle", shapes: [sparkle, sparkle, dot], colors: ["#ffd65c", "#ffffff", "#9cc2ff"] },
+  wizard: { accent: "#6f9dff", vibe: msg`Classic and cheerful`, motion: "twinkle", shapes: [sparkle, sparkle, dot], colors: ["#ffd65c", "#ffffff", "#9cc2ff"] },
   nerdy: { accent: "#7dffa0", vibe: msg`Curious, loves the details`, motion: "rise", shapes: [atom, bubble, flask, bubble], colors: ["#9dffb6", "#c9ffd6"] },
   emo: { accent: "#c08cff", vibe: msg`Chill, a little moody`, motion: "rise", shapes: [note, sparkle, note], colors: ["#d2b0ff", "#ffffff"] },
   rocker: { accent: "#ff6b4a", vibe: msg`Loud, bold, all in`, motion: "rise", shapes: [note, bolt, note, sparkle], colors: ["#ffcf4a", "#ff8a5c", "#ffffff"] },

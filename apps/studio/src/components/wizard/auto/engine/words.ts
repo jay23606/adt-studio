@@ -9,7 +9,7 @@ import type { SetupBookFactId, SetupRuleId, SetupSettingId } from "@adt/types"
 
 export const FACT_SHORT: Record<SetupBookFactId, Record<string, MessageDescriptor>> = {
   genre: { story: msg`A story`, textbook: msg`A school book`, reference: msg`Information` },
-  // Asked as Yes or No: "some" and "many" differ only in how sure the engine is, so both say Yes.
+  // "some" and "many" differ only in how sure the engine is, so both say Yes.
   exercises: { none: msg`No`, some: msg`Yes`, many: msg`Yes` },
   composition: {
     "text-in-art": msg`On the picture`,
@@ -51,11 +51,7 @@ export const SETTING_NAME: Record<SetupSettingId, MessageDescriptor> = {
   figureExtraction: msg`Maps and labelled drawings`,
 }
 
-/**
- * A short tag shown beside a value's plain name: for facing pages, the publishing industry's own
- * word ("Two facing pages joined" · Spread); for a page layout, how it is made (from a template, or
- * by the AI page by page).
- */
+/** A short tag shown beside a value's plain name. */
 export const SETTING_TERM: Partial<Record<SetupSettingId, Record<string, MessageDescriptor>>> = {
   renderStrategy: {
     llm: msg`Made with AI`,
@@ -116,7 +112,7 @@ export const RULE_WHY: Partial<Record<string, MessageDescriptor>> = {
   "render-keep-page": msg`The words sit on the pictures, so we keep your page as it is.`,
   "render-overlay-no-text-layer": msg`The words sit on the pictures, but your PDF is a scan (its words can't be selected), so the AI types them again over the page.`,
   "render-overlay-no-text-beside": msg`The words sit beside the pictures, but your PDF is a scan (its words can't be selected), so the AI types them again over the page.`,
-  "render-side-by-side": msg`The words sit beside the pictures, so they can go side by side.`,
+  "render-side-by-side": msg`The words have their own space next to or below the pictures, so each screen shows the picture with its words beside it.`,
   "render-reflow": msg`The book is mostly words, so they can flow to fit the screen.`,
   "group-joined-spreads": msg`Pictures run across two facing pages.`,
   "group-facing-pages": msg`The book is laid out in two-page openings: a page of text faces a page of picture.`,

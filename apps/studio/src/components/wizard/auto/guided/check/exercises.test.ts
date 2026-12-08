@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest"
 import { setupFactsKey, type SetupFact, type SetupRecommendation } from "@adt/types"
-import { exercisesYesNo } from "./exercises"
+
+// The macros aren't compiled under vitest; the engine's modules use them.
+vi.mock("@lingui/core/macro", () => ({ msg: (s: TemplateStringsArray) => ({ id: s.join("") }) }))
+const { exercisesYesNo } = await import("./exercises")
 
 // The Lingui macros are compile-time; the root vitest config does not load the
 // plugin, so stand them in the way the other studio unit tests do.
@@ -18,7 +21,6 @@ vi.mock("@lingui/core/macro", () => ({
 const base = { genre: "textbook", composition: "text-mostly", diagrams: "none" }
 const row = (activities: boolean) => ({ activitiesGenerator: { value: activities, rule: "x" } })
 
-/** A school book whose "some" keeps activities off (few places to answer), unless `someOn`. */
 function rec(someOn: boolean, preset = "textbook"): SetupRecommendation {
   const on = (v: boolean) => (preset === "textbook" ? v : false)
   return {
@@ -49,6 +51,13 @@ describe("exercisesYesNo", () => {
 
   it("No is 'none'", () => {
     expect(exercisesYesNo(rec(true), fact("many"), { ...base, exercises: "none" })).toEqual({ order: ["many", "none"], chosen: "none", guess: "many" })
+  })
+
+  it("switching Yes back to No when the engine said 'many': No is picked, the guess stays Yes, the order stays put", () => {
+    const yes = exercisesYesNo(rec(true), fact("many"), { ...base, exercises: "many" })
+    const no = exercisesYesNo(rec(true), fact("many"), { ...base, exercises: "none" })
+    expect(yes).toEqual({ order: ["many", "none"], chosen: "many", guess: "many" })
+    expect(no).toEqual({ order: ["many", "none"], chosen: "none", guess: "many" })
   })
 
   it("for a kind of book that makes no activities, Yes and No only say whether there are exercises", () => {

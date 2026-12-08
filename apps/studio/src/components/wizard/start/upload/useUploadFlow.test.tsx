@@ -9,7 +9,7 @@ vi.mock("@/hooks/use-books", () => ({ useBooks: () => ({ data: [] }) }))
 vi.mock("@/components/ui/file-drop-overlay", () => ({ useFileDropZone: () => ({ overlay: null }) }))
 vi.mock("@/components/wizard/core/pdf/usePageThumb", () => ({ usePageThumb: () => null }))
 vi.mock("@/components/wizard/core/pdf/pdfMetadata", () => ({ getCachedPdfPageCount: () => 12, getPdfPageCount: async () => 12 }))
-vi.mock("@/components/wizard/core/fields/PdfField", () => ({ suggestLabel: () => "book", suggestUniqueLabel: () => "book" }))
+vi.mock("@/components/wizard/core/fields/bookName", () => ({ suggestLabel: () => "book", suggestUniqueLabel: () => "book" }))
 
 afterEach(cleanup)
 
@@ -41,7 +41,6 @@ describe("useUploadFlow", () => {
   it("drops the language picked for one PDF when another replaces it", () => {
     render(<Harness />)
     act(() => form.setFieldValue("file", pdf("a.pdf")))
-    // Picked on Check for the first PDF: its variety, and a translation.
     act(() => {
       form.setFieldValue("editingLanguage", "pt-BR")
       form.setFieldValue("outputLanguages", ["pt-BR"])

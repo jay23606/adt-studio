@@ -4,7 +4,6 @@ import { msg } from "@lingui/core/macro"
 import type { SetupFact, SetupRecommendation, SetupSettingId } from "@adt/types"
 import { cn } from "@/lib/utils"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
-import { Smartphone, ThumbsUp, TriangleAlert } from "lucide-react"
 import { OptionsHelp } from "./OptionsHelp"
 import { TermLabel, TermTag } from "./TermTag"
 import { useExplain } from "./ExplainProvider"
@@ -12,7 +11,8 @@ import { Screen } from "./Screen"
 import { morph } from "./motion"
 import { CompactOptionsContext } from "./optionsLayout"
 import { Citation } from "./Citation"
-import { FACT_GUIDE, type OptionGuide } from "./optionGuide"
+import { FACT_GUIDE, type LayoutGlance, type OptionGuide } from "./optionGuide"
+import { GlanceRows } from "./GlanceRows"
 import { settingsFor, settingsTouchedBy, type FactAnswers } from "../../engine/answers"
 import { FACT_LONG, FACT_SHORT } from "../../engine/words"
 import { FACT_HINT, plainTitle } from "./words"
@@ -24,9 +24,8 @@ import { factArt } from "./art/ConceptArt"
 import "./question.css"
 
 /**
- * After a pick another card lands under the pointer (the old pick takes the clicked card's place);
- * its details stay closed until the pointer has moved away from where it clicked, so they don't
- * pop open over the change.
+ * After a pick another card lands under the pointer; its details stay closed until the pointer
+ * moves away from where it clicked, so they don't pop open over the change.
  */
 let hoverHeld = false
 function holdHover(x: number, y: number) {
@@ -48,7 +47,7 @@ const NARROW = 520
  * One card: a label and a line, with the book as it would come out (`look`) or a drawing (`art`)
  * when the user's pages wouldn't tell the options apart.
  */
-export type LookOption = { value: string; label: string; /** The industry term ("Spread", "Fixed layout"), shown beside the label. */ term?: string; line: string; look: Look; guess: boolean; art?: ReactNode; more?: string; phone?: string; /** Books it suits, and its downside (page layouts). */ best?: string; watch?: string; tag?: ReactNode; guide?: OptionGuide; why?: ReactNode }
+export type LookOption = { value: string; label: string; term?: string; line: string; look: Look; guess: boolean; art?: ReactNode; more?: string; glance?: LayoutGlance; tag?: ReactNode; guide?: OptionGuide; why?: ReactNode }
 
 /** The room a card's details can take: the page between the top bar and the bottom bar (or the window). */
 function roomAround(el: HTMLElement): { top: number; bottom: number } {
@@ -94,7 +93,8 @@ function LookCard({ rec, option, page, narrow, compact = false, chosen, first, o
   const srcs = useScreenImages(file, pages)
   // Compact (the options under a pick) draws like the narrow row: a small picture beside the words.
   const row = narrow || compact
-  const { line } = option
+  // The line without its full stop: the name below adds one (no "..").
+  const line = option.line.replace(/[.!?。]+\s*$/u, "")
   const name = option.label
   const term = option.term
   const label = term ? t`${name} (${term})` : name
@@ -142,7 +142,9 @@ function LookCard({ rec, option, page, narrow, compact = false, chosen, first, o
   // Hovering a card (a pointer resting on it) grows it: its details open from its edge as one piece
   // with it (question.css .opt-details): what it does, the books it suits, how it reads on a phone and
   // its downside. Touch and keyboard users get the same through Explain the options.
-  const best = option.best ?? (option.guide ? i18n._(option.guide.examples) : undefined)
+  const best = option.glance ? i18n._(option.glance.best) : option.guide ? i18n._(option.guide.examples) : undefined
+  const phone = option.glance && i18n._(option.glance.phone)
+  const watch = option.glance && i18n._(option.glance.watch)
   return (
     <HoverCard openDelay={450} closeDelay={80} open={open} onOpenChange={(o) => !(o && hoverHeld) && setOpen(o)}>
       <HoverCardTrigger asChild>{card}</HoverCardTrigger>
@@ -160,38 +162,9 @@ function LookCard({ rec, option, page, narrow, compact = false, chosen, first, o
           {option.term && <TermTag>{option.term}</TermTag>}
         </p>
         <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">{option.more ?? option.line}</p>
-        {(best || option.phone || option.watch) && (
+        {(best || phone || watch) && (
           <ul className="mt-3 flex flex-col gap-2 border-t border-border pt-3 text-[13px] leading-snug">
-            {best && (
-              <li className="flex gap-2">
-                <ThumbsUp aria-hidden className="mt-0.5 size-3.5 shrink-0 text-brand-500" />
-                <span>
-                  <span className="font-medium">{option.best ? <Trans>Best for:</Trans> : <Trans>Books like this:</Trans>}</span> <span className="text-muted-foreground">{best}</span>
-                </span>
-              </li>
-            )}
-            {option.phone && (
-              <li className="flex gap-2">
-                <Smartphone aria-hidden className="mt-0.5 size-3.5 shrink-0 text-brand-500" />
-                <span>
-                  <span className="font-medium">
-                    <Trans>On a phone:</Trans>
-                  </span>{" "}
-                  <span className="text-muted-foreground">{option.phone}</span>
-                </span>
-              </li>
-            )}
-            {option.watch && (
-              <li className="flex gap-2">
-                <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0 text-amber-500" />
-                <span>
-                  <span className="font-medium">
-                    <Trans>Keep in mind:</Trans>
-                  </span>{" "}
-                  <span className="text-muted-foreground">{option.watch}</span>
-                </span>
-              </li>
-            )}
+            <GlanceRows size="sm" best={best} bestLabel={option.glance ? undefined : <Trans>Books like this:</Trans>} phone={phone} watch={watch} />
           </ul>
         )}
       </HoverCardContent>
@@ -204,7 +177,7 @@ function LookCard({ rec, option, page, narrow, compact = false, chosen, first, o
  * would come out, drawn on one of the user's own pages, a plain label and one short line. The
  * picked card lifts with an accent edge; the others' pictures sit back a little.
  */
-export function LookChoices({ rec, options, page, chosen, guessing, onPick, file, labelId }: { rec: SetupRecommendation; options: LookOption[]; page: number; chosen?: string; /** `chosen` is only the guess so far (Explain the options says "my guess", not "your pick"). */ guessing?: boolean; onPick: (value: string, card: HTMLElement | null) => void; file: File | null | undefined; labelId: string }) {
+export function LookChoices({ rec, options, page, chosen, onPick, file, labelId }: { rec: SetupRecommendation; options: LookOption[]; page: number; chosen?: string; onPick: (value: string, card: HTMLElement | null) => void; file: File | null | undefined; labelId: string }) {
   const { ref, box } = useBox()
   const compact = useContext(CompactOptionsContext)
   // Under a pick, the cards are its other options: the picked one is already shown large above.
@@ -220,13 +193,12 @@ export function LookChoices({ rec, options, page, chosen, guessing, onPick, file
     <div className="flex flex-col gap-2 pt-1">
       <div ref={ref} role="group" aria-labelledby={labelId} className="grid gap-3" style={{ gridTemplateColumns: narrow ? "minmax(0, 1fr)" : `repeat(${cols}, minmax(0, 1fr))` }}>
         {box.w > 0 && shown.map((o, i) => <LookCard key={o.value} rec={rec} option={o} page={page} narrow={narrow} compact={!!compact} chosen={chosen === o.value} first={i === 0} onPick={(card, at) => {
-              // A pick swaps in place: the cards keep their places (no sliding), the words and
-              // pictures crossfade, and the card now under the pointer keeps its details closed.
+              // A pick swaps in place; the card now under the pointer keeps its details closed.
               holdHover(at.x, at.y)
               morph(() => onPick(o.value, card))
             }} file={file} />)}
       </div>
-      {explains && <OptionsHelp open={help} onOpenChange={setHelp} rec={rec} options={options} page={page} chosen={chosen} guessing={guessing} file={file} onPick={(v) => { setHelp(false); onPick(v, null) }} />}
+      {explains && <OptionsHelp open={help} onOpenChange={setHelp} rec={rec} options={options} page={page} chosen={chosen} file={file} onPick={(v) => { setHelp(false); onPick(v, null) }} />}
     </div>
   )
 }
@@ -236,7 +208,7 @@ export function LookChoices({ rec, options, page, chosen, guessing, onPick, file
  * up, on the page that shows the fact, with what you'd get in plain words ("Picture beside the
  * words"), or the answer's own hint when that wouldn't tell the answers apart.
  */
-export function PreviewChoices({ rec, fact, order, answers, chosen, guessing, onAnswer, file, labelId, guessValue = fact.value }: { rec: SetupRecommendation; fact: SetupFact; order: string[]; answers: FactAnswers; chosen?: string; guessing?: boolean; /** The option the engine recommends (its own answer, unless the screen shows that answer as another option). */ guessValue?: string; onAnswer: (value: string, card: HTMLElement | null) => void; file: File | null | undefined; labelId: string }) {
+export function PreviewChoices({ rec, fact, order, answers, chosen, onAnswer, file, labelId, guessValue = fact.value }: { rec: SetupRecommendation; fact: SetupFact; order: string[]; answers: FactAnswers; chosen?: string; guessValue?: string; onAnswer: (value: string, card: HTMLElement | null) => void; file: File | null | undefined; labelId: string }) {
   const { i18n } = useLingui()
   const touched = settingsTouchedBy(rec, answers, fact.id)
   // The setting the answers differ on most visibly comes first.
@@ -257,11 +229,10 @@ export function PreviewChoices({ rec, fact, order, answers, chosen, guessing, on
     guide: FACT_GUIDE[fact.id]?.[value],
     why: value === guessValue ? <FactWhy fact={fact} file={file} /> : fact.secondOpinion === value && fact.secondOpinion !== fact.value ? <SecondWhy fact={fact} /> : undefined,
   }))
-  return <LookChoices rec={rec} options={options} page={fact.evidencePages[0] ?? rec.previewPage} chosen={chosen} guessing={guessing} onPick={onAnswer} file={file} labelId={labelId} />
+  return <LookChoices rec={rec} options={options} page={fact.evidencePages[0] ?? rec.previewPage} chosen={chosen} onPick={onAnswer} file={file} labelId={labelId} />
 }
 
-/** Whether two answers to a fact read the same on screen (exercises: "some" and "many" are both Yes). */
-export function sameAnswer(fact: string, a: string, b: string): boolean {
+function sameAnswer(fact: string, a: string, b: string): boolean {
   return fact === "exercises" ? (a === "none") === (b === "none") : a === b
 }
 

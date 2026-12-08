@@ -27,27 +27,24 @@ export function FactPick({ rec, fact, chat, file, sets, stacked }: { rec: SetupR
   const page = fact.evidencePages[0] ?? rec.previewPage
   const question = i18n._(QUESTION_SHORT[fact.id]!)
   const yesNo = fact.id === "exercises" ? exercisesYesNo(rec, fact, derived.current) : null
-  // What the cards show as picked: for exercises, Yes when activities are on.
   const shown = yesNo ? yesNo.chosen : value
 
-  if (fact.ask) {
-    const other = fact.secondOpinion && fact.secondOpinion !== fact.value ? fact.secondOpinion : null
-    const order = yesNo?.order ?? [fact.value, ...(other ? [other] : []), ...FACT_OPTIONS[fact.id].filter((v) => v !== fact.value && v !== other)]
+  // The guess first (then the second reading's, when asked); the order stays put while the user tries the others.
+  const other = fact.ask && fact.secondOpinion && fact.secondOpinion !== fact.value ? fact.secondOpinion : null
+  const order = yesNo?.order ?? [fact.value, ...(other ? [other] : []), ...FACT_OPTIONS[fact.id].filter((v) => v !== fact.value && v !== other)]
+  const choices = <PreviewChoices rec={rec} fact={fact} order={order} answers={derived.current} chosen={shown} guessValue={yesNo?.guess} onAnswer={(v) => chat.answer(fact.id, v)} file={file} labelId={labelId} />
+
+  if (fact.ask)
     return (
       <div className="flex flex-col gap-2">
         <Question id={labelId} stacked={stacked}>
           {question}
         </Question>
         {says != null && !stacked && <WizardReply says={says} className="mb-2 mt-1" />}
-        <CompactOptionsContext.Provider value="all">
-          <PreviewChoices rec={rec} fact={fact} order={order} answers={derived.current} chosen={shown} guessValue={yesNo?.guess} guessing={!(fact.id in chat.answers)} onAnswer={(v) => chat.answer(fact.id, v)} file={file} labelId={labelId} />
-        </CompactOptionsContext.Provider>
+        <CompactOptionsContext.Provider value="all">{choices}</CompactOptionsContext.Provider>
       </div>
     )
-  }
 
-  // The engine's pick first; the order stays put while the user tries the others.
-  const order = yesNo?.order ?? [fact.value, ...FACT_OPTIONS[fact.id].filter((v) => v !== fact.value)]
   const applies = settingsTouchedBy(rec, derived.current, fact.id)
   const touched = sets ? applies : []
   const result = touched
@@ -64,9 +61,7 @@ export function FactPick({ rec, fact, chat, file, sets, stacked }: { rec: SetupR
         <Question id={labelId} stacked={stacked}>
           {question}
         </Question>
-        <CompactOptionsContext.Provider value="all">
-          <PreviewChoices rec={rec} fact={fact} order={order} answers={derived.current} chosen={shown} guessValue={yesNo?.guess} onAnswer={(v) => chat.answer(fact.id, v)} file={file} labelId={labelId} />
-        </CompactOptionsContext.Provider>
+        <CompactOptionsContext.Provider value="all">{choices}</CompactOptionsContext.Provider>
         {result && <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{result}</p>}
       </div>
     )
@@ -87,22 +82,11 @@ export function FactPick({ rec, fact, chat, file, sets, stacked }: { rec: SetupR
       labelId={labelId}
       others
     >
-      <PreviewChoices
-        rec={rec}
-        fact={fact}
-        order={order}
-        answers={derived.current}
-        chosen={shown}
-        guessValue={yesNo?.guess}
-        onAnswer={(v) => chat.answer(fact.id, v)}
-        file={file}
-        labelId={labelId}
-      />
+      {choices}
     </SurePick>
   )
 }
 
-/** A fact's question: the screen's title (H2), or, one of two under the screen's name, a sub-heading (H3). */
 function Question({ id, stacked = false, children }: { id: string; stacked?: boolean; children: ReactNode }) {
   return stacked ? (
     <h3 id={id} className={QUESTION_STACKED}>

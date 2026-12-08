@@ -29,6 +29,14 @@ export function Assistant({ mood = "idle", size = 36, className }: { mood?: Assi
   )
 }
 
+export function AssistantOrb({ mood = "idle" }: { mood?: AssistantMood }) {
+  return (
+    <span className="lc-avatar mt-1 flex shrink-0" style={{ viewTransitionName: "gd-orb" }}>
+      <Assistant mood={mood} size={40} />
+    </span>
+  )
+}
+
 /** The assistant's name ("ADT Wizard", or "ADT Assistant" in serious mode). */
 export function useAssistantName(): string {
   const { i18n } = useLingui()

@@ -48,7 +48,7 @@ msgstr "? Kjo do të heqë të gjitha të dhënat e nxjerra dhe nuk mund të zhb
 msgid ".zip → added as-is"
 msgstr ".zip → shtuar siç është"
 
-#. placeholder {0}: question(x.q).labels[x.value]
+#. placeholder {0}: label(x.q, x.value)
 msgid "“{0}”"
 msgstr "“{0}”"
 
@@ -81,8 +81,11 @@ msgstr "(parazgjedhje)"
 msgid "(empty)"
 msgstr "(bosh)"
 
-msgid "(my guess)"
-msgstr "(hamendësimi im)"
+msgid "(my guess, selected)"
+msgstr "(hamendësimi im, i zgjedhur)"
+
+#~ msgid "(my guess)"
+#~ msgstr "(hamendësimi im)"
 
 msgid "(no instruction text)"
 msgstr "(pa tekst udhëzimi)"
@@ -102,6 +105,10 @@ msgstr "(ky seksion)"
 
 msgid "(your pick)"
 msgstr "(zgjedhja juaj)"
+
+#. placeholder {0}: group.count
+msgid "{0, plural, one {(# time)} other {(# times)}}"
+msgstr "{0, plural, one {(# herë)} other {(# herë)}}"
 
 #. placeholder {0}: books.length
 msgid "{0, plural, one {# book in your library} other {# books in your library}}"
@@ -159,6 +166,10 @@ msgstr "{0, plural, one {# faqe} other {# faqe}} dhe {imageCount, plural, one {#
 msgid "{0, plural, one {# problem found} other {# problems found}}"
 msgstr "{0, plural, one {# problem u gjet} other {# probleme u gjetën}}"
 
+#. placeholder {0}: chat.left
+#~ msgid "{0, plural, one {# question left} other {# questions left}}"
+#~ msgstr "{0, plural, one {ka mbetur # pyetje} other {kanë mbetur # pyetje}}"
+
 #. placeholder {0}: thread.replyCount
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, one {# përgjigje} other {# përgjigje}}"
@@ -172,8 +183,8 @@ msgid "{0, plural, one {# stage} other {# stages}}"
 msgstr "{0, plural, one {# fazë} other {# faza}}"
 
 #. placeholder {0}: llmSteps.length
-msgid "{0, plural, one {# task inherits this model} other {# tasks inherit this model}}"
-msgstr "{0, plural, one {# detyrë trashëgon këtë model} other {# detyra trashëgojnë këtë model}}"
+#~ msgid "{0, plural, one {# task inherits this model} other {# tasks inherit this model}}"
+#~ msgstr "{0, plural, one {# detyrë trashëgon këtë model} other {# detyra trashëgojnë këtë model}}"
 
 #. placeholder {0}: reader.commentCount
 msgid "{0, plural, one {comment} other {comments}}"
@@ -200,8 +211,8 @@ msgid "{0, plural, one {Review # comment} other {Review # comments}}"
 msgstr "{0, plural, one {Shqyrto # koment} other {Shqyrto # komente}}"
 
 #. placeholder {0}: steps.length
-msgid "{0, plural, one {Used by # task} other {Used by # tasks}}"
-msgstr "{0, plural, one {Përdorur nga # detyrë} other {Përdorur nga # detyra}}"
+#~ msgid "{0, plural, one {Used by # task} other {Used by # tasks}}"
+#~ msgstr "{0, plural, one {Përdorur nga # detyrë} other {Përdorur nga # detyra}}"
 
 #. placeholder {0}: lockedLang.name
 msgid "{0} — type country or Enter for base"
@@ -512,9 +523,20 @@ msgstr "{activityTotal} të gjetura, asnjë për t’u klasifikuar"
 msgid "{availableCount} more you can generate after import:"
 msgstr "Edhe {availableCount} që mund t’i gjeneroni pas importimit:"
 
+msgid "{changeCount, plural, one {# model change} other {# model changes}}"
+msgstr "{changeCount, plural, one {# ndryshim modeli} other {# ndryshime modeli}}"
+
 #. placeholder {0}: items.length
 msgid "{classifiedCount} of {0} classified"
 msgstr "{classifiedCount} nga {0} të klasifikuara"
+
+#. placeholder {0}: items.length
+msgid "{classifiedCount} of {0} confirmed"
+msgstr "{classifiedCount} nga {0} të konfirmuara"
+
+#. placeholder {0}: items.length
+msgid "{classifiedCount} of {0} reviewed"
+msgstr "{classifiedCount} nga {0} të rishikuara"
 
 msgid "{clock} elapsed · usually 1 to 5 minutes"
 msgstr "{clock} kaluar · zakonisht 1 deri në 5 minuta"
@@ -636,6 +658,9 @@ msgstr "{imageCount, plural, one {# imazh do të përkthehet} other {# imazhe do
 msgid "{imageCount} images"
 msgstr "{imageCount} imazhe"
 
+msgid "{inheritCount, plural, one {# task inherits it} other {# tasks inherit it}}"
+msgstr "{inheritCount, plural, one {# detyrë e trashëgon} other {# detyra e trashëgojnë}}"
+
 msgid "{inProgress, plural, one {# in progress} other {# in progress}}"
 msgstr "{inProgress, plural, one {# në progres} other {# në progres}}"
 
@@ -680,6 +705,12 @@ msgstr "Mungojnë {missingForCurrentStage} rezultate gjuhësore. Ekzekutojeni s�
 
 msgid "{missingForCurrentStage} speech outputs are missing. Re-run to generate the missing items."
 msgstr "Mungojnë {missingForCurrentStage} rezultate të të folurit. Ekzekutojeni sërish për të gjeneruar elementet që mungojnë."
+
+msgid "{model} does not support a reasoning effort setting. Use the default."
+msgstr "{model} nuk mbështet cilësimin e përpjekjes së arsyetimit. Përdorni të parazgjedhurin."
+
+msgid "{model} does not support the {level} effort. Choose another level."
+msgstr "{model} nuk mbështet përpjekjen {level}. Zgjidhni një nivel tjetër."
 
 #. placeholder {0}: i18n._(term)
 msgid "{name} ({0})"
@@ -817,6 +848,9 @@ msgstr "{set} nga {total}"
 msgid "{settled} of {total}"
 msgstr "{settled} nga {total}"
 
+msgid "{shown} of {total}"
+msgstr "{shown} nga {total}"
+
 msgid "{source} + {outputs} {outputs, plural, one {translation} other {translations}}"
 msgstr "{source} + {outputs} {outputs, plural, one {përkthim} other {përkthime}}"
 
@@ -899,6 +933,9 @@ msgstr "{toggleShortcut} për të ndërruar"
 
 msgid "{total, plural, one {# comment waiting} other {# comments waiting}}"
 msgstr "{total, plural, one {# koment në pritje} other {# komente në pritje}}"
+
+msgid "{total, plural, one {# model setting} other {# model settings}}"
+msgstr "{total, plural, one {# cilësim modeli} other {# cilësime modeli}}"
 
 msgid "{total} here"
 msgstr "{total} këtu"
@@ -1163,6 +1200,9 @@ msgstr "A → Z"
 msgid "A balanced glossary for most books."
 msgstr "Një glosar i ekuilibruar për shumicën e librave."
 
+msgid "A blank is written in the wrong format"
+msgstr "Një vend bosh është shkruar në format të gabuar"
+
 msgid "A book is still being shared, or sharing is still being set up. Quitting stops it partway — you can start it again next time."
 msgstr "Një libër po ndahet ende, ose ndarja po konfigurohet ende. Nëse dilni tani, procesi ndalet në mes — mund ta nisni përsëri herën tjetër."
 
@@ -1171,6 +1211,21 @@ msgstr "Një libër me këtë emër ekziston tashmë."
 
 msgid "A caption under a photo doesn't count."
 msgstr "Një përshkrim nën foto nuk llogaritet."
+
+msgid "A card has no accessible name or can’t be used with a keyboard"
+msgstr "Një kartë nuk ka emër të aksesueshëm ose nuk mund të përdoret me tastierë"
+
+msgid "A checkbox has no group name"
+msgstr "Një kuti zgjedhjeje nuk ka emër grupi"
+
+msgid "A checkbox isn’t inside its label"
+msgstr "Një kuti zgjedhjeje nuk është brenda etiketës së saj"
+
+msgid "A choice button has no group name"
+msgstr "Një buton zgjedhjeje nuk ka emër grupi"
+
+msgid "A choice button isn’t inside its label"
+msgstr "Një buton zgjedhjeje nuk është brenda etiketës së tij"
 
 msgid "A close, long-term relationship between two different species, often benefiting both."
 msgstr "Një marrëdhënie e ngushtë afatgjatë midis dy specieve të ndryshme, shpesh duke përfituar të dyja."
@@ -1183,6 +1238,9 @@ msgstr "Është caktuar një kod, por jo në këtë kompjuter. Krijoni një të 
 
 msgid "A comment you pick opens here, next to its page."
 msgstr "Komenti që zgjidhni hapet këtu, pranë faqes së tij."
+
+msgid "A drop zone has no accessible name"
+msgstr "Një zonë lëshimi nuk ka emër të aksesueshëm"
 
 msgid "A few maps, charts or diagrams."
 msgstr "Disa harta, grafikë ose diagrame."
@@ -1201,6 +1259,9 @@ msgstr "Disa sekonda. Shikoj disa faqe për të kuptuar çfarë lloj libri ësht
 
 msgid "A few spreads in a single book"
 msgstr "Disa faqe të përbashkëta në një libër të vetëm"
+
+msgid "A field has no accessible name"
+msgstr "Një fushë nuk ka emër të aksesueshëm"
 
 msgid "A figure of speech that describes one thing as if it were another to draw a comparison."
 msgstr "Një figurë stilistike që përshkruan diçka sikur të ishte tjetër gjë për të bërë një krahasim."
@@ -1307,6 +1368,9 @@ msgstr "Një seksion me tekst në një kuti të theksuar."
 msgid "A select-all-that-apply activity where the learner can choose more than one option per question."
 msgstr "Një aktivitet zgjidh-të-gjitha-që-zbatohen ku nxënësi mund të zgjedhë më shumë se një opsion për pyetje."
 
+msgid "A sentence isn’t fully split into selectable words"
+msgstr "Një fjali nuk është ndarë plotësisht në fjalë të përzgjedhshme"
+
 msgid "A separator page between sections."
 msgstr "Një faqe ndarëse midis seksioneve."
 
@@ -1352,8 +1416,17 @@ msgstr "Një njoftim i sistemit kur dritarja është në sfond."
 msgid "A table-filling activity."
 msgstr "Një aktivitet me plotësim tabele."
 
+msgid "A text box has no accessible name"
+msgstr "Një kuti teksti nuk ka emër të aksesueshëm"
+
 msgid "A true or false activity."
 msgstr "Një aktivitet i vërtetë ose i gabuar."
+
+msgid "A true-or-false answer has no mark to show the result"
+msgstr "Një përgjigje e vërtetë ose e gabuar nuk ka shenjën që tregon rezultatin"
+
+msgid "A true-or-false question doesn’t have exactly two answers"
+msgstr "Një pyetje e vërtetë ose e gabuar nuk ka saktësisht dy përgjigje"
 
 msgid "A unique identifier used as the book folder name."
 msgstr "Një identifikues unik i përdorur si emër dosje e librit."
@@ -1664,8 +1737,8 @@ msgstr "Shto libër"
 msgid "Add Book"
 msgstr "Shto Libër"
 
-msgid "Add Book assistant"
-msgstr "Asistenti i Shto libër"
+#~ msgid "Add Book assistant"
+#~ msgstr "Asistenti i Shto libër"
 
 msgid "Add Book steps"
 msgstr "Hapat e shtimit të librit"
@@ -1958,6 +2031,9 @@ msgstr "Agjent"
 msgid "Agent task failed"
 msgstr "Detyra e agjentit dështoi"
 
+msgid "Ahoy! Got a PDF? Let's find the treasure inside."
+msgstr "Ahoj! Ke një PDF? Le ta gjejmë thesarin brenda tij."
+
 msgid "AI"
 msgstr "AI"
 
@@ -2051,6 +2127,9 @@ msgstr "Të {0} faqet janë bashkuar"
 
 msgid "All {count} books in Library"
 msgstr "Të gjithë {count} librat në Bibliotekë"
+
+msgid "All {pageCount} pages are converted. That takes a while and uses more of your AI credit."
+msgstr "Konvertohen të {pageCount} faqet. Kjo zgjat pak dhe përdor më shumë nga krediti yt i IA-së."
 
 msgid "All categories"
 msgstr "Të gjitha kategoritë"
@@ -2157,6 +2236,12 @@ msgstr "Një aktivitet ku nxënësi nënvizon një ose më shumë fjalë, fraza 
 msgid "An AI image is being generated. Cancel it and navigate?"
 msgstr "Po gjenerohet një imazh me AI. Ta anulosh dhe të vazhdosh?"
 
+msgid "An answer field has no item id"
+msgstr "Një fushë përgjigjeje nuk ka id elementi"
+
+msgid "An answer option’s label is missing the class the reader needs"
+msgstr "Etiketës së një opsioni përgjigjeje i mungon klasa që i nevojitet lexuesit"
+
 msgid "An API key set in the server environment takes precedence over this sign-in. Remove it there to run on the signed-in account."
 msgstr "Një kyç API i caktuar në mjedisin e serverit ka përparësi ndaj kësaj hyrjeje. Hiqeni atje për të përdorur llogarinë me të cilën keni hyrë."
 
@@ -2171,6 +2256,15 @@ msgstr "Një e dhënë hyrëse ka nevojë për rishikim."
 
 msgid "An open-ended answer activity."
 msgstr "Një aktivitet me përgjigje të hapur."
+
+msgid "An underline option has no item id"
+msgstr "Një opsion për nënvizim nuk ka id elementi"
+
+msgid "An underline option has no text"
+msgstr "Një opsion për nënvizim nuk ka tekst"
+
+msgid "An underline option isn’t in a question group"
+msgstr "Një opsion për nënvizim nuk është në një grup pyetjesh"
 
 msgid "An update is going out. These can be changed once it's done."
 msgstr "Po dërgohet një përditësim. Këto mund të ndryshohen sapo të përfundojë."
@@ -2235,8 +2329,8 @@ msgstr "Përgjigjet që shfaqen në aktivitete."
 msgid "Answers to write or mark in the book."
 msgstr "Përgjigje për t'u shkruar ose shënuar në libër."
 
-msgid "Answers your questions when the assistant can't pick a page layout on its own. Leave empty to use the default LLM."
-msgstr "U përgjigjet pyetjeve tuaja kur asistenti nuk mund ta zgjedhë vetë paraqitjen e faqeve. Lëreni bosh për të përdorur LLM-në e parazgjedhur."
+#~ msgid "Answers your questions when the assistant can't pick a page layout on its own. Leave empty to use the default LLM."
+#~ msgstr "U përgjigjet pyetjeve tuaja kur asistenti nuk mund ta zgjedhë vetë paraqitjen e faqeve. Lëreni bosh për të përdorur LLM-në e parazgjedhur."
 
 msgid "Any content type"
 msgstr "Çdo lloj përmbajtjeje"
@@ -2390,14 +2484,21 @@ msgstr "Inteligjenca artificiale"
 msgid "Aside"
 msgstr "Shënim anësor"
 
-msgid "Ask"
-msgstr "Pyet"
+#~ msgid "Ask"
+#~ msgstr "Pyet"
 
 msgid "Ask AI to edit..."
 msgstr "Kërko nga AI të redaktojë..."
 
-msgid "Ask something else…"
-msgstr "Pyet diçka tjetër…"
+#~ msgid "Ask something else…"
+#~ msgstr "Pyet diçka tjetër…"
+
+#. placeholder {0}: chat.left
+#~ msgid "Ask something else… ({0} questions left)"
+#~ msgstr "Pyet diçka tjetër… (kanë mbetur {0} pyetje)"
+
+#~ msgid "Ask something else… (1 question left)"
+#~ msgstr "Pyet diçka tjetër… (ka mbetur 1 pyetje)"
 
 msgid "Ask the person who sent you this link to share it again."
 msgstr "Kërkojini personit që ju dërgoi këtë lidhje ta ndajë përsëri."
@@ -2426,23 +2527,17 @@ msgstr "Dëshmitë e caktimit"
 msgid "Assistant"
 msgstr "Asistenti"
 
-msgid "Assistant model saved"
-msgstr "Modeli i asistentit u ruajt"
-
-#~ msgid "Assistant style"
-#~ msgstr "Stili i asistentit"
+#~ msgid "Assistant model saved"
+#~ msgstr "Modeli i asistentit u ruajt"
 
 msgid "assistant wizard character book calm light serious orb add book"
 msgstr "asistent magjistar personazh libër dritë e qetë serioz sferë shto libër"
 
-#~ msgid "assistant wizard character calm serious orb add book"
-#~ msgstr "asistent magjistar personazh i qetë serioz sferë shto libër"
-
 msgid "at least {storage}"
 msgstr "të paktën {storage}"
 
-msgid "Athletic"
-msgstr "Sportiv"
+#~ msgid "Athletic"
+#~ msgstr "Sportiv"
 
 msgid "Attach an image variable"
 msgstr "Bashkëngjit një variabël imazhi"
@@ -2544,6 +2639,9 @@ msgstr "Zërat Azure TTS · çelësi i abonimit + rajoni."
 
 msgid "Azure Voice"
 msgstr "Zë Azure"
+
+msgid "Baby blue, with a big bow, heart sunglasses and a microphone"
+msgstr "Blu e çelët, me një fjongo të madhe, syze zemër dhe një mikrofon"
 
 msgid "Back"
 msgstr "Kthehu"
@@ -2658,6 +2756,7 @@ msgstr "Më i mirë për presetin tuaj"
 msgid "Best for:"
 msgstr "Përshtatet për:"
 
+#. {0} is a list of the kinds of book the layout suits
 #. placeholder {0}: best(s)
 msgid "Best for: {0}"
 msgstr "Më e përshtatshme për: {0}"
@@ -2715,6 +2814,9 @@ msgstr "Teksti kryesor përdor këtë font të bashkëngjitur. Ndryshoni rolin �
 
 msgid "Body text uses this font today. Attach a font below and assign it the “Body text” role to replace it in generated pages."
 msgstr "Teksti kryesor përdor këtë font sot. Bashkëngjitni një font më poshtë dhe caktojini rolin “Teksti kryesor” për ta zëvendësuar në faqet e gjeneruara."
+
+msgid "Bold treasure hunter"
+msgstr "Gjuetar thesaresh i guximshëm"
 
 msgid "Book"
 msgstr "Libër"
@@ -2815,6 +2917,9 @@ msgstr "Libra që janë kryesisht tekst dhe libra shkollorë me shumë pjesë."
 msgid "Books you've split"
 msgstr "Librat që keni ndarë"
 
+msgid "Boop!"
+msgstr "Bup!"
+
 msgid "Boosts similarity to the original speaker, at some cost in latency."
 msgstr "Përforcon ngjashmërinë me folësin origjinal, me një kosto të vogël në vonesë."
 
@@ -2862,6 +2967,9 @@ msgstr "Duke krijuar një tufë të re HTML..."
 
 msgid "Bring in a project, a book part, or an ADT Web export."
 msgstr "Sillni një projekt, një pjesë libri ose një eksport ADT Web."
+
+msgid "Brown and gold, with a parrot and a peg leg"
+msgstr "Kafe dhe ari, me një papagall dhe një këmbë druri"
 
 msgid "Browse all Google Fonts…"
 msgstr "Shfleto të gjitha Google Fonts…"
@@ -3251,11 +3359,20 @@ msgstr "Po kontrollohet konfigurimi juaj i ndarjes…"
 msgid "Checklist item"
 msgstr "Artikull liste kontrolli"
 
+msgid "Chill, a little moody"
+msgstr "I qetë, pak i menduar"
+
 msgid "choice"
 msgstr "zgjedhje"
 
 msgid "Choose a beta release to install."
 msgstr "Zgjidhni një version beta për ta instaluar."
+
+msgid "Choose a different model for each text task."
+msgstr "Zgjidhni një model tjetër për çdo detyrë teksti."
+
+msgid "Choose a model from a registered provider before saving."
+msgstr "Zgjidhni një model nga një ofrues i regjistruar para se të ruani."
 
 msgid "Choose a new name"
 msgstr "Zgjidhni një emër të ri"
@@ -3358,6 +3475,9 @@ msgstr "Ciências da Natureza - Ensino Fundamental"
 
 msgid "Classic"
 msgstr "Klasik"
+
+msgid "Classic and cheerful"
+msgstr "Klasik dhe i gëzuar"
 
 msgid "Classic Storybook"
 msgstr "Libër Klasik Tregimesh"
@@ -3638,6 +3758,9 @@ msgstr "Konfiguroni zërat dhe thekset"
 
 msgid "Confirm activity pages"
 msgstr "Konfirmoni faqet e aktiviteteve"
+
+msgid "Confirm every page"
+msgstr "Konfirmoni çdo faqe"
 
 msgid "Confirm merge"
 msgstr "Konfirmoni bashkimin"
@@ -3984,8 +4107,8 @@ msgstr "Nuk u arrit të niset {0}: {detail}"
 msgid "Could not start {0}."
 msgstr "Nuk u arrit të niset {0}."
 
-msgid "Couldn’t answer. Check your AI provider and try again."
-msgstr "Përgjigjja dështoi. Kontrollo ofruesin e IA-së dhe provo përsëri."
+#~ msgid "Couldn’t answer. Check your AI provider and try again."
+#~ msgstr "Përgjigjja dështoi. Kontrollo ofruesin e IA-së dhe provo përsëri."
 
 msgid "Couldn't apply the spreads — please try again."
 msgstr "Nuk mund të aplikohej faqet e përbashkëta — ju lutem provoni përsëri."
@@ -4029,8 +4152,8 @@ msgstr "Nuk u arrit shërbimi juaj i ndarjes"
 msgid "Couldn't restore v{version}. Please try again."
 msgstr "Nuk u rikthye dot v{version}. Ju lutemi provoni përsëri."
 
-msgid "Couldn't save the assistant model"
-msgstr "Modeli i asistentit nuk u ruajt dot"
+#~ msgid "Couldn't save the assistant model"
+#~ msgstr "Modeli i asistentit nuk u ruajt dot"
 
 msgid "Couldn't save the credentials in this browser. Check that site storage is allowed, then try again."
 msgstr "Kredencialet nuk u ruajtën në këtë shfletues. Kontrolloni që ruajtja e sajtit të jetë e lejuar dhe provoni sërish."
@@ -4135,6 +4258,9 @@ msgstr "Krijimi i lidhjes suaj të ndarjes"
 msgid "Creating..."
 msgstr "Po krijohet..."
 
+msgid "Creative and colourful"
+msgstr "Krijues dhe plot ngjyra"
+
 msgid "Credentials are kept in this machine's local storage and sent only to the provider you configure."
 msgstr "Kredencialet ruhen në ruajtjen lokale të kësaj makine dhe dërgohen vetëm te ofruesi që konfiguroni."
 
@@ -4182,6 +4308,9 @@ msgstr "Prompt-i i prerjes"
 
 msgid "Crops each image to its visible bounding box."
 msgstr "Pret çdo imazh sipas kufirit të tij të dukshëm."
+
+msgid "Curious, loves the details"
+msgstr "Kurioz, i do detajet"
 
 msgid "current"
 msgstr "aktual"
@@ -4288,6 +4417,10 @@ msgstr "parazgjedhje"
 msgid "Default"
 msgstr "Parazgjedhje"
 
+#. placeholder {0}: effortLabel(inherited)
+msgid "Default · {0}"
+msgstr "E parazgjedhur · {0}"
+
 msgid "Default (from prompt)"
 msgstr "Parazgjedhje (nga prompt-i)"
 
@@ -4304,8 +4437,8 @@ msgid "Default LLM"
 msgstr "LLM-ja e parazgjedhur"
 
 #. placeholder {0}: query.data.defaultModel
-msgid "Default LLM ({0})"
-msgstr "LLM-ja e parazgjedhur ({0})"
+#~ msgid "Default LLM ({0})"
+#~ msgstr "LLM-ja e parazgjedhur ({0})"
 
 msgid "Default LLM updated."
 msgstr "LLM-ja e parazgjedhur u përditësua."
@@ -4330,6 +4463,9 @@ msgstr "Dosjet e parazgjedhura të prompteve nuk mund të fshihen."
 
 msgid "Default Provider"
 msgstr "Ofruesi parazgjedhës"
+
+msgid "Default reasoning effort"
+msgstr "Përpjekja e parazgjedhur e arsyetimit"
 
 msgid "Default Render Strategy"
 msgstr "Strategjia parazgjedhëse e renderimit"
@@ -4853,6 +4989,9 @@ msgstr "Çdo faqe lexohet si një e tërë."
 
 msgid "Each page shows the picture on one side and its words on the other."
 msgstr "Çdo faqe tregon figurën në njërën anë dhe tekstin e saj në anën tjetër."
+
+msgid "Each page stays one part, laid out as a whole."
+msgstr "Çdo faqe mbetet një pjesë e vetme, e faqosur e tëra."
 
 msgid "Each page stays one part."
 msgstr "Çdo faqe mbetet një pjesë e vetme."
@@ -5406,6 +5545,9 @@ msgstr "Zëra TTS shprehës për rrëfimin."
 msgid "Extend"
 msgstr "Zgjat"
 
+msgid "Extra high"
+msgstr "Shumë e lartë"
+
 msgid "Extract"
 msgstr "Nxjerr"
 
@@ -5502,6 +5644,9 @@ msgstr "dështoi"
 
 msgid "Failed"
 msgstr "Dështoi"
+
+msgid "Failed checks"
+msgstr "Kontrollet që dështuan"
 
 msgid "Failed to create book."
 msgstr "Dështoi krijimi i librit."
@@ -5675,6 +5820,9 @@ msgstr "Imazhet e para nga teleskopi i fushës së thellë."
 msgid "First language is the default"
 msgstr "Gjuha e parë është e parazgjedhur"
 
+msgid "First page"
+msgstr "Faqja e parë"
+
 msgid "First, look at page {askPage} of your book. Are its words part of the picture?"
 msgstr "Shiko fillimisht faqen {askPage} të librit. A janë fjalët pjesë e figurës?"
 
@@ -5750,8 +5898,11 @@ msgstr "Font"
 msgid "Font Analysis"
 msgstr "Analiza e fonteve"
 
-msgid "Font assignment, styleguide generation, and visual review also use this default unless overridden."
-msgstr "Caktimi i fonteve, gjenerimi i udhëzuesit të stilit dhe shqyrtimi vizual e përdorin gjithashtu këtë model të parazgjedhur, përveç nëse zëvendësohet."
+msgid "Font Assignment"
+msgstr "Caktimi i shkronjave"
+
+#~ msgid "Font assignment, styleguide generation, and visual review also use this default unless overridden."
+#~ msgstr "Caktimi i fonteve, gjenerimi i udhëzuesit të stilit dhe shqyrtimi vizual e përdorin gjithashtu këtë model të parazgjedhur, përveç nëse zëvendësohet."
 
 msgid "Fonts"
 msgstr "Fontet"
@@ -6260,6 +6411,9 @@ msgstr "Titujt"
 msgid "Headings like Lesson, Unit or Activity."
 msgstr "Tituj si Mësimi, Njësia ose Aktiviteti."
 
+msgid "Headings, text and pictures on a page become separate parts, each laid out on its own."
+msgstr "Titujt, teksti dhe figurat e një faqeje bëhen pjesë të veçanta, secila e faqosur më vete."
+
 msgid "Heads up"
 msgstr "Kujdes"
 
@@ -6269,11 +6423,32 @@ msgstr "Vini re: rigjenerimi i imazheve kërkon kohë shumë më të gjatë se p
 msgid "Health check interval"
 msgstr "Intervali i kontrollit të shëndetit"
 
+msgid "Hehe, that tickles!"
+msgstr "Hehe, më gudulis!"
+
 msgid "Height"
 msgstr "Lartësia"
 
+msgid "Hello! Hand me a PDF and I'll bring it to life."
+msgstr "Përshëndetje! Më jep një PDF dhe do ta sjell në jetë."
+
+msgid "Hello. Drop a PDF and I'll read it with you."
+msgstr "Përshëndetje. Lësho një PDF dhe do ta lexoj me ty."
+
 msgid "Help"
 msgstr "Ndihmë"
+
+msgid "Hey. Didn't see you there. Got a PDF? I'm in."
+msgstr "Hej. S'të pashë. Ke një PDF? Jam gati."
+
+msgid "Hi again!"
+msgstr "Përshëndetje sërish!"
+
+msgid "Hi, hi! Drop a PDF and let's make it a hit."
+msgstr "Përshëndetje! Lësho një PDF dhe le ta bëjmë hit."
+
+msgid "Hi! I'm your book wizard. Drop a PDF and I'll read it with you."
+msgstr "Përshëndetje! Jam magjistari yt i librave. Lësho një PDF dhe do ta lexoj me ty."
 
 msgid "Hidden because its group is hidden"
 msgstr "I fshehur sepse grupi i tij është i fshehur"
@@ -6754,9 +6929,6 @@ msgstr "Duke importuar..."
 msgid "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
 msgstr "Te Shto Libër, e lexon PDF-në tuaj bashkë me ju dhe sugjeron cilësimet më të mira. Zgjidhni atë që ju pëlqen: ndihmon njësoj, cilindo që të zgjidhni."
 
-#~ msgid "In Add Book, the assistant is a calm light instead of the wizard character."
-#~ msgstr "Te Shto Libër, asistenti është një dritë e qetë në vend të personazhit të magjistarit."
-
 msgid "In book:"
 msgstr "Në libër:"
 
@@ -6826,8 +6998,14 @@ msgstr "Informacioni lexohet më mirë në një kolonë të vetme e të pastër.
 msgid "Information to look up, no tasks."
 msgstr "Informacion për t'u kërkuar, pa detyra."
 
+msgid "Inherited from {sourceLabel}"
+msgstr "Trashëguar nga {sourceLabel}"
+
 msgid "Inherited from a parent element. Choose a value here to override on this element."
 msgstr "Trashëguar nga një element prind. Zgjidhni një vlerë këtu për ta anuluar në këtë element."
+
+msgid "Inherited from Settings → Models"
+msgstr "Trashëguar nga Cilësimet → Modelet"
 
 msgid "Initial Page"
 msgstr "Faqja fillestare"
@@ -7030,6 +7208,9 @@ msgstr "Ka kryesisht tekst"
 
 msgid "It's password-protected."
 msgstr "Është i mbrojtur me fjalëkalim."
+
+msgid "It's this question: “{which}”."
+msgstr "Është kjo pyetje: “{which}”."
 
 msgid "It's your first book: try a few pages to see the result before converting all {pageCount}."
 msgstr "Është libri juaj i parë: provoni disa faqe për të parë rezultatin para se t'i konvertoni të {pageCount}."
@@ -7245,6 +7426,9 @@ msgstr "etiketuar {printedLabel}"
 msgid "Labels point at parts of a picture."
 msgstr "Etiketat tregojnë pjesë të një figure."
 
+msgid "Laid-back and fearless"
+msgstr "I shtruar dhe pa frikë"
+
 msgid "Lang"
 msgstr "Gjuha"
 
@@ -7289,6 +7473,9 @@ msgstr "Ndryshimi i fundit"
 
 msgid "Last edited"
 msgstr "Redaktuar së fundmi"
+
+msgid "Last page"
+msgstr "Faqja e fundit"
 
 msgid "last shared <0/>"
 msgstr "ndarë së fundi <0/>"
@@ -7508,8 +7695,8 @@ msgstr "Segmentim i imazhit me LLM"
 msgid "LLM meaningfulness filter"
 msgstr "Filtër kuptimësie LLM"
 
-msgid "LLM model"
-msgstr "Modeli LLM"
+#~ msgid "LLM model"
+#~ msgstr "Modeli LLM"
 
 msgid "LLM positions text over background images"
 msgstr "LLM pozicionon tekstin mbi imazhet e sfondit"
@@ -7727,6 +7914,9 @@ msgstr "Kërko përkufizime për termat kyç"
 msgid "Loop over an array"
 msgstr "Itero mbi një array"
 
+msgid "Loud, bold, all in"
+msgstr "I zhurmshëm, i guximshëm, me gjithë shpirt"
+
 msgid "Low"
 msgstr "I ulët"
 
@@ -7843,6 +8033,9 @@ msgstr "Përputhje"
 
 msgid "Math read aloud"
 msgstr "Leximi me zë i matematikës"
+
+msgid "Max"
+msgstr "Maksimale"
 
 msgid "Max height"
 msgstr "Lartësia maksimale"
@@ -8012,8 +8205,8 @@ msgstr "Metodë"
 msgid "Middle"
 msgstr "Mesi"
 
-msgid "Midnight blue, with stars and a helmet"
-msgstr "Blu i errët, me yje dhe një helmetë"
+#~ msgid "Midnight blue, with stars and a helmet"
+#~ msgstr "Blu i errët, me yje dhe një helmetë"
 
 msgid "Min complexity"
 msgstr "Kompleksiteti minimal"
@@ -8032,6 +8225,9 @@ msgstr "Madhësia Minimale (px)"
 
 msgid "Min width"
 msgstr "Gjerësia minimale"
+
+msgid "Minimal"
+msgstr "Minimale"
 
 msgid "Minimise onboarding and list-reorder animations."
 msgstr "Minimizo animacionet e hyrjes dhe riorganizimit të listës."
@@ -8108,8 +8304,14 @@ msgstr "Celular"
 msgid "Model"
 msgstr "Model"
 
+msgid "Model default"
+msgstr "E parazgjedhura e modelit"
+
 msgid "Model overrides"
 msgstr "Mbivendosjet e modeleve"
+
+msgid "Model per task"
+msgstr "Modeli për detyrë"
 
 msgid "Model reasoning"
 msgstr "Arsyetimi i modelit"
@@ -8386,6 +8588,9 @@ msgstr "Më të rejat"
 
 msgid "Next"
 msgstr "Tjetër"
+
+msgid "Next assistant"
+msgstr "Asistenti tjetër"
 
 msgid "Next comment"
 msgstr "Komenti tjetër"
@@ -8831,6 +9036,9 @@ msgstr "Nuk u gjetën seksione storyboard. Ekzekutoni Storyboard-in për të gje
 msgid "No suggestions are pending save in this view."
 msgstr "Nuk ka sugjerime në pritje të ruajtjes në këtë pamje."
 
+msgid "No tasks, prompts or models match “{search}”."
+msgstr "Asnjë detyrë, prompt apo model nuk përputhet me “{search}”."
+
 msgid "No terms match your search"
 msgstr "Asnjë term nuk përputhet me kërkimin tuaj"
 
@@ -9002,6 +9210,9 @@ msgstr "Nuk ka filluar"
 msgid "Not started yet"
 msgstr "Nuk ka filluar ende"
 
+msgid "Not supported"
+msgstr "Nuk mbështetet"
+
 msgid "Not sure"
 msgstr "Nuk jam i sigurt"
 
@@ -9134,6 +9345,9 @@ msgstr "Joaktiv"
 
 msgid "Offset"
 msgstr "Zhvendosje"
+
+msgid "Oh, hello! I love a good PDF. Shall we study one together?"
+msgstr "Oh, përshëndetje! Më pëlqen një PDF i mirë. A studiojmë një bashkë?"
 
 msgid "OK"
 msgstr "Në rregull"
@@ -9544,8 +9758,8 @@ msgstr "ose kliko për të shfletuar — TTF, OTF, WOFF, WOFF2 (maks. 15 MB)"
 msgid "Or share on a new link with the choices above"
 msgstr "Ose ndajeni në një lidhje të re me zgjedhjet më sipër"
 
-msgid "Orange, with a sweatband and a whistle"
-msgstr "Portokalli, me shirit djerse dhe bilbil"
+#~ msgid "Orange, with a sweatband and a whistle"
+#~ msgstr "Portokalli, me shirit djerse dhe bilbil"
 
 msgid "Ordering"
 msgstr "Radhitje"
@@ -9634,8 +9848,11 @@ msgstr "Rezultatet do të shfaqen këtu ndërsa i gjeneroni ato."
 msgid "Overall page note"
 msgstr "Shënim i përgjithshëm i faqes"
 
-msgid "Override the default LLM and specialized models for this book. Empty fields inherit the platform defaults."
-msgstr "Mbivendosni LLM-në e parazgjedhur dhe modelet e specializuara për këtë libër. Fushat bosh trashëgojnë parazgjedhjet e platformës."
+#~ msgid "Override the default LLM and specialized models for this book. Empty fields inherit the platform defaults."
+#~ msgstr "Mbivendosni LLM-në e parazgjedhur dhe modelet e specializuara për këtë libër. Fushat bosh trashëgojnë parazgjedhjet e platformës."
+
+msgid "Override the models and reasoning effort for this book, task by task. Empty fields inherit Settings → Models; a value set here wins over it, even when the global setting changes later."
+msgstr "Zëvendëso modelet dhe përpjekjen e arsyetimit për këtë libër, detyrë pas detyre. Fushat bosh trashëgojnë Cilësimet → Modelet; një vlerë e vendosur këtu ka përparësi, edhe kur cilësimi global ndryshon më vonë."
 
 msgid "Overview"
 msgstr "Përmbledhje"
@@ -9975,6 +10192,9 @@ msgstr "Faqet për t'u shqyrtuar"
 msgid "Pages, edits and generated features"
 msgstr "Faqet, redaktimet dhe veçoritë e gjeneruara"
 
+msgid "Painter"
+msgstr "Piktor"
+
 msgid "Pair related items from two groups."
 msgstr "Çifto elemente të lidhura nga dy grupe."
 
@@ -10100,6 +10320,9 @@ msgstr "Për-Fjalë"
 msgid "Perfect for children's books, pairing large images with minimal text."
 msgstr "E përsosur për librat e fëmijëve, duke çiftëzuar imazhe të mëdha me tekst minimal."
 
+msgid "Periwinkle, with a beanie and a skateboard"
+msgstr "Lejla, me kësulë leshi dhe skejtbord"
+
 #. placeholder {0}: part.range.startPage
 #. placeholder {1}: part.range.endPage
 msgid "pg {0}–{1}"
@@ -10116,6 +10339,12 @@ msgstr "Fotosinteza"
 
 msgid "photosynthetic, photosynthesizing"
 msgstr "fotosintetik, duke kryer fotosintezo"
+
+msgid "Pick a book to help you"
+msgstr "Zgjidh një libër që të ndihmojë"
+
+msgid "Pick a book. They all help the same way."
+msgstr "Zgjidh një libër. Të gjithë ndihmojnë njësoj."
 
 msgid "Pick a comment to answer it"
 msgstr "Zgjidhni një koment për t'iu përgjigjur"
@@ -10238,8 +10467,8 @@ msgstr "Figurat mbarojnë në skaj të faqes, para palosjes."
 msgid "Pin not on this version"
 msgstr "Pin nuk është në këtë version"
 
-msgid "Pink, with hearts and a bow"
-msgstr "Rozë, me zemra dhe një fjongo"
+#~ msgid "Pink, with hearts and a bow"
+#~ msgstr "Rozë, me zemra dhe një fjongo"
 
 msgid "Pinned"
 msgstr "E fiksuar"
@@ -10253,6 +10482,9 @@ msgstr "Veçoritë e Pipeline"
 msgid "Pipeline stages"
 msgstr "Fazat e procesit"
 
+msgid "Pirate"
+msgstr "Pirat"
+
 msgid "Pixel Art"
 msgstr "Pixel Art"
 
@@ -10262,17 +10494,17 @@ msgstr "Po vendosen pinet…"
 msgid "Platform"
 msgstr "Platforma"
 
-msgid "Platform default"
-msgstr "Parazgjedhja e platformës"
+#~ msgid "Platform default"
+#~ msgstr "Parazgjedhja e platformës"
 
-msgid "Platform default: {platformImageModel}"
-msgstr "Parazgjedhja e platformës: {platformImageModel}"
+#~ msgid "Platform default: {platformImageModel}"
+#~ msgstr "Parazgjedhja e platformës: {platformImageModel}"
 
-msgid "Platform default: {platformLlmModel}"
-msgstr "Parazgjedhja e platformës: {platformLlmModel}"
+#~ msgid "Platform default: {platformLlmModel}"
+#~ msgstr "Parazgjedhja e platformës: {platformLlmModel}"
 
-msgid "Platform default: {platformSpeechModel}"
-msgstr "Parazgjedhja e platformës: {platformSpeechModel}"
+#~ msgid "Platform default: {platformSpeechModel}"
+#~ msgstr "Parazgjedhja e platformës: {platformSpeechModel}"
 
 msgid "Play a sound"
 msgstr "Luaj një tingull"
@@ -10300,6 +10532,9 @@ msgstr "Polisim paragrafet deri në përsosmëri..."
 
 msgid "Polygon"
 msgstr "Poligon"
+
+msgid "Pop singer"
+msgstr "Këngëtare pop"
 
 msgid "Pop-up definitions"
 msgstr "Përkufizime kërcyese"
@@ -10338,6 +10573,9 @@ msgstr "Terma të Parapërcaktuar"
 
 msgid "Precipitation"
 msgstr "Reshje"
+
+msgid "Prefer no character? Use a calm light"
+msgstr "Nuk do personazh? Përdor një dritë të qetë"
 
 msgid "Prefer terms central to the book's subject matter. Skip generic vocabulary and proper nouns that don't carry meaning beyond the page."
 msgstr "Preferoni terma qendrore për lëndën e librit. Anashkaloni fjalor gjeneral dhe emra të përveçëm që nuk bartin kuptim përtej faqes."
@@ -10417,6 +10655,9 @@ msgstr "Parapamë këtu — aktivizohet sapo të dalë përditësimi AI-agnostik
 
 msgid "Previous"
 msgstr "Mëparshëm"
+
+msgid "Previous assistant"
+msgstr "Asistenti i mëparshëm"
 
 msgid "Previous comment"
 msgstr "Komenti i mëparshëm"
@@ -10646,6 +10887,9 @@ msgstr "Në radhë"
 
 msgid "Quick fill"
 msgstr "Plotësim i shpejtë"
+
+msgid "Quiet and neutral"
+msgstr "E qetë dhe neutrale"
 
 msgid "Quit anyway"
 msgstr "Dil gjithsesi"
@@ -10965,6 +11209,12 @@ msgstr "Realist / Foto"
 msgid "Rearranging atoms of HTML..."
 msgstr "Duke riorganizuar atomet e HTML-it..."
 
+msgid "Reasoning effort"
+msgstr "Përpjekja e arsyetimit"
+
+msgid "Reasoning effort for {label}"
+msgstr "Përpjekja e arsyetimit për {label}"
+
 msgid "Rebuild"
 msgstr "Rindërto"
 
@@ -11043,6 +11293,9 @@ msgstr "Rirritjo nga Faqja"
 
 msgid "Rectangle"
 msgstr "Drejtkëndësh"
+
+msgid "Red, with flames and a guitar on its back"
+msgstr "I kuq, me flakë dhe një kitarë në shpinë"
 
 msgid "Reduce motion"
 msgstr "Redukto lëvizjen"
@@ -11442,6 +11695,9 @@ msgstr "Licencë e kufizuar"
 msgid "Results"
 msgstr "Rezultatet"
 
+msgid "Results aren’t announced to screen readers"
+msgstr "Rezultatet nuk u njoftohen lexuesve të ekranit"
+
 msgid "Resume sharing"
 msgstr "Vazhdo ndarjen"
 
@@ -11536,6 +11792,9 @@ msgid "Review each heading’s level, page, confidence, style cluster, and story
 msgstr "Rishikoni nivelin, faqen, besueshmërinë, grupin e stileve dhe caktimin në storyboard për çdo titull."
 
 msgid "Review each page"
+msgstr "Rishikoni çdo faqe"
+
+msgid "Review every page"
 msgstr "Rishikoni çdo faqe"
 
 msgid "Review items"
@@ -11633,6 +11892,9 @@ msgstr "Menjëherë pas importimit"
 
 msgid "Rising ocean temperatures cause coral bleaching - when stressed corals expel the colorful algae living inside them and turn white. Without these algae, corals slowly starve. Protecting reefs means reducing pollution, overfishing, and greenhouse gas emissions."
 msgstr "Rritja e temperaturave të oqeanit shkakton zbardhjen e koraleve - kur koralett e stresuar nxjerrin algat me ngjyra që jetojnë brenda tyre dhe bëhen të bardha. Pa këto alga, koralett ngadalë vdesin nga uria. Mbrojtja e rifeve nënkupton reduktimin e ndotjes, mbipeshkimit dhe emetimeve të gazeve serrë."
+
+msgid "Rocker"
+msgstr "Rokeri"
 
 msgid "Role"
 msgstr "Rol"
@@ -12062,6 +12324,12 @@ msgstr "Kërko te librat e ndarë"
 msgid "Search style guides..."
 msgstr "Kërko udhëzues stili..."
 
+msgid "Search tasks, prompts or models"
+msgstr "Kërko detyra, prompte ose modele"
+
+msgid "Search tasks, prompts or models…"
+msgstr "Kërko detyra, prompte ose modele…"
+
 msgid "Search terms or definitions…"
 msgstr "Kërko terma ose përkufizime…"
 
@@ -12340,6 +12608,9 @@ msgstr "Faqet e zgjedhura {0}."
 msgid "Selected: {styleImageId}"
 msgstr "Zgjedhur: {styleImageId}"
 
+msgid "Selected: my guess"
+msgstr "E zgjedhur: hamendësimi im"
+
 msgid "Selecting \"None\" lets the LLM choose its own styling for each page."
 msgstr "Zgjedhja e \"Asnjë\" i lejon LLM-it të zgjedhë stilin e tij për çdo faqe."
 
@@ -12397,9 +12668,6 @@ msgstr "serioz"
 
 msgid "Serious"
 msgstr "Serioz"
-
-#~ msgid "Serious mode"
-#~ msgstr "Modaliteti serioz"
 
 msgid "Service not answering — this list will fill in once it does."
 msgstr "Shërbimi nuk po përgjigjet — kjo listë do të plotësohet sapo të përgjigjet."
@@ -12462,7 +12730,7 @@ msgid "Sets the spelling and the voices. The book isn't translated."
 msgstr "Përcakton drejtshkrimin dhe zërat. Libri nuk përkthehet."
 
 msgid "Setting up"
-msgstr "Duke vendosur"
+msgstr "Duke konfiguruar"
 
 msgid "Setting up “{name}”. This takes a moment."
 msgstr "Po konfiguroj “{name}”. Kjo zgjat pak."
@@ -12798,6 +13066,9 @@ msgstr "Madhësia"
 msgid "Sizing"
 msgstr "Dimensionimi"
 
+msgid "Skater"
+msgstr "Skejtbordist"
+
 msgid "Skip for now"
 msgstr "Kalo tani"
 
@@ -12960,8 +13231,8 @@ msgstr "Burimi kërkon shqyrtim: {sources}"
 msgid "Source PDF"
 msgstr "PDF Burim"
 
-msgid "Space"
-msgstr "Hapësinor"
+#~ msgid "Space"
+#~ msgstr "Hapësinor"
 
 msgid "Space around"
 msgstr "Hapësirë rreth"
@@ -12977,6 +13248,9 @@ msgstr "Hapësirëzimi"
 
 msgid "Spanish"
 msgstr "Spanjisht"
+
+msgid "Sparkly and sweet"
+msgstr "Shkëlqyese dhe e ëmbël"
 
 msgid "Speaker boost"
 msgstr "Përforcimi i folësit"
@@ -13364,6 +13638,9 @@ msgstr "Stili:"
 msgid "Styleguide"
 msgstr "Udhëzues Stili"
 
+msgid "Styleguide Generation"
+msgstr "Gjenerimi i udhëzuesit të stilit"
+
 msgid "Styleguide Preview"
 msgstr "Parashikim i Udhëzuesit të Stilit"
 
@@ -13422,11 +13699,11 @@ msgstr "Prompt Përmbledhjeje"
 msgid "Sun"
 msgstr "Diell"
 
-msgid "Sunny"
-msgstr "Me diell"
+#~ msgid "Sunny"
+#~ msgstr "Me diell"
 
-msgid "Sweet"
-msgstr "I ëmbël"
+#~ msgid "Sweet"
+#~ msgstr "I ëmbël"
 
 msgid "Switch languages in a tap."
 msgstr "Ndërro gjuhë me një prekje."
@@ -13470,6 +13747,9 @@ msgstr "Tabletë"
 msgid "Tailwind classes"
 msgstr "Klasa Tailwind"
 
+msgid "Take a book off the shelf. They all help the same way."
+msgstr "Merr një libër nga rafti. Të gjithë ndihmojnë njësoj."
+
 msgid "Takes about a minute, and it's free."
 msgstr "Zgjat rreth një minutë dhe është falas."
 
@@ -13500,6 +13780,9 @@ msgstr "Gjuha e synuar"
 msgid "Target model"
 msgstr "Modeli i synuar"
 
+msgid "Task"
+msgstr "Detyrë"
+
 msgid "Task complete"
 msgstr "Detyra u krye"
 
@@ -13508,6 +13791,9 @@ msgstr "Detyra dështoi"
 
 msgid "Task failed: {taskError}"
 msgstr "Detyra dështoi: {taskError}"
+
+msgid "Task models updated."
+msgstr "Modelet për detyrë u përditësuan."
 
 msgid "Task Running"
 msgstr "Detyra po Ekzekutohet"
@@ -13524,11 +13810,14 @@ msgstr "Parazgjedhjet e modeleve sipas detyrës u përditësuan."
 msgid "Tasks Running"
 msgstr "Detyrat po Ekzekutohen"
 
+msgid "Tasks set to GPT-6.1 Sol use this model instead while it isn't an OpenAI model."
+msgstr "Detyrat e caktuara me GPT-6.1 Sol përdorin këtë model për sa kohë që ai nuk është model OpenAI."
+
 msgid "Teaching the pixels new tricks..."
 msgstr "Duke i mësuar pikselëve truke të reja..."
 
-msgid "Teal, with leaves, calm"
-msgstr "Gurkali, me gjethe, i qetë"
+#~ msgid "Teal, with leaves, calm"
+#~ msgstr "Gurkali, me gjethe, i qetë"
 
 msgid "Technical documentation"
 msgstr "Dokumentacion teknik"
@@ -13680,6 +13969,12 @@ msgstr "{assistant} po e lexon librin tuaj…"
 
 msgid "The activity changed while feedback was being generated. Review your draft and try again."
 msgstr "Aktiviteti ndryshoi gjatë gjenerimit të komenteve. Shqyrtoni draftin tuaj dhe provoni përsëri."
+
+msgid "The activity has no accessible name"
+msgstr "Aktiviteti nuk ka emër të aksesueshëm"
+
+msgid "The activity has no words or phrases to underline"
+msgstr "Aktiviteti nuk ka fjalë ose fraza për t’u nënvizuar"
 
 msgid "The activity structure needs confirmation."
 msgstr "Struktura e aktivitetit ka nevojë për konfirmim."
@@ -14001,8 +14296,8 @@ msgstr "Mesazhi përmban titullin, lidhjen dhe kodin."
 msgid "The model detects bounding boxes so each visual element can be stored and laid out separately."
 msgstr "Modeli zbulон kufijtë e elementeve vizualë që çdo element mund të ruhet dhe të vendoset veçmas."
 
-msgid "The model that answers your questions when the assistant can't pick a page layout."
-msgstr "Modeli që u përgjigjet pyetjeve tuaja kur asistenti nuk mund të zgjedhë paraqitjen e faqeve."
+#~ msgid "The model that answers your questions when the assistant can't pick a page layout."
+#~ msgstr "Modeli që u përgjigjet pyetjeve tuaja kur asistenti nuk mund të zgjedhë paraqitjen e faqeve."
 
 msgid "The name of this book in your library. Use letters, numbers, dots, dashes and underscores, with no spaces."
 msgstr "Emri i këtij libri në bibliotekën tuaj. Përdorni shkronja, numra, pika, viza dhe nënvizime, pa hapësira."
@@ -14015,6 +14310,9 @@ msgstr "Detyrat e vetme janë ngjyrosja ose vizatimi brenda një historie."
 
 msgid "The options, in detail"
 msgstr "Opsionet në detaje"
+
+msgid "The ordering list or its items aren’t marked up as the reader expects"
+msgstr "Lista e renditjes ose elementet e saj nuk kanë shënimin që pret lexuesi"
 
 msgid "The original history could not be verified. Existing records and assets have been retained. Recovery requires trustworthy evidence for these exact versions."
 msgstr "Historiku origjinal nuk mund të verifikohej. Regjistrimet dhe burimet ekzistuese janë ruajtur. Rikuperimi kërkon prova të besueshme për këto versione të sakta."
@@ -14307,6 +14605,9 @@ msgstr "Teksti rrjedh në një kolonë të vetme e të pastër, me figurat ndër
 msgid "The words have their own area outside the picture: above, below or next to it, or on the facing page."
 msgstr "Teksti ka hapësirën e vet jashtë figurës: sipër, poshtë ose pranë saj, ose në faqen përballë."
 
+msgid "The words have their own space next to or below the pictures, so each screen shows the picture with its words beside it."
+msgstr "Fjalët kanë hapësirën e tyre pranë ose poshtë figurave, ndaj çdo ekran tregon figurën me fjalët pranë saj."
+
 msgid "The words have their own white area."
 msgstr "Teksti ka hapësirën e vet të bardhë."
 
@@ -14319,8 +14620,8 @@ msgstr "Teksti qëndron sipër, poshtë ose pranë figurës."
 msgid "The words sit beside the pictures, but your PDF is a scan (its words can't be selected), so the AI types them again over the page."
 msgstr "Fjalët qëndrojnë pranë figurave, por PDF-ja juaj është e skanuar (fjalët e saj nuk mund të zgjidhen), ndaj AI i shkruan përsëri mbi faqe."
 
-msgid "The words sit beside the pictures, so they can go side by side."
-msgstr "Fjalët qëndrojnë pranë figurave, prandaj mund të vendosen krah për krah."
+#~ msgid "The words sit beside the pictures, so they can go side by side."
+#~ msgstr "Fjalët qëndrojnë pranë figurave, prandaj mund të vendosen krah për krah."
 
 msgid "The words sit inside the picture, even on a calm part of it like the sky, the sea or a coloured band. The picture may continue onto the facing page."
 msgstr "Fjalët qëndrojnë brenda figurës, edhe në një pjesë të qetë të saj si qielli, deti ose një brez me ngjyrë. Figura mund të vazhdojë në faqen përballë."
@@ -14400,17 +14701,20 @@ msgstr "Këto faqe të PDF-së tregojnë tashmë dy faqe përballë krah për kr
 msgid "These stages are optional. They don't depend on each other — run any of them in any order once the core pipeline is complete."
 msgstr "Këto faza janë opsionale. Ato nuk varen nga njëra-tjetra — ekzekuto cilëndo prej tyre në çfarëdo rendi pasi të jetë plotësuar tubi kryesor."
 
-msgid "These tasks inherit the default LLM unless their own settings specify another model."
-msgstr "Këto detyra trashëgojnë LLM-në e parazgjedhur, përveç nëse cilësimet e tyre përcaktojnë një model tjetër."
+#~ msgid "These tasks inherit the default LLM unless their own settings specify another model."
+#~ msgstr "Këto detyra trashëgojnë LLM-në e parazgjedhur, përveç nëse cilësimet e tyre përcaktojnë një model tjetër."
 
-msgid "These tasks require specialized models and do not inherit the default LLM above."
-msgstr "Këto detyra kërkojnë modele të specializuara dhe nuk e trashëgojnë LLM-në e parazgjedhur më sipër."
+#~ msgid "These tasks require specialized models and do not inherit the default LLM above."
+#~ msgstr "Këto detyra kërkojnë modele të specializuara dhe nuk e trashëgojnë LLM-në e parazgjedhur më sipër."
 
 msgid "These values reflect either the saved book override or the latest packaged defaults."
 msgstr "Këto vlera pasqyrojnë ose anashkalimin e ruajtur të librit ose parazgjedhjeve më të fundit të paketuara."
 
 msgid "They absorb water and nutrients from the soil."
 msgstr "Ato thithin ujë dhe lëndë ushqyese nga toka."
+
+msgid "They all help the same way. Pick the one you like."
+msgstr "Të gjithë ndihmojnë njësoj. Zgjidh atë që të pëlqen."
 
 msgid "They are on many pages."
 msgstr "Ato janë në shumë faqe."
@@ -15116,6 +15420,9 @@ msgstr "Dy elemente ndajnë të njëjtin data-id, por përmbajtja e tyre ndrysho
 msgid "Two facing pages joined"
 msgstr "Dy faqe përballë të bashkuara"
 
+msgid "Two items share the same activity id"
+msgstr "Dy elemente ndajnë të njëjtin id aktiviteti"
+
 msgid "Two ways to start — from a source PDF, or from a project that already exists."
 msgstr "Dy mënyra për të filluar — nga një PDF burimor, ose nga një projekt që tashmë ekziston."
 
@@ -15161,17 +15468,20 @@ msgstr "Faqet nuk mund të ngarkohen. Rifreskoni dhe provoni përsëri."
 msgid "Unable to load reviewer checklist settings."
 msgstr "Nuk mund të ngarkohen cilësimet e listës së kontrollit të rishikuesit."
 
-msgid "Unable to load the assistant model."
-msgstr "Modeli i asistentit nuk u ngarkua dot."
+#~ msgid "Unable to load the assistant model."
+#~ msgstr "Modeli i asistentit nuk u ngarkua dot."
 
 msgid "Unable to load the default LLM."
 msgstr "LLM-ja e parazgjedhur nuk mund të ngarkohej."
 
-msgid "Unable to load the model settings."
-msgstr "Cilësimet e modeleve nuk mund të ngarkoheshin."
+#~ msgid "Unable to load the model settings."
+#~ msgstr "Cilësimet e modeleve nuk mund të ngarkoheshin."
 
 msgid "Unable to load the provider list. Check that the local API is running, then refresh."
 msgstr "Lista e ofruesve nuk u ngarkua dot. Kontrollo që API-ja lokale po funksionon, pastaj rifresko."
+
+msgid "Unable to load the task models."
+msgstr "Modelet për detyrë nuk mund të ngarkoheshin."
 
 msgid "Unable to load the task-specific model defaults."
 msgstr "Parazgjedhjet e modeleve sipas detyrës nuk mund të ngarkoheshin."
@@ -15202,6 +15512,9 @@ msgstr "Mbivendosjet e modeleve të librit nuk mund të përditësoheshin."
 
 msgid "Unable to update the default LLM."
 msgstr "LLM-ja e parazgjedhur nuk mund të përditësohej."
+
+msgid "Unable to update the task models."
+msgstr "Modelet për detyrë nuk mund të përditësoheshin."
 
 msgid "Unable to update the task-specific model defaults."
 msgstr "Parazgjedhjet e modeleve sipas detyrës nuk mund të përditësoheshin."
@@ -15442,11 +15755,12 @@ msgstr "Përdorimi dhe kontrollet e ndarjes për librat e strehuar në këtë ll
 msgid "Use \"{trimmedQuery}\""
 msgstr "Përdor \"{trimmedQuery}\""
 
+#. {0} is a page layout's name, as the screen shows it
 #. placeholder {0}: name(shown.strategy)
-#. placeholder {0}: name(suggestion)
 msgid "Use {0}"
 msgstr "Përdor {0}"
 
+#. {0} is a page layout's name, as the screen shows it
 #. placeholder {0}: name(other.strategy)
 msgid "Use {0} instead"
 msgstr "Përdor {0} në vend të saj"
@@ -15475,6 +15789,9 @@ msgstr "Përdor si aktual"
 msgid "Use as template"
 msgstr "Përdor si shabllon"
 
+msgid "Use at most 255 characters."
+msgstr "Përdorni jo më shumë se 255 karaktere."
+
 msgid "Use Liquid syntax to interpolate variables, loop over arrays, and conditionally include instructions in this prompt."
 msgstr "Përdor sintaksën Liquid për të interpoluar variabla, për të iteruar mbi array dhe për të përfshirë udhëzime me kusht në këtë prompt."
 
@@ -15490,6 +15807,12 @@ msgstr "Përdor Spread për libra të shtypur me paraqitje faqesh ballë për ba
 
 msgid "Use the + between pages to place the quiz"
 msgstr "Përdor + ndërmjet faqeve për të vendosur kuizin"
+
+msgid "Use the default LLM"
+msgstr "Përdor LLM-në e parazgjedhur"
+
+msgid "Use the default LLM for {label}"
+msgstr "Përdor LLM-në e parazgjedhur për {label}"
 
 msgid "Use the entire latest saved activity instead of this draft."
 msgstr "Përdorni të gjithë aktivitetin e fundit të ruajtur në vend të këtij drafti."
@@ -15830,6 +16153,9 @@ msgstr "Publikim web"
 msgid "Web Rendering"
 msgstr "Renderim web"
 
+msgid "Web Rendering (overlay)"
+msgstr "Paraqitja në ueb (mbivendosje)"
+
 msgid "WebPub"
 msgstr "WebPub"
 
@@ -15998,6 +16324,9 @@ msgstr "Kush ju ndihmon te Shto Libër. Ndihmon njësoj, cilindo që të zgjidhn
 msgid "Who joined"
 msgstr "Kush u bashkua"
 
+msgid "Who should help you?"
+msgstr "Kush do të të ndihmojë?"
+
 msgid "Whole book"
 msgstr "I gjithë libri"
 
@@ -16108,8 +16437,14 @@ msgstr "Shkruani fjalinë tuaj me një shënues {0}."
 msgid "Written on version {0} of this book"
 msgstr "Shkruar në versionin {0} të këtij libri"
 
-msgid "Yellow, with sunglasses"
-msgstr "I verdhë, me syze dielli"
+msgid "Yeah! Let's turn your PDF up to eleven."
+msgstr "Po! Le ta ngremë PDF-në tënde në maksimum."
+
+msgid "Yellow, with a paint-splashed apron and a palette"
+msgstr "I verdhë, me një përparëse me bojë dhe një paletë"
+
+#~ msgid "Yellow, with sunglasses"
+#~ msgstr "I verdhë, me syze dielli"
 
 msgid "Yes"
 msgstr "Po"
@@ -16132,12 +16467,15 @@ msgstr "Po, është në rregull"
 msgid "yesterday"
 msgstr "dje"
 
+msgid "Yo! Roll in a PDF and let's ride."
+msgstr "Hej! Sill një PDF dhe le të rrotullohemi."
+
 #. placeholder {0}: formatVersion(release.version)
 msgid "You are about to install {0}. Books or settings edited with a newer version may not work as expected. Back up your books before continuing."
 msgstr "Jeni gati të instaloni {0}. Librat ose cilësimet e redaktuara me një version më të ri mund të mos funksionojnë siç pritet. Bëni kopje rezervë të librave para se të vazhdoni."
 
-msgid "You asked:"
-msgstr "Ju pyetët:"
+#~ msgid "You asked:"
+#~ msgstr "Ju pyetët:"
 
 msgid "You can change it later"
 msgstr "Mund ta ndryshosh më vonë"
@@ -16221,8 +16559,8 @@ msgstr "Po testoni një version të hershëm."
 msgid "You've edited since this version — update once the service is back."
 msgstr "Keni bërë ndryshime që nga ky version — përditësoni sapo shërbimi të rikthehet."
 
-msgid "You’ve reached the question limit for this chat."
-msgstr "Ke arritur kufirin e pyetjeve për këtë bisedë."
+#~ msgid "You’ve reached the question limit for this chat."
+#~ msgstr "Ke arritur kufirin e pyetjeve për këtë bisedë."
 
 msgid "You've told me enough."
 msgstr "Tani kam mjaft informacion për të zgjedhur."
@@ -16379,8 +16717,8 @@ msgstr "Shërbimi juaj i ndarjes ka nevojë së pari për një përditësim"
 msgid "Z → A"
 msgstr "Z → A"
 
-msgid "Zen"
-msgstr "Zen"
+#~ msgid "Zen"
+#~ msgstr "Zen"
 
 msgid "Zoom in"
 msgstr "Zmadhim"

@@ -1,6 +1,6 @@
 import { msg } from "@lingui/core/macro"
 import type { I18n, MessageDescriptor } from "@lingui/core"
-import { MessagesSquare, AudioLines, Brain, ImageIcon, type LucideIcon } from "lucide-react"
+import { AudioLines, Brain, ImageIcon, ListTree, type LucideIcon } from "lucide-react"
 import { LOCALE_OPTIONS, THEME_OPTIONS } from "./options"
 import { PROVIDER_IDS, PROVIDER_META } from "./providerSearchMeta"
 import {
@@ -184,13 +184,13 @@ const MODEL_ENTRIES: SettingsSearchEntry[] = [
     icon: Brain,
   },
   {
-    id: "settings-model-assistant",
+    id: "settings-model-per-task",
     kind: "option",
     section: "models",
-    label: msg`Add Book assistant`,
-    hint: msg`The model that answers your questions when the assistant can't pick a page layout.`,
-    anchor: SETTINGS_ANCHORS.assistantModel,
-    icon: MessagesSquare,
+    label: msg`Model per task`,
+    hint: msg`Choose a different model for each text task.`,
+    anchor: SETTINGS_ANCHORS.taskModels,
+    icon: ListTree,
   },
   {
     id: "settings-model-image",

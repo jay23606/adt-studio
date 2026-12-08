@@ -40,6 +40,8 @@ import type {
   ProviderCliLoginStatus,
   ProviderHealthResponse,
   AiModality,
+  TaskModelsResponse,
+  ReasoningEffort,
   CloudflareAuthMethod,
   CloudflareConnectionDeleteResponse,
   CloudflareConnectionResources,
@@ -1450,31 +1452,6 @@ export const api = {
     })
   },
 
-  /** Whether the Add Book assistant can answer free questions about this reading (its model has credentials). */
-  getSetupChatAvailability: async (recommendationId: string) =>
-    request<{ available: boolean }>(`/setup-recommendation/${encodeURIComponent(recommendationId)}/chat`, { headers: await buildApiHeaders("") }),
-
-  /** One free question to the Add Book assistant about a held reading (the Look step's chat). */
-  askSetupChat: async (
-    recommendationId: string,
-    payload: {
-      candidates: { id: string; pages: number | null }[]
-      allowed: string[]
-      layoutNames: Record<string, string>
-      answers: { question: string; answer: string }[]
-      history: { question: string; reply: string }[]
-      question: string
-      language: string
-    },
-    signal?: AbortSignal,
-  ) =>
-    request<{ reply: string; suggestion: string | null; followUps: string[] }>(`/setup-recommendation/${encodeURIComponent(recommendationId)}/chat`, {
-      method: "POST",
-      headers: await buildApiHeaders(""),
-      body: JSON.stringify(payload),
-      signal,
-    }),
-
   createBook: (label: string, pdf: File, config?: Record<string, unknown>, setupRecommendationId?: string) => {
     const formData = new FormData()
     formData.append("label", label)
@@ -2481,15 +2458,6 @@ export const api = {
       body: JSON.stringify({ model }),
     }),
 
-  /** The Add Book assistant's own model (null: it uses the default model). */
-  getSetupAssistantModel: () => request<{ model: string | null; defaultModel: string }>(`/config/setup-assistant-model`),
-
-  updateSetupAssistantModel: (model: string | null) =>
-    request<{ model: string | null }>(`/config/setup-assistant-model`, {
-      method: "PUT",
-      body: JSON.stringify({ model }),
-    }),
-
   getSpecializedModelDefaults: () =>
     request<SpecializedModelDefaultsResponse>(
       `/config/specialized-model-defaults`,
@@ -2505,6 +2473,21 @@ export const api = {
         body: JSON.stringify(defaults),
       },
     ),
+
+  getTaskModels: () =>
+    request<TaskModelsResponse>(`/config/task-models`),
+
+  updateTaskModel: (id: string, change: { model?: string | null; reasoningEffort?: ReasoningEffort | null }) =>
+    request<TaskModelsResponse>(`/config/task-models`, {
+      method: "PUT",
+      body: JSON.stringify({ id, ...change }),
+    }),
+
+  updateDefaultReasoningEffort: (reasoningEffort: ReasoningEffort | null) =>
+    request<TaskModelsResponse>(`/config/default-reasoning-effort`, {
+      method: "PUT",
+      body: JSON.stringify({ reasoningEffort }),
+    }),
 
   getSpeechInstructions: () =>
     request<Record<string, string>>("/speech-config/instructions"),

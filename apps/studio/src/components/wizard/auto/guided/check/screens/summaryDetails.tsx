@@ -1,12 +1,12 @@
 import type { ReactNode } from "react"
 import { useStore } from "@tanstack/react-form"
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { Lock } from "lucide-react"
+import { Lock, TriangleAlert } from "lucide-react"
 import type { SetupBookFactId, SetupDecided, SetupRecommendation, SetupSettingId } from "@adt/types"
 import { useWizardForm } from "../../../../core/wizardForm"
 import { SETTING_NAME, SETTING_VALUE } from "../../../engine/words"
 import { plainTitle } from "../../shared/words"
-import type { ScreenId } from "../screens"
+import { LARGE_BOOK, type ScreenId } from "../screens"
 import { useBookLanguage } from "./LanguageScreen"
 import { orderedRange } from "./pageRange"
 
@@ -24,7 +24,6 @@ export function useSummaryDetails(rec: SetupRecommendation, settings: SetupDecid
   const { i18n, t } = useLingui()
   const form = useWizardForm()
   const scope = useStore(form.store, (s) => s.values.scope)
-  // The range the book gets (the ends in order), even while From has been typed past To.
   const { start, end } = orderedRange(useStore(form.store, (s) => s.values.startPage), useStore(form.store, (s) => s.values.endPage), pageCount)
   const { found, changed } = useBookLanguage(rec)
   const value = (id: SetupSettingId) => settings[id]?.value
@@ -51,7 +50,6 @@ export function useSummaryDetails(rec: SetupRecommendation, settings: SetupDecid
     ) : (
       <Trans>I couldn&apos;t tell from the PDF. It&apos;s found when the pages are read.</Trans>
     ),
-    // What the layout does; whether the AI makes it is in its tag ("Template" / "Made with AI").
     // eslint-disable-next-line lingui/no-unlocalized-strings -- a setting id
     look: means("renderStrategy"),
     spreads: (
@@ -65,6 +63,11 @@ export function useSummaryDetails(rec: SetupRecommendation, settings: SetupDecid
         <Trans>The parts are converted after the book is created.</Trans>
       ) : ranged ? (
         <Plural value={count} one="# page" other="# pages" />
+      ) : pageCount > LARGE_BOOK ? (
+        <>
+          <TriangleAlert aria-hidden className={`${icon} text-amber-500`} />
+          <Trans>All {pageCount} pages are converted. That takes a while and uses more of your AI credit.</Trans>
+        </>
       ) : (
         <Trans>Every page is converted.</Trans>
       ),

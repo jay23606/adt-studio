@@ -84,7 +84,7 @@ import {
   generateEasyRead,
   flattenEasyReadEntries,
   isDeterministicEmptyEasyReadOutput,
-  translateCatalogBatch,
+  createSemaphore,
   buildCatalogTranslationConfig,
   getTargetLanguages,
   buildCoreTtsPreparationConfig,
@@ -153,7 +153,7 @@ import {
   buildSegmentationConfig,
   getSegmentedImageId,
   createScreenshotRenderer,
-  DEFAULT_VISUAL_REVIEW_MODEL_ID,
+  resolveVisualReviewModelId,
   isFixedLayoutBook,
 } from "@adt/pipeline"
 import type { BookOutlineConfig, PageSectioningConfig, TranslationConfig, ProviderRouting, MeaningfulnessConfig, CroppingConfig, SegmentationConfig, VisualRefinementDeps } from "@adt/pipeline"
@@ -1291,6 +1291,7 @@ async function runExtractStep(
 
     const metadataModel = createLLMModel({
       modelId: metadataConfig.modelId,
+      reasoningEffort: config.metadata?.reasoning_effort ?? config.default_reasoning_effort,
       cacheDir,
       promptEngine,
       rateLimiter,
@@ -1335,6 +1336,7 @@ async function runExtractStep(
         const bookSummaryConfig = buildBookSummaryConfig(config, summaryLanguage)
         const summaryModel = createLLMModel({
           modelId: bookSummaryConfig.modelId,
+          reasoningEffort: config.book_summary?.reasoning_effort ?? config.default_reasoning_effort,
           cacheDir,
           promptEngine,
           rateLimiter,
@@ -1366,6 +1368,7 @@ async function runExtractStep(
     const outlineConfig = buildBookOutlineConfig(config)
     const outlineModel = createLLMModel({
       modelId: outlineConfig.modelId,
+      reasoningEffort: config.book_outline?.reasoning_effort ?? config.default_reasoning_effort,
       cacheDir,
       promptEngine,
       rateLimiter,
@@ -1395,6 +1398,7 @@ async function runExtractStep(
     const meaningfulnessModel = meaningfulnessConfig
       ? createLLMModel({
           modelId: meaningfulnessConfig.modelId,
+          reasoningEffort: config.image_meaningfulness?.reasoning_effort ?? config.default_reasoning_effort,
           cacheDir,
           promptEngine,
           rateLimiter,
@@ -1407,6 +1411,7 @@ async function runExtractStep(
     const segmentationModel = segmentationConfig
       ? createLLMModel({
           modelId: segmentationConfig.modelId,
+          reasoningEffort: config.image_segmentation?.reasoning_effort ?? config.default_reasoning_effort,
           cacheDir,
           promptEngine,
           rateLimiter,
@@ -1419,6 +1424,7 @@ async function runExtractStep(
     const croppingModel = croppingConfig
       ? createLLMModel({
           modelId: croppingConfig.modelId,
+          reasoningEffort: config.image_cropping?.reasoning_effort ?? config.default_reasoning_effort,
           cacheDir,
           promptEngine,
           rateLimiter,
@@ -1605,6 +1611,7 @@ async function runSectioningStep(
 
     const structuringModel = createLLMModel({
       modelId: pageSectioningConfig.modelId,
+      reasoningEffort: config.page_sectioning?.reasoning_effort ?? config.default_reasoning_effort,
       cacheDir,
       promptEngine,
       rateLimiter,
@@ -1616,6 +1623,7 @@ async function runSectioningStep(
     const translationModel = translationConfig
       ? createLLMModel({
           modelId: translationConfig.modelId,
+          reasoningEffort: config.translation?.reasoning_effort ?? config.default_reasoning_effort,
           cacheDir,
           promptEngine,
           rateLimiter,
@@ -1629,6 +1637,7 @@ async function runSectioningStep(
       const outlineConfig = buildBookOutlineConfig(config)
       const outlineModel = createLLMModel({
         modelId: outlineConfig.modelId,
+        reasoningEffort: config.book_outline?.reasoning_effort ?? config.default_reasoning_effort,
         cacheDir,
         promptEngine,
         rateLimiter,
@@ -1912,9 +1921,7 @@ async function runStoryboardStep(
         visualRefinement = {
           screenshotRenderer,
           webAssetsDir,
-          llmModel: resolveRenderModel(
-            config.default_model ?? DEFAULT_VISUAL_REVIEW_MODEL_ID,
-          ),
+          llmModel: resolveRenderModel(resolveVisualReviewModelId(config)),
           storeScreenshot: (base64: string) => {
             const hash = crypto.createHash("sha256").update(base64).digest("hex").slice(0, 16)
             storage.putDebugImage(hash, Buffer.from(base64, "base64"))
@@ -2148,6 +2155,7 @@ async function runQuizzesStep(
 
     const quizModel = createLLMModel({
       modelId: quizConfig.modelId,
+      reasoningEffort: config.quiz_generation?.reasoning_effort ?? config.default_reasoning_effort,
       cacheDir,
       promptEngine,
       rateLimiter,
@@ -2277,6 +2285,7 @@ async function runCaptionsStep(
     const captionConfig = buildCaptionConfig(config)
     const captionModel = createLLMModel({
       modelId: captionConfig.modelId,
+      reasoningEffort: config.image_captioning?.reasoning_effort ?? config.default_reasoning_effort,
       cacheDir,
       promptEngine,
       rateLimiter,
@@ -2442,6 +2451,7 @@ async function runGlossaryStep(
     const glossaryConfig = buildGlossaryConfig(config, language)
     const glossaryModel = createLLMModel({
       modelId: glossaryConfig.modelId,
+      reasoningEffort: config.glossary?.reasoning_effort ?? config.default_reasoning_effort,
       cacheDir,
       promptEngine,
       rateLimiter,
@@ -2545,6 +2555,7 @@ async function runTocStep(
     const tocConfig = buildTocGenerationConfig(config, language)
     const tocModel = createLLMModel({
       modelId: tocConfig.modelId,
+      reasoningEffort: config.toc_generation?.reasoning_effort ?? config.default_reasoning_effort,
       cacheDir,
       promptEngine,
       rateLimiter,
@@ -2692,6 +2703,7 @@ async function runEasyReadStep(
       } else {
         const easyReadModel = createLLMModel({
           modelId: easyReadConfig.modelId,
+          reasoningEffort: config.easy_read?.reasoning_effort ?? config.default_reasoning_effort,
           cacheDir,
           promptEngine,
           rateLimiter,
@@ -2851,8 +2863,9 @@ async function runTranslateStep(
       progress.emit({ type: "step-start", step: "catalog-translation" })
 
       const translationConfig = buildCatalogTranslationConfig(config, language)
-      const translationModel = createLLMModel({
+      const model = createLLMModel({
         modelId: translationConfig.modelId,
+        reasoningEffort: config.translation?.reasoning_effort ?? config.default_reasoning_effort,
         cacheDir,
         promptEngine,
         rateLimiter,
@@ -2860,9 +2873,16 @@ async function runTranslateStep(
         providerCredentials: llmCredentials,
         signal: options.signal,
       })
+      // Languages share one budget; nested batch workers must not multiply it.
+      const slots = createSemaphore(effectiveConcurrency)
+      const translationModel: LLMModel = {
+        ...model,
+        generateObject: request => slots.run(() => model.generateObject(request), options.signal),
+      }
+      const batchProgress = new Map<string, { completed: number; total: number }>()
 
       translationConfig.promptSignature = promptEngine.fingerprint(translationConfig.promptName, { modelId: translationConfig.modelId })
-      for (const lang of targetLanguages) {
+      await processWithConcurrency(targetLanguages, targetLanguages.length, async (lang) => {
         const legacyLang = lang.replace("-", "_")
         const itemId = !storage.getLatestNodeData("text-catalog-translation", lang) && storage.getLatestNodeData("text-catalog-translation", legacyLang) ? legacyLang : lang
         const readTranslation = () => storage.getLatestNodeData("text-catalog-translation", itemId)
@@ -2870,7 +2890,18 @@ async function runTranslateStep(
         const previous = previousRow?.data as TextCatalogOutput | undefined
         const captured = readRunOutputs(label, options, storage)
         const output = await translateCatalog({ entries: translationEntries, language: lang, config: translationConfig,
-          llmModel: translationModel, previous: retainedTranslation(storage, lang, translationEntries.map((entry) => entry.id)), references: captureOutputReferences(storage, "translation", lang), scope: options.outputScope, signal: options.signal })
+          llmModel: translationModel, previous: retainedTranslation(storage, lang, translationEntries.map((entry) => entry.id)), references: captureOutputReferences(storage, "translation", lang), scope: options.outputScope, signal: options.signal,
+          concurrency: effectiveConcurrency,
+          onProgress(completed, total) {
+            batchProgress.set(lang, { completed, total })
+            // Every language reports its eligible total before starting requests.
+            if (batchProgress.size !== targetLanguages.length) return
+            const counts = [...batchProgress.values()]
+            const done = counts.reduce((sum, count) => sum + count.completed, 0)
+            const all = counts.reduce((sum, count) => sum + count.total, 0)
+            progress.emit({ type: "step-progress", step: "catalog-translation", message: `${done}/${all}`, page: done, totalPages: all })
+          },
+        })
         options.signal?.throwIfAborted()
         if (inputSignature(output.entries) !== inputSignature(previous?.entries)) {
           const changed = output.entries.filter((entry) => inputSignature(entry) !== inputSignature(previous?.entries.find((prior) => prior.id === entry.id)))
@@ -2881,7 +2912,7 @@ async function runTranslateStep(
             storage.putNodeData("text-catalog-translation", itemId, output)
           }))
         }
-      }
+      }, { runSignal: options.signal, rampMs: 0 })
 
       progress.emit({ type: "step-complete", step: "catalog-translation" })
       console.log(`[stage-run] ${label}: catalog translation complete`)
@@ -2893,6 +2924,7 @@ async function runTranslateStep(
     coreTtsConfig.promptSignature = promptEngine.fingerprint(coreTtsConfig.promptName, { modelId: coreTtsConfig.modelId })
     const coreTtsModel = createLLMModel({
       modelId: coreTtsConfig.modelId,
+      reasoningEffort: config.core_tts?.reasoning_effort ?? config.default_reasoning_effort,
       cacheDir,
       promptEngine,
       rateLimiter,

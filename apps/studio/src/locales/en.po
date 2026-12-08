@@ -46,7 +46,7 @@ msgstr "? This will remove all extracted data and cannot be undone."
 msgid ".zip → added as-is"
 msgstr ".zip → added as-is"
 
-#. placeholder {0}: question(x.q).labels[x.value]
+#. placeholder {0}: label(x.q, x.value)
 msgid "“{0}”"
 msgstr "“{0}”"
 
@@ -79,8 +79,11 @@ msgstr "(default)"
 msgid "(empty)"
 msgstr "(empty)"
 
-msgid "(my guess)"
-msgstr "(my guess)"
+msgid "(my guess, selected)"
+msgstr "(my guess, selected)"
+
+#~ msgid "(my guess)"
+#~ msgstr "(my guess)"
 
 msgid "(no instruction text)"
 msgstr "(no instruction text)"
@@ -100,6 +103,10 @@ msgstr "(this section)"
 
 msgid "(your pick)"
 msgstr "(your pick)"
+
+#. placeholder {0}: group.count
+msgid "{0, plural, one {(# time)} other {(# times)}}"
+msgstr "{0, plural, one {(# time)} other {(# times)}}"
 
 #. placeholder {0}: books.length
 msgid "{0, plural, one {# book in your library} other {# books in your library}}"
@@ -157,6 +164,10 @@ msgstr "{0, plural, one {# page} other {# pages}} and {imageCount, plural, one {
 msgid "{0, plural, one {# problem found} other {# problems found}}"
 msgstr "{0, plural, one {# problem found} other {# problems found}}"
 
+#. placeholder {0}: chat.left
+#~ msgid "{0, plural, one {# question left} other {# questions left}}"
+#~ msgstr "{0, plural, one {# question left} other {# questions left}}"
+
 #. placeholder {0}: thread.replyCount
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, one {# reply} other {# replies}}"
@@ -170,8 +181,8 @@ msgid "{0, plural, one {# stage} other {# stages}}"
 msgstr "{0, plural, one {# stage} other {# stages}}"
 
 #. placeholder {0}: llmSteps.length
-msgid "{0, plural, one {# task inherits this model} other {# tasks inherit this model}}"
-msgstr "{0, plural, one {# task inherits this model} other {# tasks inherit this model}}"
+#~ msgid "{0, plural, one {# task inherits this model} other {# tasks inherit this model}}"
+#~ msgstr "{0, plural, one {# task inherits this model} other {# tasks inherit this model}}"
 
 #. placeholder {0}: reader.commentCount
 msgid "{0, plural, one {comment} other {comments}}"
@@ -198,8 +209,8 @@ msgid "{0, plural, one {Review # comment} other {Review # comments}}"
 msgstr "{0, plural, one {Review # comment} other {Review # comments}}"
 
 #. placeholder {0}: steps.length
-msgid "{0, plural, one {Used by # task} other {Used by # tasks}}"
-msgstr "{0, plural, one {Used by # task} other {Used by # tasks}}"
+#~ msgid "{0, plural, one {Used by # task} other {Used by # tasks}}"
+#~ msgstr "{0, plural, one {Used by # task} other {Used by # tasks}}"
 
 #. placeholder {0}: lockedLang.name
 msgid "{0} — type country or Enter for base"
@@ -510,9 +521,20 @@ msgstr "{activityTotal} found, none to classify"
 msgid "{availableCount} more you can generate after import:"
 msgstr "{availableCount} more you can generate after import:"
 
+msgid "{changeCount, plural, one {# model change} other {# model changes}}"
+msgstr "{changeCount, plural, one {# model change} other {# model changes}}"
+
 #. placeholder {0}: items.length
 msgid "{classifiedCount} of {0} classified"
 msgstr "{classifiedCount} of {0} classified"
+
+#. placeholder {0}: items.length
+msgid "{classifiedCount} of {0} confirmed"
+msgstr "{classifiedCount} of {0} confirmed"
+
+#. placeholder {0}: items.length
+msgid "{classifiedCount} of {0} reviewed"
+msgstr "{classifiedCount} of {0} reviewed"
 
 msgid "{clock} elapsed · usually 1 to 5 minutes"
 msgstr "{clock} elapsed · usually 1 to 5 minutes"
@@ -634,6 +656,9 @@ msgstr "{imageCount, plural, one {# image will be translated} other {# images wi
 msgid "{imageCount} images"
 msgstr "{imageCount} images"
 
+msgid "{inheritCount, plural, one {# task inherits it} other {# tasks inherit it}}"
+msgstr "{inheritCount, plural, one {# task inherits it} other {# tasks inherit it}}"
+
 msgid "{inProgress, plural, one {# in progress} other {# in progress}}"
 msgstr "{inProgress, plural, one {# in progress} other {# in progress}}"
 
@@ -678,6 +703,12 @@ msgstr "{missingForCurrentStage} language outputs are missing. Re-run to fill th
 
 msgid "{missingForCurrentStage} speech outputs are missing. Re-run to generate the missing items."
 msgstr "{missingForCurrentStage} speech outputs are missing. Re-run to generate the missing items."
+
+msgid "{model} does not support a reasoning effort setting. Use the default."
+msgstr "{model} does not support a reasoning effort setting. Use the default."
+
+msgid "{model} does not support the {level} effort. Choose another level."
+msgstr "{model} does not support the {level} effort. Choose another level."
 
 #. placeholder {0}: i18n._(term)
 msgid "{name} ({0})"
@@ -815,6 +846,9 @@ msgstr "{set} of {total}"
 msgid "{settled} of {total}"
 msgstr "{settled} of {total}"
 
+msgid "{shown} of {total}"
+msgstr "{shown} of {total}"
+
 msgid "{source} + {outputs} {outputs, plural, one {translation} other {translations}}"
 msgstr "{source} + {outputs} {outputs, plural, one {translation} other {translations}}"
 
@@ -897,6 +931,9 @@ msgstr "{toggleShortcut} to toggle"
 
 msgid "{total, plural, one {# comment waiting} other {# comments waiting}}"
 msgstr "{total, plural, one {# comment waiting} other {# comments waiting}}"
+
+msgid "{total, plural, one {# model setting} other {# model settings}}"
+msgstr "{total, plural, one {# model setting} other {# model settings}}"
 
 msgid "{total} here"
 msgstr "{total} here"
@@ -1161,6 +1198,9 @@ msgstr "A → Z"
 msgid "A balanced glossary for most books."
 msgstr "A balanced glossary for most books."
 
+msgid "A blank is written in the wrong format"
+msgstr "A blank is written in the wrong format"
+
 msgid "A book is still being shared, or sharing is still being set up. Quitting stops it partway — you can start it again next time."
 msgstr "A book is still being shared, or sharing is still being set up. Quitting stops it partway — you can start it again next time."
 
@@ -1169,6 +1209,21 @@ msgstr "A book with this name already exists."
 
 msgid "A caption under a photo doesn't count."
 msgstr "A caption under a photo doesn't count."
+
+msgid "A card has no accessible name or can’t be used with a keyboard"
+msgstr "A card has no accessible name or can’t be used with a keyboard"
+
+msgid "A checkbox has no group name"
+msgstr "A checkbox has no group name"
+
+msgid "A checkbox isn’t inside its label"
+msgstr "A checkbox isn’t inside its label"
+
+msgid "A choice button has no group name"
+msgstr "A choice button has no group name"
+
+msgid "A choice button isn’t inside its label"
+msgstr "A choice button isn’t inside its label"
 
 msgid "A close, long-term relationship between two different species, often benefiting both."
 msgstr "A close, long-term relationship between two different species, often benefiting both."
@@ -1181,6 +1236,9 @@ msgstr "A code is set, but not on this computer. Make a new one to hand it out."
 
 msgid "A comment you pick opens here, next to its page."
 msgstr "A comment you pick opens here, next to its page."
+
+msgid "A drop zone has no accessible name"
+msgstr "A drop zone has no accessible name"
 
 msgid "A few maps, charts or diagrams."
 msgstr "A few maps, charts or diagrams."
@@ -1199,6 +1257,9 @@ msgstr "A few seconds. I look at some pages to understand what kind of book it i
 
 msgid "A few spreads in a single book"
 msgstr "A few spreads in a single book"
+
+msgid "A field has no accessible name"
+msgstr "A field has no accessible name"
 
 msgid "A figure of speech that describes one thing as if it were another to draw a comparison."
 msgstr "A figure of speech that describes one thing as if it were another to draw a comparison."
@@ -1305,6 +1366,9 @@ msgstr "A section with text in a highlighted box."
 msgid "A select-all-that-apply activity where the learner can choose more than one option per question."
 msgstr "A select-all-that-apply activity where the learner can choose more than one option per question."
 
+msgid "A sentence isn’t fully split into selectable words"
+msgstr "A sentence isn’t fully split into selectable words"
+
 msgid "A separator page between sections."
 msgstr "A separator page between sections."
 
@@ -1350,8 +1414,17 @@ msgstr "A system notification when the window is in the background."
 msgid "A table-filling activity."
 msgstr "A table-filling activity."
 
+msgid "A text box has no accessible name"
+msgstr "A text box has no accessible name"
+
 msgid "A true or false activity."
 msgstr "A true or false activity."
+
+msgid "A true-or-false answer has no mark to show the result"
+msgstr "A true-or-false answer has no mark to show the result"
+
+msgid "A true-or-false question doesn’t have exactly two answers"
+msgstr "A true-or-false question doesn’t have exactly two answers"
 
 msgid "A unique identifier used as the book folder name."
 msgstr "A unique identifier used as the book folder name."
@@ -1662,8 +1735,8 @@ msgstr "Add book"
 msgid "Add Book"
 msgstr "Add Book"
 
-msgid "Add Book assistant"
-msgstr "Add Book assistant"
+#~ msgid "Add Book assistant"
+#~ msgstr "Add Book assistant"
 
 msgid "Add Book steps"
 msgstr "Add Book steps"
@@ -1956,6 +2029,9 @@ msgstr "Agent"
 msgid "Agent task failed"
 msgstr "Agent task failed"
 
+msgid "Ahoy! Got a PDF? Let's find the treasure inside."
+msgstr "Ahoy! Got a PDF? Let's find the treasure inside."
+
 msgid "AI"
 msgstr "AI"
 
@@ -2049,6 +2125,9 @@ msgstr "All {0} pages merged in"
 
 msgid "All {count} books in Library"
 msgstr "All {count} books in Library"
+
+msgid "All {pageCount} pages are converted. That takes a while and uses more of your AI credit."
+msgstr "All {pageCount} pages are converted. That takes a while and uses more of your AI credit."
 
 msgid "All categories"
 msgstr "All categories"
@@ -2155,6 +2234,12 @@ msgstr "An activity where the learner underlines one or more words, phrases, or 
 msgid "An AI image is being generated. Cancel it and navigate?"
 msgstr "An AI image is being generated. Cancel it and navigate?"
 
+msgid "An answer field has no item id"
+msgstr "An answer field has no item id"
+
+msgid "An answer option’s label is missing the class the reader needs"
+msgstr "An answer option’s label is missing the class the reader needs"
+
 msgid "An API key set in the server environment takes precedence over this sign-in. Remove it there to run on the signed-in account."
 msgstr "An API key set in the server environment takes precedence over this sign-in. Remove it there to run on the signed-in account."
 
@@ -2169,6 +2254,15 @@ msgstr "An input needs review."
 
 msgid "An open-ended answer activity."
 msgstr "An open-ended answer activity."
+
+msgid "An underline option has no item id"
+msgstr "An underline option has no item id"
+
+msgid "An underline option has no text"
+msgstr "An underline option has no text"
+
+msgid "An underline option isn’t in a question group"
+msgstr "An underline option isn’t in a question group"
 
 msgid "An update is going out. These can be changed once it's done."
 msgstr "An update is going out. These can be changed once it's done."
@@ -2233,8 +2327,8 @@ msgstr "Answers revealed in activities."
 msgid "Answers to write or mark in the book."
 msgstr "Answers to write or mark in the book."
 
-msgid "Answers your questions when the assistant can't pick a page layout on its own. Leave empty to use the default LLM."
-msgstr "Answers your questions when the assistant can't pick a page layout on its own. Leave empty to use the default LLM."
+#~ msgid "Answers your questions when the assistant can't pick a page layout on its own. Leave empty to use the default LLM."
+#~ msgstr "Answers your questions when the assistant can't pick a page layout on its own. Leave empty to use the default LLM."
 
 msgid "Any content type"
 msgstr "Any content type"
@@ -2388,14 +2482,21 @@ msgstr "Artificial intelligence"
 msgid "Aside"
 msgstr "Aside"
 
-msgid "Ask"
-msgstr "Ask"
+#~ msgid "Ask"
+#~ msgstr "Ask"
 
 msgid "Ask AI to edit..."
 msgstr "Ask AI to edit..."
 
-msgid "Ask something else…"
-msgstr "Ask something else…"
+#~ msgid "Ask something else…"
+#~ msgstr "Ask something else…"
+
+#. placeholder {0}: chat.left
+#~ msgid "Ask something else… ({0} questions left)"
+#~ msgstr "Ask something else… ({0} questions left)"
+
+#~ msgid "Ask something else… (1 question left)"
+#~ msgstr "Ask something else… (1 question left)"
 
 msgid "Ask the person who sent you this link to share it again."
 msgstr "Ask the person who sent you this link to share it again."
@@ -2424,23 +2525,17 @@ msgstr "Assignment evidence"
 msgid "Assistant"
 msgstr "Assistant"
 
-msgid "Assistant model saved"
-msgstr "Assistant model saved"
-
-#~ msgid "Assistant style"
-#~ msgstr "Assistant style"
+#~ msgid "Assistant model saved"
+#~ msgstr "Assistant model saved"
 
 msgid "assistant wizard character book calm light serious orb add book"
 msgstr "assistant wizard character book calm light serious orb add book"
 
-#~ msgid "assistant wizard character calm serious orb add book"
-#~ msgstr "assistant wizard character calm serious orb add book"
-
 msgid "at least {storage}"
 msgstr "at least {storage}"
 
-msgid "Athletic"
-msgstr "Athletic"
+#~ msgid "Athletic"
+#~ msgstr "Athletic"
 
 msgid "Attach an image variable"
 msgstr "Attach an image variable"
@@ -2542,6 +2637,9 @@ msgstr "Azure TTS voices · subscription key + region."
 
 msgid "Azure Voice"
 msgstr "Azure Voice"
+
+msgid "Baby blue, with a big bow, heart sunglasses and a microphone"
+msgstr "Baby blue, with a big bow, heart sunglasses and a microphone"
 
 msgid "Back"
 msgstr "Back"
@@ -2656,6 +2754,7 @@ msgstr "Best for your preset"
 msgid "Best for:"
 msgstr "Best for:"
 
+#. {0} is a list of the kinds of book the layout suits
 #. placeholder {0}: best(s)
 msgid "Best for: {0}"
 msgstr "Best for: {0}"
@@ -2713,6 +2812,9 @@ msgstr "Body text uses this attached font. Change the “Used for” role below 
 
 msgid "Body text uses this font today. Attach a font below and assign it the “Body text” role to replace it in generated pages."
 msgstr "Body text uses this font today. Attach a font below and assign it the “Body text” role to replace it in generated pages."
+
+msgid "Bold treasure hunter"
+msgstr "Bold treasure hunter"
 
 msgid "Book"
 msgstr "Book"
@@ -2813,6 +2915,9 @@ msgstr "Books that are mostly words, and school books with many parts."
 msgid "Books you've split"
 msgstr "Books you've split"
 
+msgid "Boop!"
+msgstr "Boop!"
+
 msgid "Boosts similarity to the original speaker, at some cost in latency."
 msgstr "Boosts similarity to the original speaker, at some cost in latency."
 
@@ -2860,6 +2965,9 @@ msgstr "Brewing a fresh batch of HTML..."
 
 msgid "Bring in a project, a book part, or an ADT Web export."
 msgstr "Bring in a project, a book part, or an ADT Web export."
+
+msgid "Brown and gold, with a parrot and a peg leg"
+msgstr "Brown and gold, with a parrot and a peg leg"
 
 msgid "Browse all Google Fonts…"
 msgstr "Browse all Google Fonts…"
@@ -3249,11 +3357,20 @@ msgstr "Checking your sharing setup…"
 msgid "Checklist item"
 msgstr "Checklist item"
 
+msgid "Chill, a little moody"
+msgstr "Chill, a little moody"
+
 msgid "choice"
 msgstr "choice"
 
 msgid "Choose a beta release to install."
 msgstr "Choose a beta release to install."
+
+msgid "Choose a different model for each text task."
+msgstr "Choose a different model for each text task."
+
+msgid "Choose a model from a registered provider before saving."
+msgstr "Choose a model from a registered provider before saving."
 
 msgid "Choose a new name"
 msgstr "Choose a new name"
@@ -3356,6 +3473,9 @@ msgstr "Ciências da Natureza - Ensino Fundamental"
 
 msgid "Classic"
 msgstr "Classic"
+
+msgid "Classic and cheerful"
+msgstr "Classic and cheerful"
 
 msgid "Classic Storybook"
 msgstr "Classic Storybook"
@@ -3636,6 +3756,9 @@ msgstr "Configure voices and accents"
 
 msgid "Confirm activity pages"
 msgstr "Confirm activity pages"
+
+msgid "Confirm every page"
+msgstr "Confirm every page"
 
 msgid "Confirm merge"
 msgstr "Confirm merge"
@@ -3982,8 +4105,8 @@ msgstr "Could not start {0}: {detail}"
 msgid "Could not start {0}."
 msgstr "Could not start {0}."
 
-msgid "Couldn’t answer. Check your AI provider and try again."
-msgstr "Couldn’t answer. Check your AI provider and try again."
+#~ msgid "Couldn’t answer. Check your AI provider and try again."
+#~ msgstr "Couldn’t answer. Check your AI provider and try again."
 
 msgid "Couldn't apply the spreads — please try again."
 msgstr "Couldn't apply the spreads — please try again."
@@ -4027,8 +4150,8 @@ msgstr "Couldn't reach your sharing service"
 msgid "Couldn't restore v{version}. Please try again."
 msgstr "Couldn't restore v{version}. Please try again."
 
-msgid "Couldn't save the assistant model"
-msgstr "Couldn't save the assistant model"
+#~ msgid "Couldn't save the assistant model"
+#~ msgstr "Couldn't save the assistant model"
 
 msgid "Couldn't save the credentials in this browser. Check that site storage is allowed, then try again."
 msgstr "Couldn't save the credentials in this browser. Check that site storage is allowed, then try again."
@@ -4133,6 +4256,9 @@ msgstr "Creating your share link"
 msgid "Creating..."
 msgstr "Creating..."
 
+msgid "Creative and colourful"
+msgstr "Creative and colourful"
+
 msgid "Credentials are kept in this machine's local storage and sent only to the provider you configure."
 msgstr "Credentials are kept in this machine's local storage and sent only to the provider you configure."
 
@@ -4180,6 +4306,9 @@ msgstr "Cropping Prompt"
 
 msgid "Crops each image to its visible bounding box."
 msgstr "Crops each image to its visible bounding box."
+
+msgid "Curious, loves the details"
+msgstr "Curious, loves the details"
 
 msgid "current"
 msgstr "current"
@@ -4286,6 +4415,10 @@ msgstr "default"
 msgid "Default"
 msgstr "Default"
 
+#. placeholder {0}: effortLabel(inherited)
+msgid "Default · {0}"
+msgstr "Default · {0}"
+
 msgid "Default (from prompt)"
 msgstr "Default (from prompt)"
 
@@ -4302,8 +4435,8 @@ msgid "Default LLM"
 msgstr "Default LLM"
 
 #. placeholder {0}: query.data.defaultModel
-msgid "Default LLM ({0})"
-msgstr "Default LLM ({0})"
+#~ msgid "Default LLM ({0})"
+#~ msgstr "Default LLM ({0})"
 
 msgid "Default LLM updated."
 msgstr "Default LLM updated."
@@ -4328,6 +4461,9 @@ msgstr "Default prompt folders cannot be deleted."
 
 msgid "Default Provider"
 msgstr "Default Provider"
+
+msgid "Default reasoning effort"
+msgstr "Default reasoning effort"
 
 msgid "Default Render Strategy"
 msgstr "Default Render Strategy"
@@ -4851,6 +4987,9 @@ msgstr "Each page reads as one piece."
 
 msgid "Each page shows the picture on one side and its words on the other."
 msgstr "Each page shows the picture on one side and its words on the other."
+
+msgid "Each page stays one part, laid out as a whole."
+msgstr "Each page stays one part, laid out as a whole."
 
 msgid "Each page stays one part."
 msgstr "Each page stays one part."
@@ -5404,6 +5543,9 @@ msgstr "Expressive TTS voices for narration."
 msgid "Extend"
 msgstr "Extend"
 
+msgid "Extra high"
+msgstr "Extra high"
+
 msgid "Extract"
 msgstr "Extract"
 
@@ -5500,6 +5642,9 @@ msgstr "failed"
 
 msgid "Failed"
 msgstr "Failed"
+
+msgid "Failed checks"
+msgstr "Failed checks"
 
 msgid "Failed to create book."
 msgstr "Failed to create book."
@@ -5673,6 +5818,9 @@ msgstr "First images from the deep-field telescope."
 msgid "First language is the default"
 msgstr "First language is the default"
 
+msgid "First page"
+msgstr "First page"
+
 msgid "First, look at page {askPage} of your book. Are its words part of the picture?"
 msgstr "First, look at page {askPage} of your book. Are its words part of the picture?"
 
@@ -5748,8 +5896,11 @@ msgstr "Font"
 msgid "Font Analysis"
 msgstr "Font Analysis"
 
-msgid "Font assignment, styleguide generation, and visual review also use this default unless overridden."
-msgstr "Font assignment, styleguide generation, and visual review also use this default unless overridden."
+msgid "Font Assignment"
+msgstr "Font Assignment"
+
+#~ msgid "Font assignment, styleguide generation, and visual review also use this default unless overridden."
+#~ msgstr "Font assignment, styleguide generation, and visual review also use this default unless overridden."
 
 msgid "Fonts"
 msgstr "Fonts"
@@ -6258,6 +6409,9 @@ msgstr "Headings"
 msgid "Headings like Lesson, Unit or Activity."
 msgstr "Headings like Lesson, Unit or Activity."
 
+msgid "Headings, text and pictures on a page become separate parts, each laid out on its own."
+msgstr "Headings, text and pictures on a page become separate parts, each laid out on its own."
+
 msgid "Heads up"
 msgstr "Heads up"
 
@@ -6267,11 +6421,32 @@ msgstr "Heads up: regenerating images takes considerably longer than text transl
 msgid "Health check interval"
 msgstr "Health check interval"
 
+msgid "Hehe, that tickles!"
+msgstr "Hehe, that tickles!"
+
 msgid "Height"
 msgstr "Height"
 
+msgid "Hello! Hand me a PDF and I'll bring it to life."
+msgstr "Hello! Hand me a PDF and I'll bring it to life."
+
+msgid "Hello. Drop a PDF and I'll read it with you."
+msgstr "Hello. Drop a PDF and I'll read it with you."
+
 msgid "Help"
 msgstr "Help"
+
+msgid "Hey. Didn't see you there. Got a PDF? I'm in."
+msgstr "Hey. Didn't see you there. Got a PDF? I'm in."
+
+msgid "Hi again!"
+msgstr "Hi again!"
+
+msgid "Hi, hi! Drop a PDF and let's make it a hit."
+msgstr "Hi, hi! Drop a PDF and let's make it a hit."
+
+msgid "Hi! I'm your book wizard. Drop a PDF and I'll read it with you."
+msgstr "Hi! I'm your book wizard. Drop a PDF and I'll read it with you."
 
 msgid "Hidden because its group is hidden"
 msgstr "Hidden because its group is hidden"
@@ -6752,9 +6927,6 @@ msgstr "Importing..."
 msgid "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
 msgstr "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
 
-#~ msgid "In Add Book, the assistant is a calm light instead of the wizard character."
-#~ msgstr "In Add Book, the assistant is a calm light instead of the wizard character."
-
 msgid "In book:"
 msgstr "In book:"
 
@@ -6824,8 +6996,14 @@ msgstr "Information reads best as one clean column."
 msgid "Information to look up, no tasks."
 msgstr "Information to look up, no tasks."
 
+msgid "Inherited from {sourceLabel}"
+msgstr "Inherited from {sourceLabel}"
+
 msgid "Inherited from a parent element. Choose a value here to override on this element."
 msgstr "Inherited from a parent element. Choose a value here to override on this element."
+
+msgid "Inherited from Settings → Models"
+msgstr "Inherited from Settings → Models"
 
 msgid "Initial Page"
 msgstr "Initial Page"
@@ -7028,6 +7206,9 @@ msgstr "It's mostly words"
 
 msgid "It's password-protected."
 msgstr "It's password-protected."
+
+msgid "It's this question: “{which}”."
+msgstr "It's this question: “{which}”."
 
 msgid "It's your first book: try a few pages to see the result before converting all {pageCount}."
 msgstr "It's your first book: try a few pages to see the result before converting all {pageCount}."
@@ -7243,6 +7424,9 @@ msgstr "labeled {printedLabel}"
 msgid "Labels point at parts of a picture."
 msgstr "Labels point at parts of a picture."
 
+msgid "Laid-back and fearless"
+msgstr "Laid-back and fearless"
+
 msgid "Lang"
 msgstr "Lang"
 
@@ -7287,6 +7471,9 @@ msgstr "Last change"
 
 msgid "Last edited"
 msgstr "Last edited"
+
+msgid "Last page"
+msgstr "Last page"
 
 msgid "last shared <0/>"
 msgstr "last shared <0/>"
@@ -7506,8 +7693,8 @@ msgstr "LLM image segmentation"
 msgid "LLM meaningfulness filter"
 msgstr "LLM meaningfulness filter"
 
-msgid "LLM model"
-msgstr "LLM model"
+#~ msgid "LLM model"
+#~ msgstr "LLM model"
 
 msgid "LLM positions text over background images"
 msgstr "LLM positions text over background images"
@@ -7725,6 +7912,9 @@ msgstr "Lookup definitions for key terms"
 msgid "Loop over an array"
 msgstr "Loop over an array"
 
+msgid "Loud, bold, all in"
+msgstr "Loud, bold, all in"
+
 msgid "Low"
 msgstr "Low"
 
@@ -7841,6 +8031,9 @@ msgstr "Matching"
 
 msgid "Math read aloud"
 msgstr "Math read aloud"
+
+msgid "Max"
+msgstr "Max"
 
 msgid "Max height"
 msgstr "Max height"
@@ -8010,8 +8203,8 @@ msgstr "Method"
 msgid "Middle"
 msgstr "Middle"
 
-msgid "Midnight blue, with stars and a helmet"
-msgstr "Midnight blue, with stars and a helmet"
+#~ msgid "Midnight blue, with stars and a helmet"
+#~ msgstr "Midnight blue, with stars and a helmet"
 
 msgid "Min complexity"
 msgstr "Min complexity"
@@ -8030,6 +8223,9 @@ msgstr "Min Size (px)"
 
 msgid "Min width"
 msgstr "Min width"
+
+msgid "Minimal"
+msgstr "Minimal"
 
 msgid "Minimise onboarding and list-reorder animations."
 msgstr "Minimise onboarding and list-reorder animations."
@@ -8106,8 +8302,14 @@ msgstr "Mobile"
 msgid "Model"
 msgstr "Model"
 
+msgid "Model default"
+msgstr "Model default"
+
 msgid "Model overrides"
 msgstr "Model overrides"
+
+msgid "Model per task"
+msgstr "Model per task"
 
 msgid "Model reasoning"
 msgstr "Model reasoning"
@@ -8384,6 +8586,9 @@ msgstr "Newest"
 
 msgid "Next"
 msgstr "Next"
+
+msgid "Next assistant"
+msgstr "Next assistant"
 
 msgid "Next comment"
 msgstr "Next comment"
@@ -8829,6 +9034,9 @@ msgstr "No storyboard sections found. Run Storyboard to generate sections you ca
 msgid "No suggestions are pending save in this view."
 msgstr "No suggestions are pending save in this view."
 
+msgid "No tasks, prompts or models match “{search}”."
+msgstr "No tasks, prompts or models match “{search}”."
+
 msgid "No terms match your search"
 msgstr "No terms match your search"
 
@@ -9000,6 +9208,9 @@ msgstr "Not started"
 msgid "Not started yet"
 msgstr "Not started yet"
 
+msgid "Not supported"
+msgstr "Not supported"
+
 msgid "Not sure"
 msgstr "Not sure"
 
@@ -9132,6 +9343,9 @@ msgstr "Off"
 
 msgid "Offset"
 msgstr "Offset"
+
+msgid "Oh, hello! I love a good PDF. Shall we study one together?"
+msgstr "Oh, hello! I love a good PDF. Shall we study one together?"
 
 msgid "OK"
 msgstr "OK"
@@ -9542,8 +9756,8 @@ msgstr "or click to browse — TTF, OTF, WOFF, WOFF2 (max 15 MB)"
 msgid "Or share on a new link with the choices above"
 msgstr "Or share on a new link with the choices above"
 
-msgid "Orange, with a sweatband and a whistle"
-msgstr "Orange, with a sweatband and a whistle"
+#~ msgid "Orange, with a sweatband and a whistle"
+#~ msgstr "Orange, with a sweatband and a whistle"
 
 msgid "Ordering"
 msgstr "Ordering"
@@ -9632,8 +9846,11 @@ msgstr "Outputs will appear here as you generate them."
 msgid "Overall page note"
 msgstr "Overall page note"
 
-msgid "Override the default LLM and specialized models for this book. Empty fields inherit the platform defaults."
-msgstr "Override the default LLM and specialized models for this book. Empty fields inherit the platform defaults."
+#~ msgid "Override the default LLM and specialized models for this book. Empty fields inherit the platform defaults."
+#~ msgstr "Override the default LLM and specialized models for this book. Empty fields inherit the platform defaults."
+
+msgid "Override the models and reasoning effort for this book, task by task. Empty fields inherit Settings → Models; a value set here wins over it, even when the global setting changes later."
+msgstr "Override the models and reasoning effort for this book, task by task. Empty fields inherit Settings → Models; a value set here wins over it, even when the global setting changes later."
 
 msgid "Overview"
 msgstr "Overview"
@@ -9973,6 +10190,9 @@ msgstr "Pages to review"
 msgid "Pages, edits and generated features"
 msgstr "Pages, edits and generated features"
 
+msgid "Painter"
+msgstr "Painter"
+
 msgid "Pair related items from two groups."
 msgstr "Pair related items from two groups."
 
@@ -10098,6 +10318,9 @@ msgstr "Per-Word"
 msgid "Perfect for children's books, pairing large images with minimal text."
 msgstr "Perfect for children's books, pairing large images with minimal text."
 
+msgid "Periwinkle, with a beanie and a skateboard"
+msgstr "Periwinkle, with a beanie and a skateboard"
+
 #. placeholder {0}: part.range.startPage
 #. placeholder {1}: part.range.endPage
 msgid "pg {0}–{1}"
@@ -10114,6 +10337,12 @@ msgstr "Photosynthesis"
 
 msgid "photosynthetic, photosynthesizing"
 msgstr "photosynthetic, photosynthesizing"
+
+msgid "Pick a book to help you"
+msgstr "Pick a book to help you"
+
+msgid "Pick a book. They all help the same way."
+msgstr "Pick a book. They all help the same way."
 
 msgid "Pick a comment to answer it"
 msgstr "Pick a comment to answer it"
@@ -10236,8 +10465,8 @@ msgstr "Pictures stop at the edge of the page, before the fold."
 msgid "Pin not on this version"
 msgstr "Pin not on this version"
 
-msgid "Pink, with hearts and a bow"
-msgstr "Pink, with hearts and a bow"
+#~ msgid "Pink, with hearts and a bow"
+#~ msgstr "Pink, with hearts and a bow"
 
 msgid "Pinned"
 msgstr "Pinned"
@@ -10251,6 +10480,9 @@ msgstr "Pipeline features"
 msgid "Pipeline stages"
 msgstr "Pipeline stages"
 
+msgid "Pirate"
+msgstr "Pirate"
+
 msgid "Pixel Art"
 msgstr "Pixel Art"
 
@@ -10260,17 +10492,17 @@ msgstr "Placing the pins…"
 msgid "Platform"
 msgstr "Platform"
 
-msgid "Platform default"
-msgstr "Platform default"
+#~ msgid "Platform default"
+#~ msgstr "Platform default"
 
-msgid "Platform default: {platformImageModel}"
-msgstr "Platform default: {platformImageModel}"
+#~ msgid "Platform default: {platformImageModel}"
+#~ msgstr "Platform default: {platformImageModel}"
 
-msgid "Platform default: {platformLlmModel}"
-msgstr "Platform default: {platformLlmModel}"
+#~ msgid "Platform default: {platformLlmModel}"
+#~ msgstr "Platform default: {platformLlmModel}"
 
-msgid "Platform default: {platformSpeechModel}"
-msgstr "Platform default: {platformSpeechModel}"
+#~ msgid "Platform default: {platformSpeechModel}"
+#~ msgstr "Platform default: {platformSpeechModel}"
 
 msgid "Play a sound"
 msgstr "Play a sound"
@@ -10298,6 +10530,9 @@ msgstr "Polishing paragraphs to perfection..."
 
 msgid "Polygon"
 msgstr "Polygon"
+
+msgid "Pop singer"
+msgstr "Pop singer"
 
 msgid "Pop-up definitions"
 msgstr "Pop-up definitions"
@@ -10336,6 +10571,9 @@ msgstr "Pre-defined Terms"
 
 msgid "Precipitation"
 msgstr "Precipitation"
+
+msgid "Prefer no character? Use a calm light"
+msgstr "Prefer no character? Use a calm light"
 
 msgid "Prefer terms central to the book's subject matter. Skip generic vocabulary and proper nouns that don't carry meaning beyond the page."
 msgstr "Prefer terms central to the book's subject matter. Skip generic vocabulary and proper nouns that don't carry meaning beyond the page."
@@ -10415,6 +10653,9 @@ msgstr "Previewed here — enabled once the AI-agnostic update ships."
 
 msgid "Previous"
 msgstr "Previous"
+
+msgid "Previous assistant"
+msgstr "Previous assistant"
 
 msgid "Previous comment"
 msgstr "Previous comment"
@@ -10644,6 +10885,9 @@ msgstr "Queued"
 
 msgid "Quick fill"
 msgstr "Quick fill"
+
+msgid "Quiet and neutral"
+msgstr "Quiet and neutral"
 
 msgid "Quit anyway"
 msgstr "Quit anyway"
@@ -10963,6 +11207,12 @@ msgstr "Realistic / Photo"
 msgid "Rearranging atoms of HTML..."
 msgstr "Rearranging atoms of HTML..."
 
+msgid "Reasoning effort"
+msgstr "Reasoning effort"
+
+msgid "Reasoning effort for {label}"
+msgstr "Reasoning effort for {label}"
+
 msgid "Rebuild"
 msgstr "Rebuild"
 
@@ -11041,6 +11291,9 @@ msgstr "Recrop from Page"
 
 msgid "Rectangle"
 msgstr "Rectangle"
+
+msgid "Red, with flames and a guitar on its back"
+msgstr "Red, with flames and a guitar on its back"
 
 msgid "Reduce motion"
 msgstr "Reduce motion"
@@ -11440,6 +11693,9 @@ msgstr "Restricted license"
 msgid "Results"
 msgstr "Results"
 
+msgid "Results aren’t announced to screen readers"
+msgstr "Results aren’t announced to screen readers"
+
 msgid "Resume sharing"
 msgstr "Resume sharing"
 
@@ -11536,6 +11792,9 @@ msgstr "Review each heading’s level, page, confidence, style cluster, and stor
 msgid "Review each page"
 msgstr "Review each page"
 
+msgid "Review every page"
+msgstr "Review every page"
+
 msgid "Review items"
 msgstr "Review items"
 
@@ -11631,6 +11890,9 @@ msgstr "Right after import"
 
 msgid "Rising ocean temperatures cause coral bleaching - when stressed corals expel the colorful algae living inside them and turn white. Without these algae, corals slowly starve. Protecting reefs means reducing pollution, overfishing, and greenhouse gas emissions."
 msgstr "Rising ocean temperatures cause coral bleaching - when stressed corals expel the colorful algae living inside them and turn white. Without these algae, corals slowly starve. Protecting reefs means reducing pollution, overfishing, and greenhouse gas emissions."
+
+msgid "Rocker"
+msgstr "Rocker"
 
 msgid "Role"
 msgstr "Role"
@@ -12060,6 +12322,12 @@ msgstr "Search shared books"
 msgid "Search style guides..."
 msgstr "Search style guides..."
 
+msgid "Search tasks, prompts or models"
+msgstr "Search tasks, prompts or models"
+
+msgid "Search tasks, prompts or models…"
+msgstr "Search tasks, prompts or models…"
+
 msgid "Search terms or definitions…"
 msgstr "Search terms or definitions…"
 
@@ -12338,6 +12606,9 @@ msgstr "Selected pages {0}."
 msgid "Selected: {styleImageId}"
 msgstr "Selected: {styleImageId}"
 
+msgid "Selected: my guess"
+msgstr "Selected: my guess"
+
 msgid "Selecting \"None\" lets the LLM choose its own styling for each page."
 msgstr "Selecting \"None\" lets the LLM choose its own styling for each page."
 
@@ -12395,9 +12666,6 @@ msgstr "serious"
 
 msgid "Serious"
 msgstr "Serious"
-
-#~ msgid "Serious mode"
-#~ msgstr "Serious mode"
 
 msgid "Service not answering — this list will fill in once it does."
 msgstr "Service not answering — this list will fill in once it does."
@@ -12796,6 +13064,9 @@ msgstr "Size"
 msgid "Sizing"
 msgstr "Sizing"
 
+msgid "Skater"
+msgstr "Skater"
+
 msgid "Skip for now"
 msgstr "Skip for now"
 
@@ -12958,8 +13229,8 @@ msgstr "Source needs review: {sources}"
 msgid "Source PDF"
 msgstr "Source PDF"
 
-msgid "Space"
-msgstr "Space"
+#~ msgid "Space"
+#~ msgstr "Space"
 
 msgid "Space around"
 msgstr "Space around"
@@ -12975,6 +13246,9 @@ msgstr "Spacing"
 
 msgid "Spanish"
 msgstr "Spanish"
+
+msgid "Sparkly and sweet"
+msgstr "Sparkly and sweet"
 
 msgid "Speaker boost"
 msgstr "Speaker boost"
@@ -13362,6 +13636,9 @@ msgstr "Style:"
 msgid "Styleguide"
 msgstr "Styleguide"
 
+msgid "Styleguide Generation"
+msgstr "Styleguide Generation"
+
 msgid "Styleguide Preview"
 msgstr "Styleguide Preview"
 
@@ -13420,11 +13697,11 @@ msgstr "Summary Prompt"
 msgid "Sun"
 msgstr "Sun"
 
-msgid "Sunny"
-msgstr "Sunny"
+#~ msgid "Sunny"
+#~ msgstr "Sunny"
 
-msgid "Sweet"
-msgstr "Sweet"
+#~ msgid "Sweet"
+#~ msgstr "Sweet"
 
 msgid "Switch languages in a tap."
 msgstr "Switch languages in a tap."
@@ -13468,6 +13745,9 @@ msgstr "Tablet"
 msgid "Tailwind classes"
 msgstr "Tailwind classes"
 
+msgid "Take a book off the shelf. They all help the same way."
+msgstr "Take a book off the shelf. They all help the same way."
+
 msgid "Takes about a minute, and it's free."
 msgstr "Takes about a minute, and it's free."
 
@@ -13498,6 +13778,9 @@ msgstr "Target language"
 msgid "Target model"
 msgstr "Target model"
 
+msgid "Task"
+msgstr "Task"
+
 msgid "Task complete"
 msgstr "Task complete"
 
@@ -13506,6 +13789,9 @@ msgstr "Task failed"
 
 msgid "Task failed: {taskError}"
 msgstr "Task failed: {taskError}"
+
+msgid "Task models updated."
+msgstr "Task models updated."
 
 msgid "Task Running"
 msgstr "Task Running"
@@ -13522,11 +13808,14 @@ msgstr "Task-specific model defaults updated."
 msgid "Tasks Running"
 msgstr "Tasks Running"
 
+msgid "Tasks set to GPT-6.1 Sol use this model instead while it isn't an OpenAI model."
+msgstr "Tasks set to GPT-6.1 Sol use this model instead while it isn't an OpenAI model."
+
 msgid "Teaching the pixels new tricks..."
 msgstr "Teaching the pixels new tricks..."
 
-msgid "Teal, with leaves, calm"
-msgstr "Teal, with leaves, calm"
+#~ msgid "Teal, with leaves, calm"
+#~ msgstr "Teal, with leaves, calm"
 
 msgid "Technical documentation"
 msgstr "Technical documentation"
@@ -13678,6 +13967,12 @@ msgstr "The {assistant} is reading your book…"
 
 msgid "The activity changed while feedback was being generated. Review your draft and try again."
 msgstr "The activity changed while feedback was being generated. Review your draft and try again."
+
+msgid "The activity has no accessible name"
+msgstr "The activity has no accessible name"
+
+msgid "The activity has no words or phrases to underline"
+msgstr "The activity has no words or phrases to underline"
 
 msgid "The activity structure needs confirmation."
 msgstr "The activity structure needs confirmation."
@@ -13999,8 +14294,8 @@ msgstr "The message carries the title, the link and the code."
 msgid "The model detects bounding boxes so each visual element can be stored and laid out separately."
 msgstr "The model detects bounding boxes so each visual element can be stored and laid out separately."
 
-msgid "The model that answers your questions when the assistant can't pick a page layout."
-msgstr "The model that answers your questions when the assistant can't pick a page layout."
+#~ msgid "The model that answers your questions when the assistant can't pick a page layout."
+#~ msgstr "The model that answers your questions when the assistant can't pick a page layout."
 
 msgid "The name of this book in your library. Use letters, numbers, dots, dashes and underscores, with no spaces."
 msgstr "The name of this book in your library. Use letters, numbers, dots, dashes and underscores, with no spaces."
@@ -14013,6 +14308,9 @@ msgstr "The only tasks are colouring or drawing inside a story."
 
 msgid "The options, in detail"
 msgstr "The options, in detail"
+
+msgid "The ordering list or its items aren’t marked up as the reader expects"
+msgstr "The ordering list or its items aren’t marked up as the reader expects"
 
 msgid "The original history could not be verified. Existing records and assets have been retained. Recovery requires trustworthy evidence for these exact versions."
 msgstr "The original history could not be verified. Existing records and assets have been retained. Recovery requires trustworthy evidence for these exact versions."
@@ -14305,6 +14603,9 @@ msgstr "The words flow in one clean column, with pictures in between."
 msgid "The words have their own area outside the picture: above, below or next to it, or on the facing page."
 msgstr "The words have their own area outside the picture: above, below or next to it, or on the facing page."
 
+msgid "The words have their own space next to or below the pictures, so each screen shows the picture with its words beside it."
+msgstr "The words have their own space next to or below the pictures, so each screen shows the picture with its words beside it."
+
 msgid "The words have their own white area."
 msgstr "The words have their own white area."
 
@@ -14317,8 +14618,8 @@ msgstr "The words sit above, below or next to the picture."
 msgid "The words sit beside the pictures, but your PDF is a scan (its words can't be selected), so the AI types them again over the page."
 msgstr "The words sit beside the pictures, but your PDF is a scan (its words can't be selected), so the AI types them again over the page."
 
-msgid "The words sit beside the pictures, so they can go side by side."
-msgstr "The words sit beside the pictures, so they can go side by side."
+#~ msgid "The words sit beside the pictures, so they can go side by side."
+#~ msgstr "The words sit beside the pictures, so they can go side by side."
 
 msgid "The words sit inside the picture, even on a calm part of it like the sky, the sea or a coloured band. The picture may continue onto the facing page."
 msgstr "The words sit inside the picture, even on a calm part of it like the sky, the sea or a coloured band. The picture may continue onto the facing page."
@@ -14398,17 +14699,20 @@ msgstr "These PDF pages already show two facing pages side by side, so each one 
 msgid "These stages are optional. They don't depend on each other — run any of them in any order once the core pipeline is complete."
 msgstr "These stages are optional. They don't depend on each other — run any of them in any order once the core pipeline is complete."
 
-msgid "These tasks inherit the default LLM unless their own settings specify another model."
-msgstr "These tasks inherit the default LLM unless their own settings specify another model."
+#~ msgid "These tasks inherit the default LLM unless their own settings specify another model."
+#~ msgstr "These tasks inherit the default LLM unless their own settings specify another model."
 
-msgid "These tasks require specialized models and do not inherit the default LLM above."
-msgstr "These tasks require specialized models and do not inherit the default LLM above."
+#~ msgid "These tasks require specialized models and do not inherit the default LLM above."
+#~ msgstr "These tasks require specialized models and do not inherit the default LLM above."
 
 msgid "These values reflect either the saved book override or the latest packaged defaults."
 msgstr "These values reflect either the saved book override or the latest packaged defaults."
 
 msgid "They absorb water and nutrients from the soil."
 msgstr "They absorb water and nutrients from the soil."
+
+msgid "They all help the same way. Pick the one you like."
+msgstr "They all help the same way. Pick the one you like."
 
 msgid "They are on many pages."
 msgstr "They are on many pages."
@@ -15114,6 +15418,9 @@ msgstr "Two elements share a data-id but their content differs."
 msgid "Two facing pages joined"
 msgstr "Two facing pages joined"
 
+msgid "Two items share the same activity id"
+msgstr "Two items share the same activity id"
+
 msgid "Two ways to start — from a source PDF, or from a project that already exists."
 msgstr "Two ways to start — from a source PDF, or from a project that already exists."
 
@@ -15159,17 +15466,20 @@ msgstr "Unable to load pages. Refresh and try again."
 msgid "Unable to load reviewer checklist settings."
 msgstr "Unable to load reviewer checklist settings."
 
-msgid "Unable to load the assistant model."
-msgstr "Unable to load the assistant model."
+#~ msgid "Unable to load the assistant model."
+#~ msgstr "Unable to load the assistant model."
 
 msgid "Unable to load the default LLM."
 msgstr "Unable to load the default LLM."
 
-msgid "Unable to load the model settings."
-msgstr "Unable to load the model settings."
+#~ msgid "Unable to load the model settings."
+#~ msgstr "Unable to load the model settings."
 
 msgid "Unable to load the provider list. Check that the local API is running, then refresh."
 msgstr "Unable to load the provider list. Check that the local API is running, then refresh."
+
+msgid "Unable to load the task models."
+msgstr "Unable to load the task models."
 
 msgid "Unable to load the task-specific model defaults."
 msgstr "Unable to load the task-specific model defaults."
@@ -15200,6 +15510,9 @@ msgstr "Unable to update the book model overrides."
 
 msgid "Unable to update the default LLM."
 msgstr "Unable to update the default LLM."
+
+msgid "Unable to update the task models."
+msgstr "Unable to update the task models."
 
 msgid "Unable to update the task-specific model defaults."
 msgstr "Unable to update the task-specific model defaults."
@@ -15440,11 +15753,12 @@ msgstr "Usage and sharing controls for books hosted in this Cloudflare account."
 msgid "Use \"{trimmedQuery}\""
 msgstr "Use \"{trimmedQuery}\""
 
+#. {0} is a page layout's name, as the screen shows it
 #. placeholder {0}: name(shown.strategy)
-#. placeholder {0}: name(suggestion)
 msgid "Use {0}"
 msgstr "Use {0}"
 
+#. {0} is a page layout's name, as the screen shows it
 #. placeholder {0}: name(other.strategy)
 msgid "Use {0} instead"
 msgstr "Use {0} instead"
@@ -15473,6 +15787,9 @@ msgstr "Use as current"
 msgid "Use as template"
 msgstr "Use as template"
 
+msgid "Use at most 255 characters."
+msgstr "Use at most 255 characters."
+
 msgid "Use Liquid syntax to interpolate variables, loop over arrays, and conditionally include instructions in this prompt."
 msgstr "Use Liquid syntax to interpolate variables, loop over arrays, and conditionally include instructions in this prompt."
 
@@ -15488,6 +15805,12 @@ msgstr "Use Spread for printed books with facing-page layouts (covers stay solo,
 
 msgid "Use the + between pages to place the quiz"
 msgstr "Use the + between pages to place the quiz"
+
+msgid "Use the default LLM"
+msgstr "Use the default LLM"
+
+msgid "Use the default LLM for {label}"
+msgstr "Use the default LLM for {label}"
 
 msgid "Use the entire latest saved activity instead of this draft."
 msgstr "Use the entire latest saved activity instead of this draft."
@@ -15828,6 +16151,9 @@ msgstr "Web Publication"
 msgid "Web Rendering"
 msgstr "Web Rendering"
 
+msgid "Web Rendering (overlay)"
+msgstr "Web Rendering (overlay)"
+
 msgid "WebPub"
 msgstr "WebPub"
 
@@ -15996,6 +16322,9 @@ msgstr "Who helps you in Add Book. It helps the same way whichever you pick."
 msgid "Who joined"
 msgstr "Who joined"
 
+msgid "Who should help you?"
+msgstr "Who should help you?"
+
 msgid "Whole book"
 msgstr "Whole book"
 
@@ -16106,8 +16435,14 @@ msgstr "Write your sentence with a {0} marker."
 msgid "Written on version {0} of this book"
 msgstr "Written on version {0} of this book"
 
-msgid "Yellow, with sunglasses"
-msgstr "Yellow, with sunglasses"
+msgid "Yeah! Let's turn your PDF up to eleven."
+msgstr "Yeah! Let's turn your PDF up to eleven."
+
+msgid "Yellow, with a paint-splashed apron and a palette"
+msgstr "Yellow, with a paint-splashed apron and a palette"
+
+#~ msgid "Yellow, with sunglasses"
+#~ msgstr "Yellow, with sunglasses"
 
 msgid "Yes"
 msgstr "Yes"
@@ -16130,12 +16465,15 @@ msgstr "Yes, that's fine"
 msgid "yesterday"
 msgstr "yesterday"
 
+msgid "Yo! Roll in a PDF and let's ride."
+msgstr "Yo! Roll in a PDF and let's ride."
+
 #. placeholder {0}: formatVersion(release.version)
 msgid "You are about to install {0}. Books or settings edited with a newer version may not work as expected. Back up your books before continuing."
 msgstr "You are about to install {0}. Books or settings edited with a newer version may not work as expected. Back up your books before continuing."
 
-msgid "You asked:"
-msgstr "You asked:"
+#~ msgid "You asked:"
+#~ msgstr "You asked:"
 
 msgid "You can change it later"
 msgstr "You can change it later"
@@ -16219,8 +16557,8 @@ msgstr "You're testing an early build."
 msgid "You've edited since this version — update once the service is back."
 msgstr "You've edited since this version — update once the service is back."
 
-msgid "You’ve reached the question limit for this chat."
-msgstr "You’ve reached the question limit for this chat."
+#~ msgid "You’ve reached the question limit for this chat."
+#~ msgstr "You’ve reached the question limit for this chat."
 
 msgid "You've told me enough."
 msgstr "You've told me enough."
@@ -16377,8 +16715,8 @@ msgstr "Your sharing service needs an update first"
 msgid "Z → A"
 msgstr "Z → A"
 
-msgid "Zen"
-msgstr "Zen"
+#~ msgid "Zen"
+#~ msgstr "Zen"
 
 msgid "Zoom in"
 msgstr "Zoom in"

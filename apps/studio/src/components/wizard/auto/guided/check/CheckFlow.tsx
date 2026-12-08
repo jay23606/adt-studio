@@ -106,7 +106,7 @@ export function CheckFlow({ rec, chat, check, values, file, pageCount, locked, c
     }
     wasBlocked.current = leads
   }, [leads])
-  const create = useCreate(onCreate)
+  const create = useCreate(onCreate, active && check.at === "name")
   const heading = useRef<HTMLHeadingElement>(null)
   const moved = useRef(false)
   // The space kept under the content is the bar's own height (less the page's own bottom padding, 24px), so a page that fits never scrolls.
@@ -157,7 +157,7 @@ export function CheckFlow({ rec, chat, check, values, file, pageCount, locked, c
       case "layout-back":
         return check.go("look", true)
       case "create":
-        return create()
+        return create.press()
     }
     // The answers on this screen are settled now (the guess, unless another was picked).
     for (const f of screenFacts(rec, derived.current, at)) if (f.ask && !(f.id in chat.answers)) chat.answer(f.id, derived.current[f.id])
@@ -200,7 +200,9 @@ export function CheckFlow({ rec, chat, check, values, file, pageCount, locked, c
 
   const says = useCheckSays()
   const run = last && ended ? ended.run : null
-  const status = useEndStatus(run)
+  const endStatus = useEndStatus(run)
+  const checkingName = t`Checking the name…`
+  const status = create.waiting ? { text: checkingName, tone: "busy" as const } : endStatus
   const became = useBecameDone(run)
   const kind = run ? endKind(run) : null
   const cheer = kind === "started" || kind === "split"
@@ -238,6 +240,9 @@ export function CheckFlow({ rec, chat, check, values, file, pageCount, locked, c
 
   return (
     <section ref={section} aria-labelledby={HEADING} inert={locked && !run} className="flex flex-col">
+      <span role="status" className="sr-only">
+        {create.waiting ? checkingName : ""}
+      </span>
       <div key={at} data-dir={dir} className="gd-screen-in -mx-2 flex flex-col gap-3 px-2 pb-2 pt-1 lg:gap-4">
         {/* A screen that asks one question shows it as its own title, so this name is sr-only there. */}
         <h2 id={HEADING} ref={heading} tabIndex={-1} className={titled ? cn(QUESTION, "outline-none") : "sr-only"}>
@@ -274,6 +279,7 @@ export function CheckFlow({ rec, chat, check, values, file, pageCount, locked, c
             <PrimaryButton
               onClick={primary}
               disabled={locked}
+              busy={create.waiting}
               describedBy={leads && last ? "gd-blocked" : undefined}
               pulse={woke}
               icon={mode === "return" ? (sure ? BAR.sure.icon : undefined) : BAR[mode].icon}

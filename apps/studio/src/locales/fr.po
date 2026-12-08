@@ -164,8 +164,8 @@ msgid "{0, plural, one {# problem found} other {# problems found}}"
 msgstr "{0, plural, one {# problème trouvé} other {# problèmes trouvés}}"
 
 #. placeholder {0}: chat.left
-#~ msgid "{0, plural, one {# question left} other {# questions left}}"
-#~ msgstr "{0, plural, one {# question restante} other {# questions restantes}}"
+msgid "{0, plural, one {# question left} other {# questions left}}"
+msgstr "{0, plural, one {# question restante} other {# questions restantes}}"
 
 #. placeholder {0}: thread.replyCount
 msgid "{0, plural, one {# reply} other {# replies}}"
@@ -1723,8 +1723,8 @@ msgstr "Ajouter un livre"
 msgid "Add Book"
 msgstr "Ajouter un livre"
 
-#~ msgid "Add Book assistant"
-#~ msgstr "Assistant d'ajout de livre"
+msgid "Add Book assistant"
+msgstr "Assistant d'ajout de livre"
 
 msgid "Add Book steps"
 msgstr "Étapes d'ajout du livre"
@@ -2321,6 +2321,9 @@ msgstr "Réponses révélées dans les activités."
 msgid "Answers to write or mark in the book."
 msgstr "Des réponses à écrire ou à cocher dans le livre."
 
+msgid "Answers your questions when the assistant can't pick a page layout on its own. Leave empty to use the default LLM."
+msgstr "Répond à vos questions quand l'assistant ne peut pas choisir seul la mise en page. Laissez vide pour utiliser le LLM par défaut."
+
 msgid "Any content type"
 msgstr "Tout type de contenu"
 
@@ -2473,12 +2476,21 @@ msgstr "Intelligence artificielle"
 msgid "Aside"
 msgstr "Aparté"
 
+msgid "Ask"
+msgstr "Demander"
+
 msgid "Ask AI to edit..."
 msgstr "Demander à l'IA de modifier..."
+
+msgid "Ask something else…"
+msgstr "Posez une autre question…"
 
 #. placeholder {0}: chat.left
 #~ msgid "Ask something else… ({0} questions left)"
 #~ msgstr "Posez une autre question… ({0} questions restantes)"
+
+msgid "Ask something else… ({left})"
+msgstr "Posez une autre question… ({left})"
 
 #~ msgid "Ask something else… (1 question left)"
 #~ msgstr "Posez une autre question… (1 question restante)"
@@ -2509,6 +2521,9 @@ msgstr "Preuves d’attribution"
 
 msgid "Assistant"
 msgstr "Assistant"
+
+msgid "Assistant model saved"
+msgstr "Modèle de l'assistant enregistré"
 
 msgid "assistant wizard character book calm light serious orb add book"
 msgstr "assistant magicien personnage livre lumière calme sérieux orbe ajouter un livre"
@@ -3321,6 +3336,9 @@ msgstr "Vérification de la connexion…"
 msgid "Checking the latest saved version…"
 msgstr "Vérification de la dernière version enregistrée…"
 
+msgid "Checking the name…"
+msgstr "Vérification du nom…"
+
 msgid "Checking the PDF…"
 msgstr "Vérification du PDF…"
 
@@ -4069,6 +4087,9 @@ msgstr "Impossible de lire ce PDF. Le fichier est peut-être corrompu ou protég
 msgid "Could not remove {failed} of {total} videos. Please try again."
 msgstr "Impossible de supprimer {failed} vidéos sur {total} — veuillez réessayer."
 
+msgid "Could not retry the page."
+msgstr "Impossible de réessayer la page."
+
 msgid "Could not revert this page. Your edits were kept. Try again."
 msgstr "Impossible d’annuler les modifications de cette page. Vos modifications ont été conservées. Réessayez."
 
@@ -4083,6 +4104,9 @@ msgstr "Impossible de démarrer {0} : {detail}"
 #. placeholder {0}: getStageLabelI18n(fromStage)
 msgid "Could not start {0}."
 msgstr "Impossible de démarrer {0}."
+
+msgid "Couldn’t answer. Check your AI provider and try again."
+msgstr "Impossible de répondre. Vérifiez votre fournisseur d’IA et réessayez."
 
 msgid "Couldn't apply the spreads — please try again."
 msgstr "Impossible d'appliquer les fusions — veuillez réessayer."
@@ -4126,11 +4150,17 @@ msgstr "Impossible de joindre votre service de partage"
 msgid "Couldn't restore v{version}. Please try again."
 msgstr "Impossible de restaurer la v{version}. Veuillez réessayer."
 
+msgid "Couldn't save the assistant model"
+msgstr "Impossible d'enregistrer le modèle de l'assistant"
+
 msgid "Couldn't save the credentials in this browser. Check that site storage is allowed, then try again."
 msgstr "Impossible d'enregistrer les identifiants dans ce navigateur. Vérifiez que le stockage du site est autorisé, puis réessayez."
 
 msgid "Couldn't save the glossary. Your draft is kept; check for newer changes before trying again."
 msgstr "Impossible d’enregistrer le glossaire. Votre brouillon est conservé ; vérifiez si des modifications plus récentes existent avant de réessayer."
+
+msgid "Couldn’t take that question. Shorten it and try again."
+msgstr "Impossible de prendre cette question. Raccourcissez-la et réessayez."
 
 msgid "Counting occurrences…"
 msgstr "Comptage des occurrences…"
@@ -4408,8 +4438,8 @@ msgid "Default LLM"
 msgstr "LLM par défaut"
 
 #. placeholder {0}: query.data.defaultModel
-#~ msgid "Default LLM ({0})"
-#~ msgstr "LLM par défaut ({0})"
+msgid "Default LLM ({0})"
+msgstr "LLM par défaut ({0})"
 
 msgid "Default LLM updated."
 msgstr "Le LLM par défaut a été mis à jour."
@@ -10041,6 +10071,9 @@ msgstr "Prompt de raffinement du sectionnement"
 msgid "Page sections split apart"
 msgstr "Sections d’une page séparées"
 
+msgid "Page skipped"
+msgstr "Page ignorée"
+
 msgid "Page structure and element ids"
 msgstr "Structure des pages et ids des éléments"
 
@@ -11640,6 +11673,9 @@ msgstr "Cible de reprise"
 msgid "Resume target: page {0}"
 msgstr "Cible de reprise : page {0}"
 
+msgid "Resume this page"
+msgstr "Reprendre cette page"
+
 msgid "Resuming brings readers back to this same link."
 msgstr "Reprendre ramène les lecteurs sur ce même lien."
 
@@ -11663,6 +11699,9 @@ msgstr "Réessayer l’extraction"
 
 msgid "Retry preparation"
 msgstr "Réessayer la préparation"
+
+msgid "Retry this page"
+msgstr "Réessayer cette page"
 
 msgid "Return to coordinator"
 msgstr "Renvoyer au coordinateur"
@@ -12998,8 +13037,20 @@ msgstr "Taille"
 msgid "Sizing"
 msgstr "Dimensionnement"
 
+#~ msgid "sk-..."
+#~ msgstr "sk-..."
+
+#~ msgid "sk-ant-..."
+#~ msgstr "sk-ant-..."
+
 msgid "Skater"
 msgstr "Skateur"
+
+msgid "Skip all failed pages"
+msgstr "Ignorer toutes les pages en erreur"
+
+msgid "Skip all failed pages ({failedCount})"
+msgstr "Ignorer toutes les pages en erreur ({failedCount})"
 
 msgid "Skip for now"
 msgstr "Passer pour l'instant"
@@ -13009,6 +13060,12 @@ msgstr "Ignorer la page et continuer"
 
 msgid "Skip segmentation for images whose shortest side is below this threshold."
 msgstr "Ignorer la segmentation pour les images dont le côté le plus court est inférieur à ce seuil."
+
+#~ msgid "Skip the tour"
+#~ msgstr "Passer la visite"
+
+msgid "Skip this page"
+msgstr "Ignorer cette page"
 
 msgid "Skip this page and continue the step, or stop the step entirely."
 msgstr "Ignorez cette page et continuez l’étape, ou arrêtez complètement l’étape."
@@ -13935,6 +13992,9 @@ msgstr "L'archive doit contenir une base de données de projet et son PDF. Réex
 msgid "The assistant is new and can get a suggestion wrong, so look over each one."
 msgstr "L'assistant est nouveau et peut se tromper sur une suggestion, alors vérifiez chacune."
 
+msgid "The assistant's answer couldn't be read."
+msgstr "La réponse de l’assistant n’a pas pu être lue."
+
 msgid "The back cover of the book."
 msgstr "La quatrième de couverture du livre."
 
@@ -14216,8 +14276,8 @@ msgstr "Le message contient le titre, le lien et le code."
 msgid "The model detects bounding boxes so each visual element can be stored and laid out separately."
 msgstr "Le modèle détecte les zones de délimitation afin que chaque élément visuel puisse être stocké et disposé séparément."
 
-#~ msgid "The model that answers your questions when the assistant can't pick a page layout."
-#~ msgstr "Le modèle qui répond à vos questions quand l'assistant ne peut pas choisir la mise en page."
+msgid "The model that answers your questions when the assistant can't pick a page layout."
+msgstr "Le modèle qui répond à vos questions quand l'assistant ne peut pas choisir la mise en page."
 
 msgid "The name of this book in your library. Use letters, numbers, dots, dashes and underscores, with no spaces."
 msgstr "Le nom de ce livre dans votre bibliothèque. Utilisez des lettres, des chiffres, des points, des tirets et des tirets bas, sans espaces."
@@ -14905,6 +14965,9 @@ msgstr "Cette page n'a pas de sortie de sectionnement"
 msgid "This page has no simplified text blocks"
 msgstr "Cette page n'a pas de blocs de texte simplifiés"
 
+msgid "This page has no Storyboard output yet. Retry it, or re-run Storyboard."
+msgstr "Cette page n’a pas encore de rendu Storyboard. Réessayez-la ou relancez Storyboard."
+
 msgid "This page has no storyboard sections"
 msgstr "Cette page n'a pas de sections de scénarimage"
 
@@ -14914,11 +14977,20 @@ msgstr "Cette page n'a pas d'entrées de texte traduisibles"
 msgid "This page has not been reviewed yet"
 msgstr "Cette page n'a pas encore été révisée"
 
+#~ msgid "This page is left out of the next steps until you restore it"
+#~ msgstr "Cette page est exclue des étapes suivantes jusqu’à ce que vous la restauriez"
+
 msgid "This page is unavailable in the imported archive."
 msgstr "Cette page n'est pas disponible dans l'archive importée."
 
 msgid "This page was changed after you started editing, so some values are now out of sync. Your changes have not been saved."
 msgstr "Cette page a été modifiée après le début de votre saisie. Certaines valeurs ne correspondent donc plus. Vos modifications n’ont pas été enregistrées."
+
+msgid "This page was skipped in its last run. Its previous rendering is kept until it renders again."
+msgstr "Cette page a été ignorée lors de sa dernière exécution. Son rendu précédent est conservé jusqu’à son prochain rendu."
+
+msgid "This page will not be rendered in this run"
+msgstr "Cette page ne sera pas rendue lors de cette exécution"
 
 msgid "This page's embedded text layer is empty, but the Sectioning step recovered text from the page image — so it looks like a scanned or image-only page. The pipeline can still work from the recovered text, but for better summaries, metadata, and translations, try to obtain a text-based version of this PDF (one with a real text layer) rather than a scanned copy."
 msgstr "La couche de texte intégrée de cette page est vide, mais l'étape de Sectionnement a récupéré du texte à partir de l'image de la page — elle semble donc numérisée ou uniquement composée d'images. Le pipeline peut toujours fonctionner à partir du texte récupéré, mais pour de meilleurs résumés, métadonnées et traductions, essayez d'obtenir une version de ce PDF basée sur du texte (avec une vraie couche de texte) plutôt qu'une copie numérisée."
@@ -14973,6 +15045,9 @@ msgstr "Ce quiz n'est plus dans le livre — il a peut-être été supprimé dep
 
 msgid "This quiz will be removed from the book. You can still restore it from the version history."
 msgstr "Ce quiz sera retiré du livre. Vous pourrez toujours le restaurer depuis l'historique des versions."
+
+msgid "This reading of the PDF has expired, so I can’t answer more questions. Upload the PDF again to ask more."
+msgstr "Cette lecture du PDF a expiré, je ne peux donc plus répondre aux questions. Importez à nouveau le PDF pour en poser d’autres."
 
 msgid "This record was changed or recreated; older evidence cannot restore it"
 msgstr "Cet enregistrement a été modifié ou recréé ; les anciennes preuves ne peuvent pas le restaurer"
@@ -15376,6 +15451,9 @@ msgstr "Impossible de charger les pages. Actualisez et réessayez."
 msgid "Unable to load reviewer checklist settings."
 msgstr "Impossible de charger les paramètres de la liste de contrôle du réviseur."
 
+msgid "Unable to load the assistant model."
+msgstr "Impossible de charger le modèle de l'assistant."
+
 msgid "Unable to load the default LLM."
 msgstr "Impossible de charger le LLM par défaut."
 
@@ -15658,7 +15736,9 @@ msgid "Use \"{trimmedQuery}\""
 msgstr "Utiliser \"{trimmedQuery}\""
 
 #. {0} is a page layout's name, as the screen shows it
+#. {0} is a page layout's name, as the screen shows it
 #. placeholder {0}: name(shown.strategy)
+#. placeholder {0}: name(suggestion)
 msgid "Use {0}"
 msgstr "Utiliser {0}"
 
@@ -16370,6 +16450,9 @@ msgstr "Yo, ici ADT. Envoie un PDF et c'est parti."
 msgid "You are about to install {0}. Books or settings edited with a newer version may not work as expected. Back up your books before continuing."
 msgstr "Vous êtes sur le point d’installer {0}. Les livres ou paramètres modifiés avec une version plus récente risquent de ne pas fonctionner comme prévu. Sauvegardez vos livres avant de continuer."
 
+msgid "You asked:"
+msgstr "Vous avez demandé :"
+
 msgid "You can change it later"
 msgstr "Vous pourrez changer ce choix plus tard"
 
@@ -16451,6 +16534,9 @@ msgstr "Vous testez une version préliminaire."
 
 msgid "You've edited since this version — update once the service is back."
 msgstr "Vous avez fait des modifications depuis cette version — mettez à jour dès que le service sera de retour."
+
+msgid "You’ve reached the question limit for this chat."
+msgstr "Vous avez atteint la limite de questions pour cette conversation."
 
 msgid "You've told me enough."
 msgstr "J’ai assez d’informations pour choisir."

@@ -162,8 +162,8 @@ msgid "{0, plural, one {# problem found} other {# problems found}}"
 msgstr "{0, plural, one {# problem found} other {# problems found}}"
 
 #. placeholder {0}: chat.left
-#~ msgid "{0, plural, one {# question left} other {# questions left}}"
-#~ msgstr "{0, plural, one {# question left} other {# questions left}}"
+msgid "{0, plural, one {# question left} other {# questions left}}"
+msgstr "{0, plural, one {# question left} other {# questions left}}"
 
 #. placeholder {0}: thread.replyCount
 msgid "{0, plural, one {# reply} other {# replies}}"
@@ -1721,8 +1721,8 @@ msgstr "Add book"
 msgid "Add Book"
 msgstr "Add Book"
 
-#~ msgid "Add Book assistant"
-#~ msgstr "Add Book assistant"
+msgid "Add Book assistant"
+msgstr "Add Book assistant"
 
 msgid "Add Book steps"
 msgstr "Add Book steps"
@@ -2319,6 +2319,9 @@ msgstr "Answers revealed in activities."
 msgid "Answers to write or mark in the book."
 msgstr "Answers to write or mark in the book."
 
+msgid "Answers your questions when the assistant can't pick a page layout on its own. Leave empty to use the default LLM."
+msgstr "Answers your questions when the assistant can't pick a page layout on its own. Leave empty to use the default LLM."
+
 msgid "Any content type"
 msgstr "Any content type"
 
@@ -2471,12 +2474,21 @@ msgstr "Artificial intelligence"
 msgid "Aside"
 msgstr "Aside"
 
+msgid "Ask"
+msgstr "Ask"
+
 msgid "Ask AI to edit..."
 msgstr "Ask AI to edit..."
+
+msgid "Ask something else…"
+msgstr "Ask something else…"
 
 #. placeholder {0}: chat.left
 #~ msgid "Ask something else… ({0} questions left)"
 #~ msgstr "Ask something else… ({0} questions left)"
+
+msgid "Ask something else… ({left})"
+msgstr "Ask something else… ({left})"
 
 #~ msgid "Ask something else… (1 question left)"
 #~ msgstr "Ask something else… (1 question left)"
@@ -2507,6 +2519,9 @@ msgstr "Assignment evidence"
 
 msgid "Assistant"
 msgstr "Assistant"
+
+msgid "Assistant model saved"
+msgstr "Assistant model saved"
 
 msgid "assistant wizard character book calm light serious orb add book"
 msgstr "assistant wizard character book calm light serious orb add book"
@@ -3319,6 +3334,9 @@ msgstr "Checking the connection…"
 msgid "Checking the latest saved version…"
 msgstr "Checking the latest saved version…"
 
+msgid "Checking the name…"
+msgstr "Checking the name…"
+
 msgid "Checking the PDF…"
 msgstr "Checking the PDF…"
 
@@ -4067,6 +4085,9 @@ msgstr "Could not read this PDF. The file may be corrupted or password-protected
 msgid "Could not remove {failed} of {total} videos. Please try again."
 msgstr "Could not remove {failed} of {total} videos. Please try again."
 
+msgid "Could not retry the page."
+msgstr "Could not retry the page."
+
 msgid "Could not revert this page. Your edits were kept. Try again."
 msgstr "Could not revert this page. Your edits were kept. Try again."
 
@@ -4081,6 +4102,9 @@ msgstr "Could not start {0}: {detail}"
 #. placeholder {0}: getStageLabelI18n(fromStage)
 msgid "Could not start {0}."
 msgstr "Could not start {0}."
+
+msgid "Couldn’t answer. Check your AI provider and try again."
+msgstr "Couldn’t answer. Check your AI provider and try again."
 
 msgid "Couldn't apply the spreads — please try again."
 msgstr "Couldn't apply the spreads — please try again."
@@ -4124,11 +4148,17 @@ msgstr "Couldn't reach your sharing service"
 msgid "Couldn't restore v{version}. Please try again."
 msgstr "Couldn't restore v{version}. Please try again."
 
+msgid "Couldn't save the assistant model"
+msgstr "Couldn't save the assistant model"
+
 msgid "Couldn't save the credentials in this browser. Check that site storage is allowed, then try again."
 msgstr "Couldn't save the credentials in this browser. Check that site storage is allowed, then try again."
 
 msgid "Couldn't save the glossary. Your draft is kept; check for newer changes before trying again."
 msgstr "Couldn't save the glossary. Your draft is kept; check for newer changes before trying again."
+
+msgid "Couldn’t take that question. Shorten it and try again."
+msgstr "Couldn’t take that question. Shorten it and try again."
 
 msgid "Counting occurrences…"
 msgstr "Counting occurrences…"
@@ -4406,8 +4436,8 @@ msgid "Default LLM"
 msgstr "Default LLM"
 
 #. placeholder {0}: query.data.defaultModel
-#~ msgid "Default LLM ({0})"
-#~ msgstr "Default LLM ({0})"
+msgid "Default LLM ({0})"
+msgstr "Default LLM ({0})"
 
 msgid "Default LLM updated."
 msgstr "Default LLM updated."
@@ -10039,6 +10069,9 @@ msgstr "Page Sectioning Refinement Prompt"
 msgid "Page sections split apart"
 msgstr "Page sections split apart"
 
+msgid "Page skipped"
+msgstr "Page skipped"
+
 msgid "Page structure and element ids"
 msgstr "Page structure and element ids"
 
@@ -11638,6 +11671,9 @@ msgstr "Resume target"
 msgid "Resume target: page {0}"
 msgstr "Resume target: page {0}"
 
+msgid "Resume this page"
+msgstr "Resume this page"
+
 msgid "Resuming brings readers back to this same link."
 msgstr "Resuming brings readers back to this same link."
 
@@ -11661,6 +11697,9 @@ msgstr "Retry Extract"
 
 msgid "Retry preparation"
 msgstr "Retry preparation"
+
+msgid "Retry this page"
+msgstr "Retry this page"
 
 msgid "Return to coordinator"
 msgstr "Return to coordinator"
@@ -12996,8 +13035,20 @@ msgstr "Size"
 msgid "Sizing"
 msgstr "Sizing"
 
+#~ msgid "sk-..."
+#~ msgstr "sk-..."
+
+#~ msgid "sk-ant-..."
+#~ msgstr "sk-ant-..."
+
 msgid "Skater"
 msgstr "Skater"
+
+msgid "Skip all failed pages"
+msgstr "Skip all failed pages"
+
+msgid "Skip all failed pages ({failedCount})"
+msgstr "Skip all failed pages ({failedCount})"
 
 msgid "Skip for now"
 msgstr "Skip for now"
@@ -13007,6 +13058,12 @@ msgstr "Skip page and continue"
 
 msgid "Skip segmentation for images whose shortest side is below this threshold."
 msgstr "Skip segmentation for images whose shortest side is below this threshold."
+
+#~ msgid "Skip the tour"
+#~ msgstr "Skip the tour"
+
+msgid "Skip this page"
+msgstr "Skip this page"
 
 msgid "Skip this page and continue the step, or stop the step entirely."
 msgstr "Skip this page and continue the step, or stop the step entirely."
@@ -13933,6 +13990,9 @@ msgstr "The archive must contain a project database and its PDF. Re-export it fr
 msgid "The assistant is new and can get a suggestion wrong, so look over each one."
 msgstr "The assistant is new and can get a suggestion wrong, so look over each one."
 
+msgid "The assistant's answer couldn't be read."
+msgstr "The assistant's answer couldn't be read."
+
 msgid "The back cover of the book."
 msgstr "The back cover of the book."
 
@@ -14214,8 +14274,8 @@ msgstr "The message carries the title, the link and the code."
 msgid "The model detects bounding boxes so each visual element can be stored and laid out separately."
 msgstr "The model detects bounding boxes so each visual element can be stored and laid out separately."
 
-#~ msgid "The model that answers your questions when the assistant can't pick a page layout."
-#~ msgstr "The model that answers your questions when the assistant can't pick a page layout."
+msgid "The model that answers your questions when the assistant can't pick a page layout."
+msgstr "The model that answers your questions when the assistant can't pick a page layout."
 
 msgid "The name of this book in your library. Use letters, numbers, dots, dashes and underscores, with no spaces."
 msgstr "The name of this book in your library. Use letters, numbers, dots, dashes and underscores, with no spaces."
@@ -14903,6 +14963,9 @@ msgstr "This page has no sectioning output"
 msgid "This page has no simplified text blocks"
 msgstr "This page has no simplified text blocks"
 
+msgid "This page has no Storyboard output yet. Retry it, or re-run Storyboard."
+msgstr "This page has no Storyboard output yet. Retry it, or re-run Storyboard."
+
 msgid "This page has no storyboard sections"
 msgstr "This page has no storyboard sections"
 
@@ -14912,11 +14975,20 @@ msgstr "This page has no translatable text entries"
 msgid "This page has not been reviewed yet"
 msgstr "This page has not been reviewed yet"
 
+#~ msgid "This page is left out of the next steps until you restore it"
+#~ msgstr "This page is left out of the next steps until you restore it"
+
 msgid "This page is unavailable in the imported archive."
 msgstr "This page is unavailable in the imported archive."
 
 msgid "This page was changed after you started editing, so some values are now out of sync. Your changes have not been saved."
 msgstr "This page was changed after you started editing, so some values are now out of sync. Your changes have not been saved."
+
+msgid "This page was skipped in its last run. Its previous rendering is kept until it renders again."
+msgstr "This page was skipped in its last run. Its previous rendering is kept until it renders again."
+
+msgid "This page will not be rendered in this run"
+msgstr "This page will not be rendered in this run"
 
 msgid "This page's embedded text layer is empty, but the Sectioning step recovered text from the page image — so it looks like a scanned or image-only page. The pipeline can still work from the recovered text, but for better summaries, metadata, and translations, try to obtain a text-based version of this PDF (one with a real text layer) rather than a scanned copy."
 msgstr "This page's embedded text layer is empty, but the Sectioning step recovered text from the page image — so it looks like a scanned or image-only page. The pipeline can still work from the recovered text, but for better summaries, metadata, and translations, try to obtain a text-based version of this PDF (one with a real text layer) rather than a scanned copy."
@@ -14971,6 +15043,9 @@ msgstr "This quiz isn't in the book anymore — it may have been removed since t
 
 msgid "This quiz will be removed from the book. You can still restore it from the version history."
 msgstr "This quiz will be removed from the book. You can still restore it from the version history."
+
+msgid "This reading of the PDF has expired, so I can’t answer more questions. Upload the PDF again to ask more."
+msgstr "This reading of the PDF has expired, so I can’t answer more questions. Upload the PDF again to ask more."
 
 msgid "This record was changed or recreated; older evidence cannot restore it"
 msgstr "This record was changed or recreated; older evidence cannot restore it"
@@ -15374,6 +15449,9 @@ msgstr "Unable to load pages. Refresh and try again."
 msgid "Unable to load reviewer checklist settings."
 msgstr "Unable to load reviewer checklist settings."
 
+msgid "Unable to load the assistant model."
+msgstr "Unable to load the assistant model."
+
 msgid "Unable to load the default LLM."
 msgstr "Unable to load the default LLM."
 
@@ -15656,7 +15734,9 @@ msgid "Use \"{trimmedQuery}\""
 msgstr "Use \"{trimmedQuery}\""
 
 #. {0} is a page layout's name, as the screen shows it
+#. {0} is a page layout's name, as the screen shows it
 #. placeholder {0}: name(shown.strategy)
+#. placeholder {0}: name(suggestion)
 msgid "Use {0}"
 msgstr "Use {0}"
 
@@ -16368,6 +16448,9 @@ msgstr "Yo, ADT here. Roll in a PDF and let's ride."
 msgid "You are about to install {0}. Books or settings edited with a newer version may not work as expected. Back up your books before continuing."
 msgstr "You are about to install {0}. Books or settings edited with a newer version may not work as expected. Back up your books before continuing."
 
+msgid "You asked:"
+msgstr "You asked:"
+
 msgid "You can change it later"
 msgstr "You can change it later"
 
@@ -16449,6 +16532,9 @@ msgstr "You're testing an early build."
 
 msgid "You've edited since this version — update once the service is back."
 msgstr "You've edited since this version — update once the service is back."
+
+msgid "You’ve reached the question limit for this chat."
+msgstr "You’ve reached the question limit for this chat."
 
 msgid "You've told me enough."
 msgstr "You've told me enough."

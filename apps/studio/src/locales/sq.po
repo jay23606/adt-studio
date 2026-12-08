@@ -164,8 +164,8 @@ msgid "{0, plural, one {# problem found} other {# problems found}}"
 msgstr "{0, plural, one {# problem u gjet} other {# probleme u gjetën}}"
 
 #. placeholder {0}: chat.left
-#~ msgid "{0, plural, one {# question left} other {# questions left}}"
-#~ msgstr "{0, plural, one {ka mbetur # pyetje} other {kanë mbetur # pyetje}}"
+msgid "{0, plural, one {# question left} other {# questions left}}"
+msgstr "{0, plural, one {ka mbetur # pyetje} other {kanë mbetur # pyetje}}"
 
 #. placeholder {0}: thread.replyCount
 msgid "{0, plural, one {# reply} other {# replies}}"
@@ -1723,8 +1723,8 @@ msgstr "Shto libër"
 msgid "Add Book"
 msgstr "Shto Libër"
 
-#~ msgid "Add Book assistant"
-#~ msgstr "Asistenti i Shto libër"
+msgid "Add Book assistant"
+msgstr "Asistenti i Shto libër"
 
 msgid "Add Book steps"
 msgstr "Hapat e shtimit të librit"
@@ -2321,6 +2321,9 @@ msgstr "Përgjigjet që shfaqen në aktivitete."
 msgid "Answers to write or mark in the book."
 msgstr "Përgjigje për t'u shkruar ose shënuar në libër."
 
+msgid "Answers your questions when the assistant can't pick a page layout on its own. Leave empty to use the default LLM."
+msgstr "U përgjigjet pyetjeve tuaja kur asistenti nuk mund ta zgjedhë vetë paraqitjen e faqeve. Lëreni bosh për të përdorur LLM-në e parazgjedhur."
+
 msgid "Any content type"
 msgstr "Çdo lloj përmbajtjeje"
 
@@ -2473,12 +2476,21 @@ msgstr "Inteligjenca artificiale"
 msgid "Aside"
 msgstr "Shënim anësor"
 
+msgid "Ask"
+msgstr "Pyet"
+
 msgid "Ask AI to edit..."
 msgstr "Kërko nga AI të redaktojë..."
+
+msgid "Ask something else…"
+msgstr "Pyetni diçka tjetër…"
 
 #. placeholder {0}: chat.left
 #~ msgid "Ask something else… ({0} questions left)"
 #~ msgstr "Pyet diçka tjetër… (kanë mbetur {0} pyetje)"
+
+msgid "Ask something else… ({left})"
+msgstr "Pyetni diçka tjetër… ({left})"
 
 #~ msgid "Ask something else… (1 question left)"
 #~ msgstr "Pyet diçka tjetër… (ka mbetur 1 pyetje)"
@@ -2509,6 +2521,9 @@ msgstr "Dëshmitë e caktimit"
 
 msgid "Assistant"
 msgstr "Asistenti"
+
+msgid "Assistant model saved"
+msgstr "Modeli i asistentit u ruajt"
 
 msgid "assistant wizard character book calm light serious orb add book"
 msgstr "asistent magjistar personazh libër dritë e qetë serioz sferë shto libër"
@@ -3321,6 +3336,9 @@ msgstr "Po kontrollohet lidhja…"
 msgid "Checking the latest saved version…"
 msgstr "Po kontrollohet versioni i fundit i ruajtur…"
 
+msgid "Checking the name…"
+msgstr "Po kontrollohet emri…"
+
 msgid "Checking the PDF…"
 msgstr "Po kontrolloj PDF-në…"
 
@@ -4069,6 +4087,9 @@ msgstr "Nuk u mund të lexohet ky PDF. Skedari mund të jetë i dëmtuar ose i m
 msgid "Could not remove {failed} of {total} videos. Please try again."
 msgstr "Nuk u hoqën dot {failed} nga {total} video — ju lutem provoni përsëri."
 
+msgid "Could not retry the page."
+msgstr "Faqja nuk mund të riprovohej."
+
 msgid "Could not revert this page. Your edits were kept. Try again."
 msgstr "Ndryshimet e kësaj faqeje nuk mund të zhbëheshin. Ndryshimet tuaja u ruajtën. Provoni përsëri."
 
@@ -4083,6 +4104,9 @@ msgstr "Nuk u arrit të niset {0}: {detail}"
 #. placeholder {0}: getStageLabelI18n(fromStage)
 msgid "Could not start {0}."
 msgstr "Nuk u arrit të niset {0}."
+
+msgid "Couldn’t answer. Check your AI provider and try again."
+msgstr "Përgjigjja dështoi. Kontrolloni ofruesin e IA-së dhe provoni përsëri."
 
 msgid "Couldn't apply the spreads — please try again."
 msgstr "Nuk mund të aplikohej faqet e përbashkëta — ju lutem provoni përsëri."
@@ -4126,11 +4150,17 @@ msgstr "Nuk u arrit shërbimi juaj i ndarjes"
 msgid "Couldn't restore v{version}. Please try again."
 msgstr "Nuk u rikthye dot v{version}. Ju lutemi provoni përsëri."
 
+msgid "Couldn't save the assistant model"
+msgstr "Modeli i asistentit nuk u ruajt dot"
+
 msgid "Couldn't save the credentials in this browser. Check that site storage is allowed, then try again."
 msgstr "Kredencialet nuk u ruajtën në këtë shfletues. Kontrolloni që ruajtja e sajtit të jetë e lejuar dhe provoni sërish."
 
 msgid "Couldn't save the glossary. Your draft is kept; check for newer changes before trying again."
 msgstr "Fjalorthi nuk mund të ruhej. Drafti juaj është ruajtur; kontrolloni nëse ka ndryshime më të reja përpara se të provoni përsëri."
+
+msgid "Couldn’t take that question. Shorten it and try again."
+msgstr "Kjo pyetje nuk u pranua. Shkurtojeni dhe provoni përsëri."
 
 msgid "Counting occurrences…"
 msgstr "Po numërohen ndodhitë…"
@@ -4408,8 +4438,8 @@ msgid "Default LLM"
 msgstr "LLM-ja e parazgjedhur"
 
 #. placeholder {0}: query.data.defaultModel
-#~ msgid "Default LLM ({0})"
-#~ msgstr "LLM-ja e parazgjedhur ({0})"
+msgid "Default LLM ({0})"
+msgstr "LLM-ja e parazgjedhur ({0})"
 
 msgid "Default LLM updated."
 msgstr "LLM-ja e parazgjedhur u përditësua."
@@ -10041,6 +10071,9 @@ msgstr "Prompt i Rafinimit të Ndarjes së Faqeve"
 msgid "Page sections split apart"
 msgstr "Seksione të një faqeje të ndara"
 
+msgid "Page skipped"
+msgstr "Faqja u anashkalua"
+
 msgid "Page structure and element ids"
 msgstr "Struktura e faqeve dhe id-të e elementeve"
 
@@ -11640,6 +11673,9 @@ msgstr "Rimerr synimin"
 msgid "Resume target: page {0}"
 msgstr "Rimerr synimin: faqja {0}"
 
+msgid "Resume this page"
+msgstr "Rifillo këtë faqe"
+
 msgid "Resuming brings readers back to this same link."
 msgstr "Rifillimi i kthen lexuesit te e njëjta lidhje."
 
@@ -11663,6 +11699,9 @@ msgstr "Riprovo nxjerrjen"
 
 msgid "Retry preparation"
 msgstr "Provo përsëri përgatitjen"
+
+msgid "Retry this page"
+msgstr "Riprovo këtë faqe"
 
 msgid "Return to coordinator"
 msgstr "Kthejeni te koordinatori"
@@ -12998,8 +13037,20 @@ msgstr "Madhësia"
 msgid "Sizing"
 msgstr "Dimensionimi"
 
+#~ msgid "sk-..."
+#~ msgstr "sk-..."
+
+#~ msgid "sk-ant-..."
+#~ msgstr "sk-ant-..."
+
 msgid "Skater"
 msgstr "Skejtbordist"
+
+msgid "Skip all failed pages"
+msgstr "Anashkalo të gjitha faqet me gabime"
+
+msgid "Skip all failed pages ({failedCount})"
+msgstr "Anashkalo të gjitha faqet me gabime ({failedCount})"
 
 msgid "Skip for now"
 msgstr "Kalo tani"
@@ -13009,6 +13060,12 @@ msgstr "Kapërce faqen dhe vazhdo"
 
 msgid "Skip segmentation for images whose shortest side is below this threshold."
 msgstr "Kalo segmentimin për imazhet çdofaqja më e shkurtër e të cilave është nën këtë prag."
+
+#~ msgid "Skip the tour"
+#~ msgstr "Kapërce turin"
+
+msgid "Skip this page"
+msgstr "Anashkalo këtë faqe"
 
 msgid "Skip this page and continue the step, or stop the step entirely."
 msgstr "Kapërce këtë faqe dhe vazhdo hapin, ose ndale hapin plotësisht."
@@ -13935,6 +13992,9 @@ msgstr "Arkivi duhet të përmbajë një bazë të dhënash projekti dhe PDF-në
 msgid "The assistant is new and can get a suggestion wrong, so look over each one."
 msgstr "Asistenti është i ri dhe mund të gabojë në ndonjë sugjerim, ndaj kontrolloni secilin."
 
+msgid "The assistant's answer couldn't be read."
+msgstr "Përgjigja e asistentit nuk u lexua dot."
+
 msgid "The back cover of the book."
 msgstr "Kapaku i pasëm i librit."
 
@@ -14216,8 +14276,8 @@ msgstr "Mesazhi përmban titullin, lidhjen dhe kodin."
 msgid "The model detects bounding boxes so each visual element can be stored and laid out separately."
 msgstr "Modeli zbulон kufijtë e elementeve vizualë që çdo element mund të ruhet dhe të vendoset veçmas."
 
-#~ msgid "The model that answers your questions when the assistant can't pick a page layout."
-#~ msgstr "Modeli që u përgjigjet pyetjeve tuaja kur asistenti nuk mund të zgjedhë paraqitjen e faqeve."
+msgid "The model that answers your questions when the assistant can't pick a page layout."
+msgstr "Modeli që u përgjigjet pyetjeve tuaja kur asistenti nuk mund të zgjedhë paraqitjen e faqeve."
 
 msgid "The name of this book in your library. Use letters, numbers, dots, dashes and underscores, with no spaces."
 msgstr "Emri i këtij libri në bibliotekën tuaj. Përdorni shkronja, numra, pika, viza dhe nënvizime, pa hapësira."
@@ -14905,6 +14965,9 @@ msgstr "Kjo faqe nuk ka dalje seksionimi"
 msgid "This page has no simplified text blocks"
 msgstr "Kjo faqe nuk ka blloqe teksti të thjeshtuara"
 
+msgid "This page has no Storyboard output yet. Retry it, or re-run Storyboard."
+msgstr "Kjo faqe nuk ka ende rezultat Storyboard. Riprovojeni ose ekzekutoni përsëri Storyboard."
+
 msgid "This page has no storyboard sections"
 msgstr "Kjo faqe nuk ka seksione storyboard"
 
@@ -14914,11 +14977,20 @@ msgstr "Kjo faqe nuk ka hyrje teksti të përkthyeshme"
 msgid "This page has not been reviewed yet"
 msgstr "Kjo faqe nuk është rishikuar akoma"
 
+#~ msgid "This page is left out of the next steps until you restore it"
+#~ msgstr "Kjo faqe lihet jashtë hapave të ardhshëm derisa ta rikthesh"
+
 msgid "This page is unavailable in the imported archive."
 msgstr "Kjo faqe nuk është e disponueshme në arkivin e importuar."
 
 msgid "This page was changed after you started editing, so some values are now out of sync. Your changes have not been saved."
 msgstr "Kjo faqe u ndryshua pasi filluat redaktimin, prandaj disa vlera tani nuk përputhen. Ndryshimet tuaja nuk janë ruajtur."
+
+msgid "This page was skipped in its last run. Its previous rendering is kept until it renders again."
+msgstr "Kjo faqe u anashkalua në ekzekutimin e saj të fundit. Paraqitja e mëparshme ruhet derisa të paraqitet përsëri."
+
+msgid "This page will not be rendered in this run"
+msgstr "Kjo faqe nuk do të paraqitet në këtë ekzekutim"
 
 msgid "This page's embedded text layer is empty, but the Sectioning step recovered text from the page image — so it looks like a scanned or image-only page. The pipeline can still work from the recovered text, but for better summaries, metadata, and translations, try to obtain a text-based version of this PDF (one with a real text layer) rather than a scanned copy."
 msgstr "Shtresa e tekstit të integruar e kësaj faqeje është bosh, por hapi i Seksionimit rikuperoi tekst nga imazhi i faqes — pra duket si një faqe e skanuar ose vetëm me imazhe. Procesi ende mund të punojë me tekstin e rikuperuar, por për përmbledhje, metadata dhe përkthime më të mira, provoni të siguroni një version të këtij PDF-je të bazuar në tekst (me një shtresë teksti reale) në vend të një kopjeje të skanuar."
@@ -14973,6 +15045,9 @@ msgstr "Ky kuiz nuk është më në libër — mund të jetë hequr pasi lexuesi
 
 msgid "This quiz will be removed from the book. You can still restore it from the version history."
 msgstr "Ky test do të hiqet nga libri. Mund ta rikthesh nga historia e versioneve."
+
+msgid "This reading of the PDF has expired, so I can’t answer more questions. Upload the PDF again to ask more."
+msgstr "Ky lexim i PDF-së ka skaduar, ndaj nuk mund t’u përgjigjem më pyetjeve. Ngarko sërish PDF-në për të pyetur më shumë."
 
 msgid "This record was changed or recreated; older evidence cannot restore it"
 msgstr "Ky regjistrim është ndryshuar ose rikrijuar; provat më të vjetra nuk mund ta rikthejnë"
@@ -15376,6 +15451,9 @@ msgstr "Faqet nuk mund të ngarkohen. Rifreskoni dhe provoni përsëri."
 msgid "Unable to load reviewer checklist settings."
 msgstr "Nuk mund të ngarkohen cilësimet e listës së kontrollit të rishikuesit."
 
+msgid "Unable to load the assistant model."
+msgstr "Modeli i asistentit nuk u ngarkua dot."
+
 msgid "Unable to load the default LLM."
 msgstr "LLM-ja e parazgjedhur nuk mund të ngarkohej."
 
@@ -15658,7 +15736,9 @@ msgid "Use \"{trimmedQuery}\""
 msgstr "Përdor \"{trimmedQuery}\""
 
 #. {0} is a page layout's name, as the screen shows it
+#. {0} is a page layout's name, as the screen shows it
 #. placeholder {0}: name(shown.strategy)
+#. placeholder {0}: name(suggestion)
 msgid "Use {0}"
 msgstr "Përdor {0}"
 
@@ -16370,6 +16450,9 @@ msgstr "Jo, ADT këtu. Hidh një PDF dhe le të nisemi."
 msgid "You are about to install {0}. Books or settings edited with a newer version may not work as expected. Back up your books before continuing."
 msgstr "Jeni gati të instaloni {0}. Librat ose cilësimet e redaktuara me një version më të ri mund të mos funksionojnë siç pritet. Bëni kopje rezervë të librave para se të vazhdoni."
 
+msgid "You asked:"
+msgstr "Ju pyetët:"
+
 msgid "You can change it later"
 msgstr "Mund ta ndryshosh më vonë"
 
@@ -16451,6 +16534,9 @@ msgstr "Po testoni një version të hershëm."
 
 msgid "You've edited since this version — update once the service is back."
 msgstr "Keni bërë ndryshime që nga ky version — përditësoni sapo shërbimi të rikthehet."
+
+msgid "You’ve reached the question limit for this chat."
+msgstr "Keni arritur kufirin e pyetjeve për këtë bisedë."
 
 msgid "You've told me enough."
 msgstr "Tani kam mjaft informacion për të zgjedhur."

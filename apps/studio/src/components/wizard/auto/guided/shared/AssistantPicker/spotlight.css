@@ -186,3 +186,7 @@
 .as-spot[data-backdrop="muted"] .as-spot-paint { filter: saturate(.5) contrast(.86) brightness(1.04); }
 .as-spot[data-backdrop="muted"] .as-spot-paint::before { content: ""; position: absolute; inset: 0; background: var(--ink-a, transparent); mix-blend-mode: color; opacity: .35; }
 .dark .as-spot[data-backdrop="muted"] .as-spot-paint { filter: saturate(.5) contrast(.86) brightness(.72); }
+/* Motion stops on its own: a few seconds after a pick the looping stage animations pause where they are. */
+.as-spot[data-still] *, .as-spot[data-still] *::before, .as-spot[data-still] *::after { animation-play-state: paused !important; }
+/* The personality pill on the image and colour stages: a solid accent fill with dark text, so it reads on any picture. */
+.as-root .as-spot .as-spot-vibe { background: var(--spot-accent); color: #17141f; border-color: transparent; backdrop-filter: none; }

@@ -35,6 +35,8 @@ function devBackdrop(): Backdrop | null {
 
 /** How long after the last pick the live region speaks. */
 const ANNOUNCE_MS = 600
+/** The stage's looping motion (twinkles, particles, breathing) pauses this long after a pick or a poke (WCAG 2.2.2). */
+const STILL_MS = 5000
 
 /**
  * Pick the assistant: the characters (and the calm light) in a list, each a native radio, so the
@@ -66,6 +68,13 @@ export function AssistantSpotlight({ header, footer, dense = false, backdrop, bu
     return () => clearTimeout(timer)
   }, [picked, pick?.n, t])
 
+  const [still, setStill] = useState(false)
+  useEffect(() => {
+    setStill(false)
+    const timer = setTimeout(() => setStill(true), STILL_MS)
+    return () => clearTimeout(timer)
+  }, [current, pick?.n, greet.n])
+
   const bg = backdrop ?? devBackdrop() ?? "painted"
   const file = current === "orb" ? undefined : BACKDROP_FILE[bg]
   const vector = bg === "svg" && current !== "orb"
@@ -91,7 +100,7 @@ export function AssistantSpotlight({ header, footer, dense = false, backdrop, bu
         </div>
         {footer}
       </div>
-      <div data-char={current} data-painted={file || vector || print ? true : undefined} data-quiet={FINISHES.includes(bg) || bg === "muted" ? true : undefined} data-backdrop={bg} style={ink ? ({ "--ink-a": ink.a, "--ink-b": ink.b } as CSSProperties) : undefined} className={cn("as-spot relative flex min-w-0 flex-1 flex-col items-center justify-end overflow-hidden rounded-2xl border border-[var(--as-border)] px-6 pb-7", stageClassName)}>
+      <div data-char={current} data-painted={file || vector || print ? true : undefined} data-quiet={FINISHES.includes(bg) || bg === "muted" ? true : undefined} data-backdrop={bg} data-still={still || undefined} style={ink ? ({ "--ink-a": ink.a, "--ink-b": ink.b } as CSSProperties) : undefined} className={cn("as-spot relative flex min-w-0 flex-1 flex-col items-center justify-end overflow-hidden rounded-2xl border border-[var(--as-border)] px-6 pb-7", stageClassName)}>
         <div key={`deco-${current}`} aria-hidden className="as-spot-deco" />
         {file && <div key={`paint-${bg}-${current}`} aria-hidden className="as-spot-paint" style={{ backgroundImage: `url(/add-book/assistants/${current}/${file}.webp)` }} />}
         {vector && (

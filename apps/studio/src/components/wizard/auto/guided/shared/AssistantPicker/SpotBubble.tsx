@@ -15,7 +15,7 @@ export const BUBBLE_STYLES: BubbleStyle[] = ["comic", "themed", "tag", "glass", 
  * box beside the character, its tail pointing back at it.
  */
 export type BubbleShape = "rounded" | "box" | "oval" | "pill" | "cloud" | "burst" | "side"
-export const BUBBLE_SHAPES: BubbleShape[] = ["rounded", "box", "oval", "pill", "cloud", "burst", "side"]
+export const BUBBLE_SHAPES: BubbleShape[] = ["side", "rounded", "box", "oval", "pill", "cloud", "burst"]
 
 /** Dev only: ?bubble=… and ?shape=… preview another bubble on the real screens. */
 export function devBubble(): BubbleStyle | null {

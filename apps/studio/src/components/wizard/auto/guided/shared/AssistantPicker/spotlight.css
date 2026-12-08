@@ -190,3 +190,24 @@
 .as-spot[data-still] *, .as-spot[data-still] *::before, .as-spot[data-still] *::after { animation-play-state: paused !important; }
 /* The personality pill on the image and colour stages: a solid accent fill with dark text, so it reads on any picture. */
 .as-root .as-spot .as-spot-vibe { background: var(--spot-accent); color: #17141f; border-color: transparent; backdrop-filter: none; }
+/* Shelf layout: the stage on top, the books on a wooden shelf below. The picked book has jumped onto
+   the stage, so only a faint grey ghost stays in its spot. A real spotlight: a soft beam from above,
+   a pool of light on the floor and darker edges. */
+.as-shelf { --wood: #c98f57; --wood-dark: #9c6a3b; }
+.dark .as-shelf { --wood: #8a5a32; --wood-dark: #5e3c20; }
+.as-plank { height: 14px; border-radius: 4px; background: linear-gradient(var(--wood), var(--wood-dark)); box-shadow: 0 6px 10px -6px rgba(0,0,0,.4); }
+.as-book { display: block; transform-origin: 50% 100%; transition: transform 200ms ease, opacity 250ms ease, filter 250ms; }
+.as-book:hover { transform: translateY(-6px) rotate(-3deg); }
+.as-book[data-checked] { opacity: .16; filter: grayscale(1); transform: none; }
+.as-book:has(input:focus-visible), .as-calm:has(input:focus-visible) { outline: 2px solid var(--as-focus); outline-offset: 3px; border-radius: 12px; }
+.as-calm { border-style: dashed; border-color: var(--as-border); color: var(--as-muted); transition: color 150ms, background 150ms; }
+.as-calm:hover { color: var(--as-fg); }
+.as-calm[data-checked] { border-style: solid; border-color: var(--spot-accent); color: var(--as-fg); background: color-mix(in oklab, var(--spot-accent) 18%, transparent); }
+.as-root[data-layout="shelf"] .as-spot { box-shadow: inset 0 0 90px rgba(0,0,0,.45); }
+.as-root[data-layout="shelf"] .as-spot-cone { top: -4%; width: 360px; height: 104%; opacity: 1; background: linear-gradient(rgba(255,250,232,.05), rgba(255,250,232,.2) 55%, rgba(255,250,232,.26)) !important; clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%); filter: blur(7px); }
+.as-root[data-layout="shelf"] .as-spot-floor { bottom: -10px; width: 300px; height: 56px; background: radial-gradient(closest-side, rgba(255,250,232,.45), color-mix(in oklab, var(--spot-accent) 30%, transparent) 60%, transparent); filter: blur(3px); }
+.as-root[data-layout="shelf"] .as-spot-name { text-align: left; inset-inline: 22px auto; top: 8px; font-size: 38px; }
+.as-root[data-layout="shelf"] .as-spot-vibe { inset-inline: 22px auto; margin: 0; top: 62px; }
+.as-root[data-layout="shelf"] .sb-wrap[data-shape="side"] { bottom: 118px; left: calc(50% + 44px); }
+.as-root[data-layout="shelf"] .as-spot-group:has(.sb-wrap[data-shape="side"]) { translate: -60px 0; }
+@media (prefers-reduced-motion: reduce) { .as-book { transition: none; } .as-book:hover { transform: none; } }

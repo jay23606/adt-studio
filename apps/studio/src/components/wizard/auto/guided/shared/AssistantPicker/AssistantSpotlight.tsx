@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react"
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { cn } from "@/lib/utils"
 import { ASSISTANT_IDS, useAssistantPrefs, type AssistantId } from "@/hooks/use-assistant-prefs"
 import { assistantArt, assistantOption } from "../assistants"
@@ -23,7 +23,7 @@ import "./spotlight.css"
  * the app (less colour and contrast, tinted to the character's ink), with the same extras taken away.
  */
 export type Backdrop = "neutral" | "painted" | "muted" | "soft" | "flat" | "book" | "svg" | "color" | Finish
-export const BACKDROPS: Backdrop[] = ["neutral", "poster", "riso", "paper", "muted", "painted", "soft", "flat", "book", "svg", "color"]
+export const BACKDROPS: Backdrop[] = ["color", "neutral", "poster", "riso", "paper", "muted", "painted", "soft", "flat", "book", "svg"]
 const FINISHES: Backdrop[] = ["poster", "riso", "paper"]
 const BACKDROP_FILE: Partial<Record<Backdrop, string>> = { painted: "stage", muted: "stage", soft: "stage", flat: "stage-flat", book: "stage-book" }
 
@@ -50,7 +50,7 @@ const STILL_MS = 5000
  * once they stop (ANNOUNCE_MS after the last pick), so arrowing through the list isn't read out
  * row by row. Colours follow the app's tokens unless the screen sets `--as-*` (the onboarding does).
  */
-export function AssistantSpotlight({ header, footer, dense = false, backdrop, bubble, shape, className, listClassName, stageClassName }: { header?: ReactNode; footer?: ReactNode; /** Tighter rows, for a short card. */ dense?: boolean; backdrop?: Backdrop; bubble?: BubbleStyle; shape?: BubbleShape; className?: string; listClassName?: string; stageClassName?: string }) {
+export function AssistantSpotlight({ header, footer, dense = false, layout = "shelf", book = 80, backdrop, bubble, shape, className, listClassName, stageClassName }: { header?: ReactNode; footer?: ReactNode; /** Tighter rows, for a short card. */ dense?: boolean; /** `shelf`: the stage on top and the books on a shelf below (the picked one has jumped onto the stage); `list`: a list beside the stage. */ layout?: "shelf" | "list"; /** The shelf's book size (px). */ book?: number; backdrop?: Backdrop; bubble?: BubbleStyle; shape?: BubbleShape; className?: string; listClassName?: string; stageClassName?: string }) {
   const { t, i18n } = useLingui()
   const group = useId()
   const [prefs] = useAssistantPrefs()
@@ -76,11 +76,79 @@ export function AssistantSpotlight({ header, footer, dense = false, backdrop, bu
     return () => clearTimeout(timer)
   }, [current, pick?.n, greet.n])
 
-  const bg = backdrop ?? devBackdrop() ?? "painted"
+  const shelf = layout === "shelf"
+  const bg = backdrop ?? devBackdrop() ?? "color"
   const file = current === "orb" ? undefined : BACKDROP_FILE[bg]
   const vector = bg === "svg" && current !== "orb"
   const print = FINISHES.includes(bg) && current !== "orb" ? (bg as Finish) : null
   const ink = current === "orb" ? null : INKS[current]
+  const stage = (
+    <div data-char={current} data-painted={file || vector || print ? true : undefined} data-quiet={FINISHES.includes(bg) || bg === "muted" || bg === "neutral" ? true : undefined} data-backdrop={bg} data-still={still || undefined} style={ink ? ({ "--ink-a": ink.a, "--ink-b": ink.b } as CSSProperties) : undefined} className={cn("as-spot relative flex min-w-0 flex-1 flex-col items-center justify-end overflow-hidden rounded-2xl border border-[var(--as-border)] px-6", shelf ? "pb-4" : "pb-7", stageClassName)}>
+      <div key={`deco-${current}`} aria-hidden className="as-spot-deco" />
+      {file && <div key={`paint-${bg}-${current}`} aria-hidden className="as-spot-paint" style={{ backgroundImage: `url(/add-book/assistants/${current}/${file}.webp)` }} />}
+      {vector && (
+        <div key={`svg-${current}`} aria-hidden className="as-spot-paint">
+          <SvgScene id={current} />
+        </div>
+      )}
+      {print && current !== "orb" && (
+        <div key={`print-${bg}-${current}`} aria-hidden className="as-spot-paint">
+          <Poster id={current} finish={print} />
+        </div>
+      )}
+      <SpotParticles key={`p-${current}`} id={current} />
+      <div aria-hidden className="as-spot-cone" />
+      <div key={current} aria-hidden className="as-spot-name">
+        {name(current)}
+      </div>
+      <div key={`vibe-${current}`} className="as-spot-vibe">
+        {i18n._(look.vibe)}
+      </div>
+      <div className="relative">
+        <span aria-hidden className="as-spot-floor" />
+        <div key={current} className="as-spot-group relative flex flex-col items-center gap-4">
+          <SpotBubble key={greet.n} words={greet.words} shown={greet.shown} name={name(current)} look={bubble ?? devBubble() ?? "comic"} shape={shape ?? devShape() ?? (shelf ? "side" : "rounded")} className="max-w-[300px]" />
+          <LiveBuddy id={current} size={shelf ? 170 : 210} phase={greet.phase} beat={greet.shown} onPoke={greet.poke} />
+        </div>
+      </div>
+    </div>
+  )
+  const live = (
+    <p aria-live="polite" className="sr-only">
+      {said}
+    </p>
+  )
+
+  if (shelf) {
+    const books = ASSISTANT_IDS.filter((id) => id !== "orb")
+    return (
+      <div data-char={current} data-layout="shelf" style={{ "--spot-accent": look.accent } as CSSProperties} className={cn("as-root flex flex-col", className)}>
+        {header}
+        <div className="mt-3 flex min-h-0 flex-1">{stage}</div>
+        <div role="radiogroup" aria-label={t`Assistant`} className={cn("mt-3 flex flex-col items-center", listClassName)}>
+          <div className="as-shelf w-full">
+            <div className="flex items-end justify-around gap-1 px-3">
+              {books.map((id) => (
+                <label key={id} data-checked={current === id || undefined} title={name(id)} className="as-book cursor-pointer" style={{ width: book, height: book }}>
+                  <input type="radio" name={group} value={id} checked={current === id} onChange={() => choose(id)} aria-label={name(id)} className="sr-only" />
+                  <img src={assistantArt(id, "hello")} alt="" draggable={false} className="size-full object-contain object-bottom" />
+                </label>
+              ))}
+            </div>
+            <div aria-hidden className="as-plank" />
+          </div>
+          <label data-checked={current === "orb" || undefined} className="as-calm mt-2.5 inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-[12.5px]">
+            <input type="radio" name={group} value="orb" checked={current === "orb"} onChange={() => choose("orb")} className="sr-only" />
+            <Orb size={16} still />
+            <Trans>Prefer no character? Use a calm light</Trans>
+          </label>
+        </div>
+        {footer}
+        {live}
+      </div>
+    )
+  }
+
   return (
     <div data-char={current} style={{ "--spot-accent": look.accent } as CSSProperties} className={cn("as-root flex items-stretch gap-6", className)}>
       <div className={cn("flex w-[38%] min-w-0 flex-col justify-center", listClassName)}>
@@ -101,38 +169,8 @@ export function AssistantSpotlight({ header, footer, dense = false, backdrop, bu
         </div>
         {footer}
       </div>
-      <div data-char={current} data-painted={file || vector || print ? true : undefined} data-quiet={FINISHES.includes(bg) || bg === "muted" || bg === "neutral" ? true : undefined} data-backdrop={bg} data-still={still || undefined} style={ink ? ({ "--ink-a": ink.a, "--ink-b": ink.b } as CSSProperties) : undefined} className={cn("as-spot relative flex min-w-0 flex-1 flex-col items-center justify-end overflow-hidden rounded-2xl border border-[var(--as-border)] px-6 pb-7", stageClassName)}>
-        <div key={`deco-${current}`} aria-hidden className="as-spot-deco" />
-        {file && <div key={`paint-${bg}-${current}`} aria-hidden className="as-spot-paint" style={{ backgroundImage: `url(/add-book/assistants/${current}/${file}.webp)` }} />}
-        {vector && (
-          <div key={`svg-${current}`} aria-hidden className="as-spot-paint">
-            <SvgScene id={current} />
-          </div>
-        )}
-        {print && current !== "orb" && (
-          <div key={`print-${bg}-${current}`} aria-hidden className="as-spot-paint">
-            <Poster id={current} finish={print} />
-          </div>
-        )}
-        <SpotParticles key={`p-${current}`} id={current} />
-        <div aria-hidden className="as-spot-cone" />
-        <div key={current} aria-hidden className="as-spot-name">
-          {name(current)}
-        </div>
-        <div key={`vibe-${current}`} className="as-spot-vibe">
-          {i18n._(look.vibe)}
-        </div>
-        <div className="relative">
-          <span aria-hidden className="as-spot-floor" />
-          <div key={current} className="as-spot-group relative flex flex-col items-center gap-4">
-            <SpotBubble key={greet.n} words={greet.words} shown={greet.shown} name={name(current)} look={bubble ?? devBubble() ?? "comic"} shape={shape ?? devShape() ?? "rounded"} className="max-w-[300px]" />
-            <LiveBuddy id={current} size={210} phase={greet.phase} beat={greet.shown} onPoke={greet.poke} />
-          </div>
-        </div>
-      </div>
-      <p aria-live="polite" className="sr-only">
-        {said}
-      </p>
+      {stage}
+      {live}
     </div>
   )
 }

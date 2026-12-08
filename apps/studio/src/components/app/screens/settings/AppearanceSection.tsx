@@ -118,7 +118,7 @@ export function AppearanceSection() {
         <Trans>Who helps you in Add Book. It helps the same way whichever you pick.</Trans>
       </p>
       <div id={SETTINGS_ANCHORS.assistant} className="mb-6 scroll-mt-24">
-        <AssistantSpotlight listClassName="justify-start" stageClassName="min-h-[460px]" />
+        <AssistantSpotlight stageClassName="min-h-[320px]" />
       </div>
 
       <SettingsCard>

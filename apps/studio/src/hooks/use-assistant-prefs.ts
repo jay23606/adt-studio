@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react"
  * cast (each wears the wizard hat in its own colours), or `orb`, the calm light (serious mode: no
  * character, no confetti, a neutral name). The classic wizard is the default.
  */
-export const ASSISTANT_IDS = ["wizard", "emo", "athletic", "nerdy", "sweet", "zen", "sunny", "space", "orb"] as const
+export const ASSISTANT_IDS = ["wizard", "nerdy", "emo", "rocker", "singer", "skater", "painter", "pirate", "orb"] as const
 export type AssistantId = (typeof ASSISTANT_IDS)[number]
 
 export interface AssistantPrefs {

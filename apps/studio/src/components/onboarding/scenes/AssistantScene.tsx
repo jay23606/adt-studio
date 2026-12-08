@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react"
 import { Settings2, Sparkles } from "lucide-react"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { AssistantPicker } from "@/components/wizard/auto/guided/shared/AssistantPicker/AssistantPicker"
@@ -16,7 +17,24 @@ const ACCENT = "[--ap-accent:var(--ob-accent)] [--ap-accent-fg:var(--ob-accent-s
  * Continue keeps the classic wizard. Enter on a focused tile does nothing (the flow's Enter =
  * Continue skips inputs), so arrowing through the tiles never jumps a step.
  */
-export function AssistantScene(_props: OnboardingStepProps) {
+/** Dev only: /onboarding?lab=assistant opens the picker layout lab on this step. */
+// eslint-disable-next-line lingui/no-unlocalized-strings -- module path
+const AssistantLab = import.meta.env.DEV ? lazy(() => import("./assistant-lab/AssistantLab")) : null
+ 
+export const ASSISTANT_LAB = AssistantLab !== null && typeof window !== "undefined" && new URLSearchParams(window.location.search).get("lab") === "assistant"
+
+export function AssistantScene(props: OnboardingStepProps) {
+  if (ASSISTANT_LAB && AssistantLab) {
+    return (
+      <Suspense fallback={null}>
+        <AssistantLab />
+      </Suspense>
+    )
+  }
+  return <AssistantPickerScene {...props} />
+}
+
+function AssistantPickerScene(_props: OnboardingStepProps) {
   const { t } = useLingui()
   const { pick, choose } = useJustPicked()
   return (

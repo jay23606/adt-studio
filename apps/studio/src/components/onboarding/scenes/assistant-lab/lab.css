@@ -1,0 +1,100 @@
+/* Dev-only: the assistant picker lab's shelf, carousel and spotlight looks. */
+.lab-shelf { --wood: #c98f57; --wood-dark: #9c6a3b; }
+:root.dark .lab-shelf, .dark .lab-shelf, .dark .lab-case { --wood: #8a5a32; --wood-dark: #5e3c20; }
+.lab-case { --wood: #c98f57; --wood-dark: #9c6a3b; border: 10px solid var(--wood-dark); border-radius: 12px; background: color-mix(in oklab, var(--wood) 22%, var(--ob-bg)); padding: 6px 8px 0; box-shadow: inset 0 8px 16px -10px rgba(0,0,0,.35); }
+.lab-case-row { display: flex; justify-content: space-around; align-items: flex-end; border-bottom: 10px solid var(--wood); margin: 0 -8px; padding: 6px 8px 0; }
+.lab-case-row:last-child { border-bottom-color: var(--wood-dark); }
+.lab-plank { height: 14px; border-radius: 4px; background: linear-gradient(var(--wood), var(--wood-dark)); box-shadow: 0 6px 10px -6px rgba(0,0,0,.4); }
+.lab-book { display: block; transform-origin: 50% 100%; transition: transform 200ms ease, opacity 250ms ease; }
+.lab-book:hover { transform: translateY(-6px) rotate(-3deg); }
+.lab-book:has(input:focus-visible), .lab-head:has(input:focus-visible), .lab-row:has(input:focus-visible), .lab-dot:has(input:focus-visible) { outline: 2px solid var(--ob-accent); outline-offset: 3px; border-radius: 12px; }
+.lab-shelf .lab-book[data-checked]:not(.lab-step), .lab-case .lab-book[data-checked] { opacity: .16; transform: none; filter: grayscale(1); }
+.lab-step[data-checked] { z-index: 2; }
+.lab-step[data-checked]:hover { transform: none; }
+.lab-head { background: var(--ob-surface); border: 2px solid transparent; transition: border-color 150ms, transform 150ms; }
+.lab-head:hover { transform: translateY(-2px); }
+.lab-head[data-checked] { border-color: var(--ob-accent); background: rgba(var(--ob-accent-rgb), .14); }
+.lab-row { border: 1px solid transparent; transition: background 150ms; }
+.lab-row:hover { background: var(--ob-surface); }
+.lab-row[data-checked] { background: rgba(var(--ob-accent-rgb), .12); border-color: rgba(var(--ob-accent-rgb), .45); color: var(--ob-accent-strong); }
+.lab-dot { display: block; width: 8px; height: 8px; border-radius: 99px; background: var(--ob-border); transition: width 200ms, background 200ms; }
+.lab-dot[data-checked] { width: 22px; background: var(--ob-accent); }
+.lab-side { opacity: .55; filter: saturate(.6); transition: opacity 150ms, transform 150ms; cursor: pointer; }
+.lab-side:hover { opacity: .9; transform: translateY(-4px); }
+.lab-side-far { opacity: .28; }
+.lab-floor { position: absolute; left: 6%; right: 6%; bottom: 0; height: 46%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--ob-accent-rgb), .16), transparent); }
+/* Spotlight: each character's stage wears its colours (deep, so the bubble and the character pop in
+   light and dark), with a faint pattern of its own. The colours ease from one character to the next. */
+@property --spot-a { syntax: "<color>"; inherits: true; initial-value: #1b1f2c; }
+@property --spot-b { syntax: "<color>"; inherits: true; initial-value: #262b3b; }
+@property --spot-glow { syntax: "<color>"; inherits: true; initial-value: rgba(120,150,255,.3); }
+.lab-spot { --spot-name: rgba(255,255,255,.09); background: radial-gradient(90% 60% at 50% 100%, var(--spot-glow), transparent 70%), linear-gradient(var(--spot-a), var(--spot-b)); transition: --spot-a 500ms ease, --spot-b 500ms ease, --spot-glow 500ms ease; }
+.lab-spot[data-char="wizard"]   { --spot-a: #10204f; --spot-b: #1d3a8a; --spot-glow: rgba(255, 214, 92, .32); }
+.lab-spot[data-char="nerdy"]    { --spot-a: #0f2a1a; --spot-b: #1d5a32; --spot-glow: rgba(140, 255, 160, .3); }
+.lab-spot[data-char="emo"]      { --spot-a: #1a1029; --spot-b: #3a1f5e; --spot-glow: rgba(190, 140, 255, .32); }
+.lab-spot[data-char="rocker"]   { --spot-a: #2a0606; --spot-b: #7a1410; --spot-glow: rgba(255, 140, 80, .36); }
+.lab-spot[data-char="singer"]   { --spot-a: #0e2240; --spot-b: #2c5a8e; --spot-glow: rgba(190, 225, 255, .4); }
+.lab-spot[data-char="skater"]   { --spot-a: #1c1a4a; --spot-b: #4a3f9a; --spot-glow: rgba(255, 190, 130, .34); }
+.lab-spot[data-char="painter"]  { --spot-a: #3a2a06; --spot-b: #8a6a10; --spot-glow: rgba(255, 230, 120, .38); }
+.lab-spot[data-char="pirate"]   { --spot-a: #2a1606; --spot-b: #6a3a12; --spot-glow: rgba(255, 196, 92, .34); }
+.lab-spot[data-char="orb"]      { --spot-a: #141a2c; --spot-b: #23304f; --spot-glow: rgba(130, 175, 255, .35); }
+.lab-spot-deco { position: absolute; inset: 0; pointer-events: none; opacity: .5; }
+.lab-spot[data-char="wizard"] .lab-spot-deco { background-image: radial-gradient(circle, rgba(255,230,140,.7) 1.2px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.4) 1px, transparent 1.4px); background-size: 70px 60px, 43px 37px; background-position: 10px 8px, 30px 22px; mask-image: linear-gradient(#000, transparent 70%); }
+.lab-spot[data-char="nerdy"] .lab-spot-deco { opacity: .35; background-image: linear-gradient(rgba(160,255,180,.25) 1px, transparent 1px), linear-gradient(90deg, rgba(160,255,180,.25) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(#000, transparent 75%); }
+.lab-spot[data-char="rocker"] .lab-spot-deco { opacity: .3; background-image: repeating-conic-gradient(from 0deg at 50% 0%, rgba(255,120,60,.5) 0 5deg, transparent 5deg 20deg); }
+.lab-spot[data-char="singer"] .lab-spot-deco { opacity: .45; background-image: radial-gradient(circle, rgba(255,255,255,.8) 1.2px, transparent 1.7px), radial-gradient(circle, rgba(190,225,255,.7) 1px, transparent 1.5px); background-size: 37px 41px, 59px 53px; background-position: 6px 4px, 20px 26px; }
+.lab-spot[data-char="skater"] .lab-spot-deco { opacity: .25; background-image: repeating-radial-gradient(circle at 50% 120%, transparent 0 30px, rgba(255,255,255,.35) 30px 32px); }
+.lab-spot[data-char="painter"] .lab-spot-deco { opacity: .3; background-image: radial-gradient(circle at 20% 30%, rgba(255,107,107,.6) 0 10px, transparent 11px), radial-gradient(circle at 75% 20%, rgba(74,179,255,.6) 0 8px, transparent 9px), radial-gradient(circle at 60% 70%, rgba(126,224,126,.5) 0 9px, transparent 10px); background-size: 120px 110px; }
+.lab-spot[data-char="pirate"] .lab-spot-deco { opacity: .25; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 2px, transparent 2px 34px); mask-image: linear-gradient(transparent 45%, #000); }
+.lab-spot[data-char="emo"] .lab-spot-deco { opacity: .4; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 10px, transparent 10px 24px); }
+.lab-spot-cone { position: absolute; left: 50%; top: -10%; width: 70%; height: 120%; transform: translateX(-50%); background: conic-gradient(from 160deg at 50% 0%, transparent, rgba(255,255,240,.16) 20deg, transparent 40deg); pointer-events: none; }
+.lab-spot-name { position: absolute; top: 10px; inset-inline: 0; text-align: center; font-size: 56px; font-weight: 800; letter-spacing: -.03em; color: var(--spot-name); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .lab-step-out { animation: lab-step 480ms cubic-bezier(.2,.9,.3,1.2) both; }
+  .lab-spot-name { animation: lab-rise 400ms ease-out both; }
+  .lab-spot-deco { animation: lab-fade 600ms ease-out both; }
+}
+@keyframes lab-step { from { transform: translateY(18%) scale(.6); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes lab-fade { from { opacity: 0; } }
+@keyframes lab-rise { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lab-spot { transition: none; } }
+/* Spotlight, customised per character: accent on the list, a personality pill, a lit floor, a tinted
+   cone and bubble edge, and floating particles in the character's style. */
+.lab-spot-root .lab-row[data-checked] { background: color-mix(in oklab, var(--spot-accent) 22%, var(--ob-surface)); border-color: color-mix(in oklab, var(--spot-accent) 70%, var(--ob-border)); color: var(--ob-fg); }
+.lab-row-art { transition: background 200ms, transform 200ms; }
+.lab-row:hover .lab-row-art { background: color-mix(in oklab, var(--row-accent) 30%, transparent); transform: rotate(-6deg) scale(1.06); }
+.lab-spot-root .lab-row[data-checked] .lab-row-art { background: color-mix(in oklab, var(--spot-accent) 45%, transparent); }
+.lab-spot { --spot-name: color-mix(in oklab, var(--spot-accent, #fff) 18%, transparent); }
+.lab-spot-cone { background: conic-gradient(from 160deg at 50% 0%, transparent, color-mix(in oklab, var(--spot-accent, #fff) 22%, transparent) 20deg, transparent 40deg) !important; }
+.lab-spot-vibe { position: absolute; top: 94px; inset-inline: 0; margin: auto; width: max-content; padding: 4px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600; color: var(--spot-accent); background: color-mix(in oklab, var(--spot-accent) 14%, transparent); border: 1px solid color-mix(in oklab, var(--spot-accent) 40%, transparent); }
+.lab-spot-floor { position: absolute; left: 50%; bottom: -6px; width: 230px; height: 46px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--spot-accent) 55%, transparent), transparent); filter: blur(2px); }
+.lab-spot-bubble { box-shadow: 0 0 0 2px color-mix(in oklab, var(--spot-accent) 70%, transparent), 0 10px 30px -12px rgba(0,0,0,.6) !important; }
+.lab-particles { position: absolute; inset: 0; pointer-events: none; }
+.lab-particle { position: absolute; transform: translate(-50%, -50%); opacity: .75; overflow: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .lab-particles[data-motion="rise"] .lab-particle { animation: lab-p-rise 7s linear infinite, lab-p-sway 3.2s ease-in-out infinite alternate; }
+  .lab-particles[data-motion="fall"] .lab-particle { animation: lab-p-fall 9s linear infinite, lab-p-sway 2.6s ease-in-out infinite alternate; }
+  .lab-particles[data-motion="twinkle"] .lab-particle { animation: lab-p-twinkle 2.4s ease-in-out infinite, lab-p-spin 9s linear infinite; }
+  .lab-particles[data-motion="drift"] .lab-particle { animation: lab-p-drift 6s ease-in-out infinite alternate, lab-p-twinkle 3.6s ease-in-out infinite; }
+  .lab-spot-vibe { animation: lab-rise 450ms 120ms ease-out both; }
+  .lab-particles { animation: lab-fade 700ms ease-out both; }
+}
+@keyframes lab-p-rise { 0% { translate: 0 40px; opacity: 0; } 15% { opacity: .8; } 85% { opacity: .8; } 100% { translate: 0 -90px; opacity: 0; } }
+@keyframes lab-p-fall { 0% { translate: 0 -40px; opacity: 0; rotate: -20deg; } 15% { opacity: .85; } 85% { opacity: .85; } 100% { translate: 0 90px; opacity: 0; rotate: 40deg; } }
+@keyframes lab-p-sway { from { margin-left: -6px; } to { margin-left: 6px; } }
+@keyframes lab-p-twinkle { 0%, 100% { opacity: .25; scale: .7; } 50% { opacity: .95; scale: 1.1; } }
+@keyframes lab-p-spin { to { rotate: 360deg; } }
+@keyframes lab-p-drift { from { translate: -10px 6px; } to { translate: 10px -8px; } }
+/* Spotlight painted: the character's own painted scene behind it, crossfading on each pick; a soft
+   shade at the top keeps the name and pill readable. The pattern and cone step back. */
+.lab-spot-paint { position: absolute; inset: 0; background-size: cover; background-position: center 60%; pointer-events: none; }
+.lab-spot-paint::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.08) 40%, transparent 60%); }
+.lab-spot[data-painted] .lab-spot-deco { display: none; }
+.lab-spot[data-painted] .lab-spot-cone { opacity: .5; }
+.lab-spot[data-painted] .lab-particles { opacity: .6; }
+.lab-spot[data-painted] { --spot-name: rgba(255,255,255,.2); }
+.lab-spot[data-painted] .lab-spot-vibe { background: rgba(0,0,0,.35); backdrop-filter: blur(4px); }
+@media (prefers-reduced-motion: no-preference) {
+  .lab-spot-paint { animation: lab-paint-in 600ms ease-out both; }
+}
+@keyframes lab-paint-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }

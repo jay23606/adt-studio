@@ -9,9 +9,9 @@ import { LC_PRIMARY } from "./shared/Create"
 import { Illustration } from "../../core/Illustration"
 import { StepArt, type StepArtName } from "./shared/StepArt"
 import { useAssistantId } from "./shared/useSerious"
-import { assistantArt, type AssistantArt } from "./shared/assistants"
+import { assistantArt, assistantScene, type AssistantArt } from "./shared/assistants"
 
-/** A picked character (not the classic wizard) shows its own pose for each step. */
+/** A picked character without its own step scenes yet shows a pose for each step. */
 const STEP_POSE: Record<StepArtName, AssistantArt> = { "step-read": "reading", "step-check": "thinking", "step-create": "celebrate" }
 
 /** The three steps ahead, shown above the drop zone. */
@@ -204,12 +204,12 @@ export function UploadPanel({ flow, rejected, onContinue }: { flow: UploadFlow; 
           <li key={s.image} className={cn("lc-surface flex flex-row items-center gap-4 p-3 sm:flex-col sm:items-stretch sm:gap-3 lg:p-4")}>
             <span className="grid h-[84px] w-[112px] shrink-0 place-items-center overflow-hidden rounded-[14px] bg-[var(--lc-stage,var(--muted))] p-1.5 sm:h-[max(80px,calc(clamp(96px,calc(var(--gd-vh,1vh)*15),210px)-var(--gd-squeeze,0px)))] sm:w-auto sm:p-3">
               {/* The step pictures follow the picked assistant, in the same box: the classic wizard's
-                  scenes, another character's own pose, or (serious mode) plain drawings. */}
+                  scenes, another character's own scene (a different prop for each step) or its pose, or (serious mode) plain drawings. */}
               {assistant === "orb" ? (
                 <StepArt name={s.image} />
               ) : assistant !== "wizard" ? (
                 <span className="relative h-full w-full">
-                  <img src={assistantArt(assistant, STEP_POSE[s.image])} alt="" aria-hidden draggable={false} className="absolute inset-0 h-full w-full select-none object-contain" />
+                  <img src={assistantScene(assistant, s.image) ?? assistantArt(assistant, STEP_POSE[s.image])} alt="" aria-hidden draggable={false} className="absolute inset-0 h-full w-full select-none object-contain" />
                 </span>
               ) : (
                 <Illustration key={s.image} name={`${s.image}-wizard`} fallback={<span className="grid size-12 place-items-center rounded-full bg-[var(--lc-accent-soft)] text-[var(--lc-accent-text)]">{s.icon}</span>} />

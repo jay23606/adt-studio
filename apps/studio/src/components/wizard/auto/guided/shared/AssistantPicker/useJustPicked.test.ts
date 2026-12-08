@@ -3,9 +3,9 @@ import { reactsTo, settlePick, type Pick } from "./useJustPicked"
 
 describe("the pick a reaction plays for", () => {
   it("reacts only for the assistant just picked here", () => {
-    const pick: Pick = { id: "space", n: 1 }
+    const pick: Pick = { id: "pirate", n: 1 }
     expect(reactsTo(null, "wizard")).toBe(false)
-    expect(reactsTo(pick, "space")).toBe(true)
+    expect(reactsTo(pick, "pirate")).toBe(true)
     expect(reactsTo(pick, "wizard")).toBe(false)
   })
 

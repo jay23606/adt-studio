@@ -1,4 +1,5 @@
 import { Plural, Trans } from "@lingui/react/macro"
+import type { CSSProperties } from "react"
 import { Check, FileText } from "lucide-react"
 import type { SetupRecommendation } from "@adt/types"
 import type { EngineRun } from "../../engine/useEngineRun"
@@ -6,7 +7,7 @@ import { Chip } from "./bubbles"
 import { ScanPages } from "./ScanPages"
 import { Orb } from "./Orb"
 import { useAssistantId } from "./useSerious"
-import { assistantArt } from "./assistants"
+import { assistantArt, assistantScan, assistantScene } from "./assistants"
 
 /** The assistant's line while the engine reads, and a way out when it's slow. */
 export function ReadingMessage({ run, rec, onManual }: { run: EngineRun; rec: SetupRecommendation | null; onManual: () => void }) {
@@ -33,6 +34,9 @@ export function ReadingMessage({ run, rec, onManual }: { run: EngineRun; rec: Se
 export function ReadingCard({ file, pageCount, done = false }: { file: File | null; pageCount: number; /** The reading is over (back here from a later step): no scan, no moving bar. */ done?: boolean }) {
   const id = useAssistantId()
   const serious = id === "orb"
+  const scan = assistantScan(id)
+  const scanPicture = id !== "wizard" ? assistantScene(id, "scan") : null
+  const effect = scan?.effect ?? "cone"
   return (
     <div className="gd-reading flex w-full flex-col items-center gap-5 rounded-[22px] border-2 border-[var(--gd-step)] bg-[var(--lc-bubble)] px-6 py-10 text-center lg:py-[clamp(40px,calc(var(--gd-vh,1vh)*7),84px)]" style={{ viewTransitionName: "gd-drop" }}>
       {done ? (
@@ -46,8 +50,13 @@ export function ReadingCard({ file, pageCount, done = false }: { file: File | nu
             <span aria-hidden className="relative z-10 grid h-[88px] w-[99px] shrink-0 place-items-center justify-end [--orb:76px] sm:h-[136px] sm:w-[153px] sm:[--orb:118px]">
               <Orb mood="thinking" className="translate-x-[14%]" />
             </span>
+          ) : scanPicture ? (
+            // A book from the cast with its own scan scene: the character and its prop; the effect to the pages is drawn below.
+            <span aria-hidden className="relative z-10 h-[88px] w-[99px] shrink-0 sm:h-[136px] sm:w-[153px]">
+              <img src={scanPicture} alt="" draggable={false} className="size-full object-contain object-right" />
+            </span>
           ) : id !== "wizard" ? (
-            // Another book from the cast: its reading pose in the wizard's box (only the classic wizard has a scanning picture).
+            // A book without a scan scene yet: its reading pose in the wizard's box.
             <span aria-hidden className="relative z-10 h-[88px] w-[99px] shrink-0 sm:h-[136px] sm:w-[153px]">
               <img src={assistantArt(id, "reading")} alt="" draggable={false} className="size-full object-contain object-right" />
             </span>
@@ -57,10 +66,17 @@ export function ReadingCard({ file, pageCount, done = false }: { file: File | nu
               <img src="/add-book/wizard-scan.png" alt="" draggable={false} className="absolute left-0 top-0 h-full w-auto max-w-none" />
             </span>
           )}
-          {/* The beam is drawn here: it widens from the wand (or the orb) to the pages' height and fades out before the first page. */}
-          <span aria-hidden className="scan-beam relative -ml-1.5 mr-1.5 h-[76px] w-[26px] shrink-0 sm:mr-2 sm:h-[112px] sm:w-[64px]">
-            <span className="scan-beam-cone" />
-            {!serious && [0, 1, 2].map((i) => <span key={i} className="scan-spark" style={{ animationDelay: `${i * 0.6}s`, top: `${44 + (i - 1) * 9}%` }} />)}
+          {/* The effect is drawn here, in the character's colour, and fades out before the first page: a cone that
+              widens from the wand (or the orb) to the pages' height, a dotted sight line, or floating bubbles. */}
+          <span
+            aria-hidden
+            className="scan-beam relative -ml-1.5 mr-1.5 h-[76px] w-[26px] shrink-0 sm:mr-2 sm:h-[112px] sm:w-[64px]"
+            style={scan && id !== "wizard" ? ({ "--scan-c": scan.color, "--scan-c-dark": scan.darkColor } as CSSProperties) : undefined}
+          >
+            {(serious || effect === "cone") && <span className="scan-beam-cone" />}
+            {!serious && effect === "cone" && (id === "wizard" || !scan) && [0, 1, 2].map((i) => <span key={i} className="scan-spark" style={{ animationDelay: `${i * 0.6}s`, top: `${44 + (i - 1) * 9}%` }} />)}
+            {!serious && effect === "dots" && [0, 1, 2, 3].map((i) => <span key={i} className="scan-dot" style={{ animationDelay: `${i * 0.3}s` }} />)}
+            {!serious && effect === "bubbles" && [0, 1, 2, 3].map((i) => <span key={i} className="scan-bubble" style={{ animationDelay: `${i * 0.55}s`, top: `${36 + (i % 3) * 12}%` }} />)}
           </span>
           <ScanPages file={file} pageCount={pageCount} />
         </span>

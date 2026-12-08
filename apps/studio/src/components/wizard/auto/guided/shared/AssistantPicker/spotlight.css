@@ -1,7 +1,8 @@
 /* The assistant picker (onboarding "Meet your assistant" and Settings -> Appearance): a list of the
    characters and a stage where the picked one stands in its own painted scene and greets.
    Colours follow the app's tokens; the onboarding sets --as-* to its own. */
-.as-root { --as-fg: var(--foreground); --as-muted: var(--muted-foreground); --as-surface: var(--muted); --as-border: var(--border); --as-focus: var(--ring); color: var(--as-fg); }
+/* In a layer, so a screen can override the tokens with Tailwind classes (unlayered CSS would win). */
+@layer components { .as-root { --as-fg: var(--foreground); --as-muted: var(--muted-foreground); --as-surface: var(--muted); --as-border: var(--border); --as-focus: var(--ring); color: var(--as-fg); } }
 .as-row { border: 1px solid transparent; transition: background 150ms; }
 .as-row:hover { background: var(--as-surface); }
 .as-row:has(input:focus-visible) { outline: 2px solid var(--as-focus); outline-offset: 2px; border-radius: 12px; }
@@ -174,9 +175,14 @@
   .sb-wrap[data-shape="cloud"] .sb-puffs i:nth-child(3) { animation-delay: -1.2s; }
 }
 @keyframes sb-puff { 50% { translate: 0 -2px; } }
-/* Print-style stages (posters.tsx): flat inks on paper, so the glossy extras go — no glow, cone,
-   particles, pattern or big name; the floor is a plain ink shadow and the pill is set in the ink. */
-.as-spot[data-print] .as-spot-paint::after, .as-spot[data-print] .as-spot-cone, .as-spot[data-print] .as-particles, .as-spot[data-print] .as-spot-name { display: none; }
-.as-spot[data-print] .as-spot-floor { bottom: 0; height: 22px; width: 190px; background: rgba(0,0,0,.28); filter: none; }
-.as-spot[data-print] .as-spot-vibe { top: 18px; background: var(--ink-paper); color: var(--ink-a); border: 2px solid var(--ink-a); backdrop-filter: none; font-weight: 700; }
-.as-spot[data-print] { background: var(--ink-paper); }
+/* Quiet stages (the print posters and `muted`): no glow, cone, particles, pattern, big name or
+   personality pill, a plain floor shadow, and paper taken from the app's card colour with a hint of
+   the character's ink, so the stage sits in the app in light and dark. */
+.as-spot { --ink-paper: color-mix(in oklab, var(--ink-a, #888) 7%, var(--card)); }
+.dark .as-spot { --ink-paper: color-mix(in oklab, var(--ink-a, #888) 26%, var(--card)); }
+.as-spot[data-quiet] .as-spot-paint::after, .as-spot[data-quiet] .as-spot-cone, .as-spot[data-quiet] .as-particles, .as-spot[data-quiet] .as-spot-name, .as-spot[data-quiet] .as-spot-vibe, .as-spot[data-quiet] .as-spot-deco { display: none; }
+.as-spot[data-quiet] .as-spot-floor { bottom: 0; height: 18px; width: 170px; background: rgba(0,0,0,.2); filter: none; }
+.as-spot[data-quiet] { background: var(--ink-paper); }
+.as-spot[data-backdrop="muted"] .as-spot-paint { filter: saturate(.5) contrast(.86) brightness(1.04); }
+.as-spot[data-backdrop="muted"] .as-spot-paint::before { content: ""; position: absolute; inset: 0; background: var(--ink-a, transparent); mix-blend-mode: color; opacity: .35; }
+.dark .as-spot[data-backdrop="muted"] .as-spot-paint { filter: saturate(.5) contrast(.86) brightness(.72); }

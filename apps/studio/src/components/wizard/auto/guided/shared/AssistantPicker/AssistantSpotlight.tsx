@@ -18,12 +18,13 @@ import "./spotlight.css"
  * dimmed; `flat` a simpler painting with few shapes; `book` the character's world rising out of an
  * open pop-up book; `svg` a scene drawn in code (scenes.tsx); `color` no painting, only its colours,
  * pattern and floating bits; `poster`, `riso`, `paper` a flat print-style poster (posters.tsx), with
- * the glow, cone, particles and big name taken away.
+ * the glow, cone, particles and big name taken away; `muted` the painted scene toned down toward
+ * the app (less colour and contrast, tinted to the character's ink), with the same extras taken away.
  */
-export type Backdrop = "painted" | "soft" | "flat" | "book" | "svg" | "color" | Finish
-export const BACKDROPS: Backdrop[] = ["poster", "riso", "paper", "painted", "soft", "flat", "book", "svg", "color"]
+export type Backdrop = "painted" | "muted" | "soft" | "flat" | "book" | "svg" | "color" | Finish
+export const BACKDROPS: Backdrop[] = ["poster", "riso", "paper", "muted", "painted", "soft", "flat", "book", "svg", "color"]
 const FINISHES: Backdrop[] = ["poster", "riso", "paper"]
-const BACKDROP_FILE: Partial<Record<Backdrop, string>> = { painted: "stage", soft: "stage", flat: "stage-flat", book: "stage-book" }
+const BACKDROP_FILE: Partial<Record<Backdrop, string>> = { painted: "stage", muted: "stage", soft: "stage", flat: "stage-flat", book: "stage-book" }
 
 /** Dev only: ?backdrop=… previews another background on the real screens. */
 function devBackdrop(): Backdrop | null {
@@ -90,7 +91,7 @@ export function AssistantSpotlight({ header, footer, dense = false, backdrop, bu
         </div>
         {footer}
       </div>
-      <div data-char={current} data-painted={file || vector || print ? true : undefined} data-print={print ? true : undefined} data-backdrop={bg} style={ink ? ({ "--ink-a": ink.a, "--ink-b": ink.b, "--ink-paper": ink.paper } as CSSProperties) : undefined} className={cn("as-spot relative flex min-w-0 flex-1 flex-col items-center justify-end overflow-hidden rounded-[22px] px-6 pb-7", stageClassName)}>
+      <div data-char={current} data-painted={file || vector || print ? true : undefined} data-quiet={FINISHES.includes(bg) || bg === "muted" ? true : undefined} data-backdrop={bg} style={ink ? ({ "--ink-a": ink.a, "--ink-b": ink.b } as CSSProperties) : undefined} className={cn("as-spot relative flex min-w-0 flex-1 flex-col items-center justify-end overflow-hidden rounded-2xl border border-[var(--as-border)] px-6 pb-7", stageClassName)}>
         <div key={`deco-${current}`} aria-hidden className="as-spot-deco" />
         {file && <div key={`paint-${bg}-${current}`} aria-hidden className="as-spot-paint" style={{ backgroundImage: `url(/add-book/assistants/${current}/${file}.webp)` }} />}
         {vector && (

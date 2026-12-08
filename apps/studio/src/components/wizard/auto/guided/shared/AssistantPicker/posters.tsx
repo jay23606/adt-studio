@@ -5,25 +5,27 @@ import type { AssistantId } from "@/hooks/use-assistant-prefs"
 /**
  * Print-style stages: each character gets a small poster made of a few flat shapes in two or three
  * inks on paper, like a screen print, instead of a glossy painting. Three finishes of the same art:
- * `poster` flat inks; `riso` grainy ink with rough edges and a halftone, like a risograph; `paper`
+ * `poster` flat inks; `riso` light grain and a halftone, like a risograph; `paper`
  * each layer a cut-out casting a small shadow. 400×400, anchored to the bottom; the middle stays
- * open for the bubble, the character stands on the floor band.
+ * open for the bubble, the character stands on the floor band. The paper is `--ink-paper`, set by
+ * spotlight.css from the app's card colour, so the poster follows light and dark.
  */
 export type Finish = "poster" | "riso" | "paper"
 
-type Ink = { paper: string; a: string; b: string; c: string }
+type Ink = { a: string; b: string; c: string }
+/** `c` is a see-through tint of `a`, so each poster is two inks on paper (and the tint works on light and dark paper). */
+const tint = (hex: string, alpha = 0.24) => `rgba(${parseInt(hex.slice(1, 3), 16)}, ${parseInt(hex.slice(3, 5), 16)}, ${parseInt(hex.slice(5, 7), 16)}, ${alpha})`
 export const INKS: Record<Exclude<AssistantId, "orb">, Ink> = {
-  wizard: { paper: "#efe6d0", a: "#24306c", b: "#e7a93a", c: "#7d8cc8" },
-  nerdy: { paper: "#e9efe2", a: "#1e6b44", b: "#ff7a9c", c: "#9fd3a8" },
-  emo: { paper: "#e4dcef", a: "#2a1d45", b: "#9a6ae0", c: "#ff7aa8" },
-  rocker: { paper: "#f1e6d6", a: "#1a1416", b: "#e3382c", c: "#ffc93a" },
-  singer: { paper: "#f5ecef", a: "#2f6ccc", b: "#ff8fb4", c: "#bcd9ff" },
-  skater: { paper: "#f2ebe0", a: "#4a43b8", b: "#ff874a", c: "#8fdcc4" },
-  painter: { paper: "#f6f0e2", a: "#2a2a2a", b: "#ffc93a", c: "#3a8dff" },
-  pirate: { paper: "#f0e2c4", a: "#1f3554", b: "#e8783a", c: "#8fb7c9" },
+  wizard: { a: "#24306c", b: "#e7a93a", c: tint("#24306c") },
+  nerdy: { a: "#1e6b44", b: "#e58aa0", c: tint("#1e6b44") },
+  emo: { a: "#2a1d45", b: "#9a6ae0", c: tint("#2a1d45") },
+  rocker: { a: "#1a1416", b: "#d24a36", c: tint("#d24a36", 0.3) },
+  singer: { a: "#2f6ccc", b: "#ff8fb4", c: tint("#2f6ccc") },
+  skater: { a: "#4a43b8", b: "#ff874a", c: tint("#4a43b8") },
+  painter: { a: "#2a2a2a", b: "#ffc93a", c: tint("#2a2a2a") },
+  pirate: { a: "#1f3554", b: "#e8783a", c: tint("#1f3554") },
 }
 
-const star4 = (x: number, y: number, r: number) => `M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r} Z`
 const rays = (cx: number, cy: number, n: number, r: number, from: number, to: number) =>
   Array.from({ length: n }, (_, i) => {
     const a0 = from + ((to - from) * i) / n
@@ -38,10 +40,9 @@ function layers(id: Exclude<AssistantId, "orb">, k: Ink, tone: (ink: string) => 
   switch (id) {
     case "wizard":
       return [
-        <path d="M120 330 V150 A80 80 0 0 1 280 150 V330 Z" fill={tone(k.c)} />,
-        <path d="M120 330 V150 A80 80 0 0 1 280 150 V330 Z" fill="none" stroke={k.a} strokeWidth="8" />,
-        <path d="M248 92 A34 34 0 1 0 270 152 A28 28 0 1 1 248 92 Z" fill={k.b} />,
-        <path d={`${star4(160, 120, 9)} ${star4(190, 165, 6)} ${star4(60, 90, 8)} ${star4(345, 130, 10)} ${star4(330, 70, 5)}`} fill={k.b} />,
+        <path d="M135 330 V240 A65 65 0 0 1 265 240 V330 Z" fill={tone(k.c)} />,
+        <path d="M135 330 V240 A65 65 0 0 1 265 240 V330 Z" fill="none" stroke={k.a} strokeWidth="7" />,
+        <path d="M338 52 A30 30 0 1 0 358 104 A25 25 0 1 1 338 52 Z" fill={k.b} />,
         <g fill={k.a}>
           <rect x="10" y="236" width="86" height="22" rx="3" />
           <rect x="22" y="258" width="74" height="26" rx="3" fill={k.b} />
@@ -70,8 +71,8 @@ function layers(id: Exclude<AssistantId, "orb">, k: Ink, tone: (ink: string) => 
       ]
     case "emo":
       return [
-        <rect x="-40" y="-40" width="480" height="480" fill={k.a} />,
-        <g stroke={tone(k.c)} strokeWidth="2.5" strokeLinecap="round">
+        <rect x="-40" y="-40" width="480" height="480" fill={k.c} />,
+        <g stroke={k.b} strokeWidth="2.5" strokeLinecap="round" opacity=".7">
           {Array.from({ length: 26 }, (_, i) => {
             const x = (i * 53) % 420
             const y = (i * 97) % 300
@@ -79,15 +80,17 @@ function layers(id: Exclude<AssistantId, "orb">, k: Ink, tone: (ink: string) => 
           })}
         </g>,
         <circle cx="290" cy="110" r="56" fill={k.b} />,
-        <circle cx="266" cy="96" r="50" fill={k.a} />,
-        <path d={`${star4(80, 70, 7)} ${star4(120, 160, 5)} ${star4(340, 210, 6)}`} fill={k.c} />,
+        <g>
+          <circle cx="266" cy="96" r="50" fill="var(--ink-paper)" />
+          <circle cx="266" cy="96" r="50" fill={k.c} />
+        </g>,
         <rect x="-40" y="320" width="480" height="120" fill={k.b} />,
       ]
     case "rocker":
       return [
         <path d={rays(200, 330, 14, 520, Math.PI, Math.PI * 2)} fill={tone(k.c)} />,
         <path d="M0 200 h80 v130 h-80 Z M320 200 h80 v130 h-80 Z" fill={k.a} />,
-        <g fill={k.paper}>
+        <g fill="var(--ink-paper)">
           <circle cx="40" cy="240" r="22" />
           <circle cx="40" cy="300" r="14" />
           <circle cx="360" cy="240" r="22" />
@@ -103,7 +106,6 @@ function layers(id: Exclude<AssistantId, "orb">, k: Ink, tone: (ink: string) => 
     case "singer":
       return [
         <path d="M200 300 C120 240 70 200 70 140 C70 95 105 65 145 65 C172 65 190 80 200 100 C210 80 228 65 255 65 C295 65 330 95 330 140 C330 200 280 240 200 300 Z" fill={tone(k.b)} />,
-        <path d={`${star4(70, 60, 9)} ${star4(345, 80, 11)} ${star4(40, 220, 6)} ${star4(365, 230, 7)}`} fill={k.a} />,
         <g fill="none" stroke={k.c} strokeWidth="5">
           <ellipse cx="200" cy="360" rx="190" ry="34" />
           <ellipse cx="200" cy="360" rx="130" ry="22" />
@@ -127,7 +129,7 @@ function layers(id: Exclude<AssistantId, "orb">, k: Ink, tone: (ink: string) => 
         <path d="M30 120 C110 80 180 150 260 100 S370 90 390 130" fill="none" stroke={tone(k.b)} strokeWidth="46" strokeLinecap="round" />,
         <path d="M10 230 C80 200 120 250 190 222" fill="none" stroke={tone(k.c)} strokeWidth="34" strokeLinecap="round" />,
         <path d="M290 330 L330 170 L370 330 M310 250 H352" fill="none" stroke={k.a} strokeWidth="7" strokeLinecap="round" />,
-        <rect x="300" y="160" width="62" height="74" fill={k.paper} stroke={k.a} strokeWidth="5" transform="rotate(4 331 197)" />,
+        <rect x="300" y="160" width="62" height="74" fill="var(--ink-paper)" stroke={k.a} strokeWidth="5" transform="rotate(4 331 197)" />,
         <g>
           <circle cx="60" cy="305" r="12" fill="#ff5b5b" />
           <circle cx="84" cy="314" r="8" fill={k.c} />
@@ -139,11 +141,10 @@ function layers(id: Exclude<AssistantId, "orb">, k: Ink, tone: (ink: string) => 
       return [
         <circle cx="200" cy="300" r="120" fill={tone(k.b)} />,
         <rect x="-40" y="290" width="480" height="40" fill={k.c} />,
-        <g fill="none" stroke={k.paper} strokeWidth="4" strokeLinecap="round">
+        <g fill="none" stroke="var(--ink-paper)" strokeWidth="4" strokeLinecap="round">
           <path d="M20 302 q15 -8 30 0 t30 0 M250 312 q15 -8 30 0 t30 0 M120 318 q15 -8 30 0" />
         </g>,
         <path d="M340 290 V120 M340 130 L392 260 H340 Z M336 140 L292 250 H336 Z" fill={k.a} stroke={k.a} strokeWidth="5" strokeLinejoin="round" />,
-        <path d={`${star4(70, 80, 8)} ${star4(120, 140, 5)}`} fill={k.a} />,
         ground(),
       ]
   }
@@ -151,25 +152,21 @@ function layers(id: Exclude<AssistantId, "orb">, k: Ink, tone: (ink: string) => 
 
 /** The poster for one character, in one finish. */
 export function Poster({ id, finish }: { id: Exclude<AssistantId, "orb">; finish: Finish }) {
-  const u = useId().replace(/:/g, "")
+  const u = useId()
   const k = INKS[id]
-  const tone = (ink: string) => (finish === "riso" ? `url(#ht-${u}-${ink.slice(1)})` : ink)
+  const tones = [k.b, k.c]
+  const tone = (ink: string) => (finish === "riso" ? `url(#ht-${u}-${tones.indexOf(ink)})` : ink)
   const art = layers(id, k, tone)
-  const tones = [k.a, k.b, k.c]
   return (
     <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
       <defs>
-        {tones.map((ink) => (
-          <pattern key={ink} id={`ht-${u}-${ink.slice(1)}`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
-            <rect width="7" height="7" fill={k.paper} />
+        {tones.map((ink, i) => (
+          <pattern key={i} id={`ht-${u}-${i}`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+            <rect width="7" height="7" fill="var(--ink-paper)" />
             <rect width="7" height="7" fill={ink} opacity=".35" />
             <circle cx="3.5" cy="3.5" r="2.4" fill={ink} />
           </pattern>
         ))}
-        <filter id={`rough-${u}`} filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="500">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" />
-        </filter>
         <filter id={`cut-${u}`} filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="500">
           <feDropShadow dx="1.5" dy="4" stdDeviation="1.4" floodColor="#2a1a0a" floodOpacity=".45" />
         </filter>
@@ -178,15 +175,15 @@ export function Poster({ id, finish }: { id: Exclude<AssistantId, "orb">; finish
           <feColorMatrix values="0 0 0 0 0.15  0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 -1.6 1.05" />
         </filter>
       </defs>
-      <rect x="-40" y="-40" width="480" height="480" fill={k.paper} />
-      <g filter={finish === "riso" ? `url(#rough-${u})` : undefined} style={finish === "riso" ? { mixBlendMode: "multiply" } : undefined}>
+      <rect x="-40" y="-40" width="480" height="480" fill="var(--ink-paper)" />
+      <g>
         {art.map((layer, i) => (
           <g key={i} filter={finish === "paper" ? `url(#cut-${u})` : undefined}>
             {layer}
           </g>
         ))}
       </g>
-      {finish !== "poster" && <rect x="-40" y="-40" width="480" height="480" filter={`url(#grain-${u})`} opacity={finish === "riso" ? 0.55 : 0.18} style={{ mixBlendMode: "multiply" }} />}
+      {finish !== "poster" && <rect x="-40" y="-40" width="480" height="480" filter={`url(#grain-${u})`} opacity={finish === "riso" ? 0.2 : 0.14} style={{ mixBlendMode: "multiply" }} />}
     </svg>
   )
 }

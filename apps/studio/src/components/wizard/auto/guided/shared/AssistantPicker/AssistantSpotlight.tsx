@@ -3,10 +3,11 @@ import { useLingui } from "@lingui/react/macro"
 import { cn } from "@/lib/utils"
 import { ASSISTANT_IDS, useAssistantPrefs, type AssistantId } from "@/hooks/use-assistant-prefs"
 import { assistantArt, assistantOption } from "../assistants"
-import { LiveBuddy, SpeechBubble, useGreeting } from "../live/LiveBuddy"
+import { LiveBuddy, useGreeting } from "../live/LiveBuddy"
 import { Orb } from "../Orb"
 import { LOOKS, SpotParticles } from "./looks"
 import { SvgScene } from "./scenes"
+import { devBubble, devShape, SpotBubble, type BubbleShape, type BubbleStyle } from "./SpotBubble"
 import { useJustPicked } from "./useJustPicked"
 import { usePreloadPoses } from "./usePreloadPoses"
 import "./spotlight.css"
@@ -42,7 +43,7 @@ const ANNOUNCE_MS = 600
  * once they stop (ANNOUNCE_MS after the last pick), so arrowing through the list isn't read out
  * row by row. Colours follow the app's tokens unless the screen sets `--as-*` (the onboarding does).
  */
-export function AssistantSpotlight({ header, footer, dense = false, backdrop, className, listClassName, stageClassName }: { header?: ReactNode; footer?: ReactNode; /** Tighter rows, for a short card. */ dense?: boolean; backdrop?: Backdrop; className?: string; listClassName?: string; stageClassName?: string }) {
+export function AssistantSpotlight({ header, footer, dense = false, backdrop, bubble, shape, className, listClassName, stageClassName }: { header?: ReactNode; footer?: ReactNode; /** Tighter rows, for a short card. */ dense?: boolean; backdrop?: Backdrop; bubble?: BubbleStyle; shape?: BubbleShape; className?: string; listClassName?: string; stageClassName?: string }) {
   const { t, i18n } = useLingui()
   const group = useId()
   const [prefs] = useAssistantPrefs()
@@ -102,8 +103,8 @@ export function AssistantSpotlight({ header, footer, dense = false, backdrop, cl
         </div>
         <div className="relative">
           <span aria-hidden className="as-spot-floor" />
-          <div key={current} className="relative flex flex-col items-center gap-2">
-            <SpeechBubble words={greet.words} shown={greet.shown} tail="down" className="as-spot-bubble max-w-[300px]" />
+          <div key={current} className="as-spot-group relative flex flex-col items-center gap-4">
+            <SpotBubble key={greet.n} words={greet.words} shown={greet.shown} name={name(current)} look={bubble ?? devBubble() ?? "comic"} shape={shape ?? devShape() ?? "rounded"} className="max-w-[300px]" />
             <LiveBuddy id={current} size={210} phase={greet.phase} beat={greet.shown} onPoke={greet.poke} />
           </div>
         </div>

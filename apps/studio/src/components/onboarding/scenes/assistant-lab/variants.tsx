@@ -12,6 +12,10 @@ import { AssistantSpotlight, type Backdrop } from "@/components/wizard/auto/guid
 import type { BubbleShape, BubbleStyle } from "@/components/wizard/auto/guided/shared/AssistantPicker/SpotBubble"
 import "./lab.css"
 import { CharacterSelect } from "./designs/CharacterSelect"
+import { SelectArcade } from "./designs/SelectArcade"
+import { SelectBanner } from "./designs/SelectBanner"
+import { SelectCards } from "./designs/SelectCards"
+import { SelectVoice } from "./designs/SelectVoice"
 import { FaceRow } from "./designs/FaceRow"
 import { NativeCards } from "./designs/NativeCards"
 import { PreviewContext } from "./designs/PreviewContext"
@@ -353,7 +357,11 @@ function SelectSpotlight({ backdrop, bubble, shape }: VariantProps) {
 
 export const VARIANTS = [
   { id: "face-row", name: "A · Face row", Component: FaceRow },
-  { id: "character-select", name: "B · Character select", Component: CharacterSelect },
+  { id: "character-select", name: "B1 · Character select", Component: CharacterSelect },
+  { id: "select-banner", name: "B2 · Banner + roster row", Component: SelectBanner },
+  { id: "select-cards", name: "B3 · Trading cards", Component: SelectCards },
+  { id: "select-arcade", name: "B4 · Arcade", Component: SelectArcade },
+  { id: "select-voice", name: "B5 · Voice + portraits", Component: SelectVoice },
   { id: "preview-context", name: "C · Preview in context", Component: PreviewContext },
   { id: "native-cards", name: "D · Native cards", Component: NativeCards },
   { id: "shelf-stage", name: "Shelf + stage", Component: ShelfStage },

@@ -151,7 +151,7 @@ export function SelectArcade({ cast }: VariantProps) {
         </div>
         <div className="relative mt-2 flex flex-col items-center text-center">
           <div aria-hidden className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ob-muted)]">
-            <Trans comment="Above the personality's name plate: this is ADT, in the picked personality">ADT</Trans>
+            <Trans comment="Above the personality's name plate: this is your ADT, in the picked personality">Your ADT</Trans>
           </div>
           <div key={`plate-${fx}`} className={`sa4-plate mt-1${fx > 0 ? " sa4-stamp" : ""}`}>
             {name(current)}

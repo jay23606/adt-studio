@@ -1915,8 +1915,8 @@ msgid "Adds Universal Design for Learning guidance (plain language, keyboard + c
 msgstr "Shton udhëzime për Dizajnin Universal për të Nxënit (gjuhë e thjeshtë, alternativë me tastierë + klikim për tërheqjen, vlerësim aria-live, pa reagime vetëm me ngjyra). Çaktivizoje për të krahasuar rezultatin pa këto udhëzime."
 
 #. Above the personality's name plate: this is ADT, in the picked personality
-msgid "ADT"
-msgstr "ADT"
+#~ msgid "ADT"
+#~ msgstr "ADT"
 
 msgid "ADT Assistant"
 msgstr "Asistenti ADT"
@@ -16754,6 +16754,10 @@ msgstr "Fiksion për të rinj"
 
 msgid "Your account needs a web address first"
 msgstr "Llogaria juaj ka nevojë për një adresë interneti së pari"
+
+#. Above the personality's name plate: this is your ADT, in the picked personality
+msgid "Your ADT"
+msgstr "ADT-ja jote"
 
 msgid "Your AI provider didn't accept the API key."
 msgstr "Ofruesi juaj i AI nuk e pranoi çelësin API."

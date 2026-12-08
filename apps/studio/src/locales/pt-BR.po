@@ -1913,8 +1913,8 @@ msgid "Adds Universal Design for Learning guidance (plain language, keyboard + c
 msgstr "Adiciona orientações do Desenho Universal para a Aprendizagem (linguagem clara, alternativa por teclado e clique para arrastar, correção com aria-live, sem retorno apenas por cor). Desative para comparar a saída sem essa orientação."
 
 #. Above the personality's name plate: this is ADT, in the picked personality
-msgid "ADT"
-msgstr "ADT"
+#~ msgid "ADT"
+#~ msgstr "ADT"
 
 msgid "ADT Assistant"
 msgstr "Assistente ADT"
@@ -16752,6 +16752,10 @@ msgstr "Ficção para jovens adultos"
 
 msgid "Your account needs a web address first"
 msgstr "Sua conta precisa de um endereço web primeiro"
+
+#. Above the personality's name plate: this is your ADT, in the picked personality
+msgid "Your ADT"
+msgstr "Seu ADT"
 
 msgid "Your AI provider didn't accept the API key."
 msgstr "Seu provedor de IA não aceitou a chave de API."

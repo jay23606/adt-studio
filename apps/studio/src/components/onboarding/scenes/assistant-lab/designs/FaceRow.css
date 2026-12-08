@@ -1,0 +1,31 @@
+/* A · Face row: one row of round faces under a header where the picked one stands and talks. */
+
+/* The face: a flat circle with a 1px border; the art is cropped by the circle. */
+.fr-face { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: var(--ob-row); border: 1px solid var(--ob-border-strong); transition: transform 160ms ease-out, border-color 160ms; }
+.fr-face-art { width: 100%; height: 100%; border-radius: 999px; overflow: hidden; display: grid; place-items: center; }
+.fr-face-art img { width: 112%; height: 112%; max-width: none; object-fit: cover; object-position: 50% 30%; }
+.fr-face:hover { border-color: color-mix(in oklab, var(--ob-accent) 55%, var(--ob-border-strong)); }
+@media (prefers-reduced-motion: no-preference) {
+  .fr-face:hover { transform: translateY(-2px); }
+}
+
+/* Picked: a 2px ring in the onboarding accent, plus a check badge (so it is not colour alone). */
+.fr-face[data-checked] { border-color: transparent; box-shadow: 0 0 0 2px var(--ob-accent); }
+.fr-check { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; background: var(--ob-accent); color: #fff; border: 2px solid var(--ob-bg); }
+@media (prefers-reduced-motion: no-preference) {
+  .fr-check { animation: fr-check-in 260ms cubic-bezier(.2, .9, .3, 1.3) both; }
+}
+@keyframes fr-check-in { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Keyboard focus: a separate outline in the text colour, outside the ring. */
+.fr-face:has(input:focus-visible) { outline: 2px solid var(--ob-fg); outline-offset: 4px; }
+
+.fr-divider { width: 1px; height: 36px; background: var(--ob-border-strong); }
+
+/* The bubble: flat (no drop shadow), in the card's colours, tail on its left pointing at the character. */
+.fr-bubble .sb-wrap { --sb-shadow: none; --sb-bg: var(--ob-surface); --sb-fg: var(--ob-fg); --sb-line: color-mix(in oklab, var(--spot-accent) 75%, var(--ob-border-strong)); }
+/* The tail turned a quarter, so it comes off the left side and points back at the character. */
+.fr-bubble .sb-tail { top: calc(50% - 11px); left: -24.5px; rotate: 90deg; }
+
+/* The header character's soft floor, so it stands on something. */
+.fr-floor { position: absolute; left: 50%; bottom: 4px; width: 70%; height: 12px; transform: translateX(-50%); border-radius: 50%; background: color-mix(in oklab, var(--spot-accent) 22%, transparent); }

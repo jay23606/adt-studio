@@ -11,6 +11,10 @@ import { Orb } from "@/components/wizard/auto/guided/shared/Orb"
 import { AssistantSpotlight, type Backdrop } from "@/components/wizard/auto/guided/shared/AssistantPicker/AssistantSpotlight"
 import type { BubbleShape, BubbleStyle } from "@/components/wizard/auto/guided/shared/AssistantPicker/SpotBubble"
 import "./lab.css"
+import { CharacterSelect } from "./designs/CharacterSelect"
+import { FaceRow } from "./designs/FaceRow"
+import { NativeCards } from "./designs/NativeCards"
+import { PreviewContext } from "./designs/PreviewContext"
 
 type Char = Exclude<AssistantId, "orb">
 export interface VariantProps {
@@ -22,7 +26,7 @@ export interface VariantProps {
 
 /* The onboarding's accent on the picker parts (blue on stable, violet on beta). */
 // eslint-disable-next-line lingui/no-unlocalized-strings -- Tailwind classes
-const ACCENT = "[--as-fg:var(--ob-fg)] [--as-muted:var(--ob-muted)] [--as-surface:var(--ob-surface)] [--as-border:var(--ob-border)] [--as-focus:var(--ob-accent)]"
+export const ACCENT = "[--as-fg:var(--ob-fg)] [--as-muted:var(--ob-muted)] [--as-surface:var(--ob-surface)] [--as-border:var(--ob-border)] [--as-focus:var(--ob-accent)]"
 
 /** The pick on this screen: the saved assistant (if it is in the cast), `choose` to change it, and the greeting it plays. */
 function usePicked(cast: Char[]) {
@@ -34,7 +38,7 @@ function usePicked(cast: Char[]) {
   return { current, choose, greet }
 }
 
-function Header({ title, center, children }: { title?: ReactNode; center?: boolean; children?: ReactNode }) {
+export function Header({ title, center, children }: { title?: ReactNode; center?: boolean; children?: ReactNode }) {
   return (
     <div className={cn(center && "text-center")}>
       <div className={cn("mb-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ob-accent-strong)]", center && "justify-center")}>
@@ -348,6 +352,10 @@ function SelectSpotlight({ backdrop, bubble, shape }: VariantProps) {
 }
 
 export const VARIANTS = [
+  { id: "face-row", name: "A · Face row", Component: FaceRow },
+  { id: "character-select", name: "B · Character select", Component: CharacterSelect },
+  { id: "preview-context", name: "C · Preview in context", Component: PreviewContext },
+  { id: "native-cards", name: "D · Native cards", Component: NativeCards },
   { id: "shelf-stage", name: "Shelf + stage", Component: ShelfStage },
   { id: "shelf-case", name: "Bookcase", Component: ShelfCase },
   { id: "shelf-step", name: "Step forward", Component: ShelfStep },

@@ -84,3 +84,13 @@
 .as-spot[data-backdrop="soft"] .as-particles { opacity: .9; }
 /* Book: the pop-up book sits low; keep its open pages under the character. */
 .as-spot[data-backdrop="book"] .as-spot-paint { background-position: center 72%; }
+/* SVG: the scene drawn in code covers the stage; its lights twinkle and beams sway a little. */
+.as-spot-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .as-spot-svg .as-sv-tw { animation: as-sv-tw 2.8s ease-in-out infinite; }
+  .as-spot-svg .as-sv-sway { animation: as-sv-sway 6s ease-in-out infinite alternate; }
+  .as-spot-svg .as-sv-float { animation: as-sv-float 3.4s ease-in-out infinite alternate; }
+}
+@keyframes as-sv-tw { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes as-sv-sway { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes as-sv-float { from { translate: 0 -3px; } to { translate: 0 3px; } }

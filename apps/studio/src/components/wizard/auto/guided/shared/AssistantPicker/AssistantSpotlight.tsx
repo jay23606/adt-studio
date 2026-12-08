@@ -6,6 +6,7 @@ import { assistantArt, assistantOption } from "../assistants"
 import { LiveBuddy, SpeechBubble, useGreeting } from "../live/LiveBuddy"
 import { Orb } from "../Orb"
 import { LOOKS, SpotParticles } from "./looks"
+import { SvgScene } from "./scenes"
 import { useJustPicked } from "./useJustPicked"
 import { usePreloadPoses } from "./usePreloadPoses"
 import "./spotlight.css"
@@ -13,10 +14,11 @@ import "./spotlight.css"
 /**
  * The stage's background: `painted` the character's own painted scene; `soft` the same, blurred and
  * dimmed; `flat` a simpler painting with few shapes; `book` the character's world rising out of an
- * open pop-up book; `color` no painting, only its colours, pattern and floating bits.
+ * open pop-up book; `svg` a scene drawn in code (scenes.tsx); `color` no painting, only its colours,
+ * pattern and floating bits.
  */
-export type Backdrop = "painted" | "soft" | "flat" | "book" | "color"
-export const BACKDROPS: Backdrop[] = ["painted", "soft", "flat", "book", "color"]
+export type Backdrop = "painted" | "soft" | "flat" | "book" | "svg" | "color"
+export const BACKDROPS: Backdrop[] = ["painted", "soft", "flat", "book", "svg", "color"]
 const BACKDROP_FILE: Partial<Record<Backdrop, string>> = { painted: "stage", soft: "stage", flat: "stage-flat", book: "stage-book" }
 
 /** Dev only: ?backdrop=… previews another background on the real screens. */
@@ -61,6 +63,7 @@ export function AssistantSpotlight({ header, footer, dense = false, backdrop, cl
 
   const bg = backdrop ?? devBackdrop() ?? "painted"
   const file = current === "orb" ? undefined : BACKDROP_FILE[bg]
+  const vector = bg === "svg" && current !== "orb"
   return (
     <div data-char={current} style={{ "--spot-accent": look.accent } as CSSProperties} className={cn("as-root flex items-stretch gap-6", className)}>
       <div className={cn("flex w-[38%] min-w-0 flex-col justify-center", listClassName)}>
@@ -81,9 +84,14 @@ export function AssistantSpotlight({ header, footer, dense = false, backdrop, cl
         </div>
         {footer}
       </div>
-      <div data-char={current} data-painted={file ? true : undefined} data-backdrop={bg} className={cn("as-spot relative flex min-w-0 flex-1 flex-col items-center justify-end overflow-hidden rounded-[22px] px-6 pb-7", stageClassName)}>
+      <div data-char={current} data-painted={file || vector ? true : undefined} data-backdrop={bg} className={cn("as-spot relative flex min-w-0 flex-1 flex-col items-center justify-end overflow-hidden rounded-[22px] px-6 pb-7", stageClassName)}>
         <div key={`deco-${current}`} aria-hidden className="as-spot-deco" />
         {file && <div key={`paint-${bg}-${current}`} aria-hidden className="as-spot-paint" style={{ backgroundImage: `url(/add-book/assistants/${current}/${file}.webp)` }} />}
+        {vector && (
+          <div key={`svg-${current}`} aria-hidden className="as-spot-paint">
+            <SvgScene id={current} />
+          </div>
+        )}
         <SpotParticles key={`p-${current}`} id={current} />
         <div aria-hidden className="as-spot-cone" />
         <div key={current} aria-hidden className="as-spot-name">

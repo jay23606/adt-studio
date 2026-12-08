@@ -79,3 +79,8 @@
 }
 @keyframes as-paint-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 
+/* Soft: the painted scene out of focus and dimmed, so only its colours and big shapes stay. */
+.as-spot[data-backdrop="soft"] .as-spot-paint { filter: blur(7px) saturate(.85) brightness(.8); inset: -16px; }
+.as-spot[data-backdrop="soft"] .as-particles { opacity: .9; }
+/* Book: the pop-up book sits low; keep its open pages under the character. */
+.as-spot[data-backdrop="book"] .as-spot-paint { background-position: center 72%; }

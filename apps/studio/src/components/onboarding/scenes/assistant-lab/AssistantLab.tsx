@@ -1,6 +1,7 @@
 import { useState } from "react"
 import type { AssistantId } from "@/hooks/use-assistant-prefs"
 import { DevToolbar, useLabParams, type LabControl } from "./DevToolbar"
+import { BACKDROPS, type Backdrop } from "@/components/wizard/auto/guided/shared/AssistantPicker/AssistantSpotlight"
 import { VARIANTS } from "./variants"
 
 type Char = Exclude<AssistantId, "orb">
@@ -12,6 +13,7 @@ const CASTS: Record<string, Char[]> = {
 const CONTROLS: LabControl[] = [
   { key: "variant", label: "Picker", options: VARIANTS.map((v) => ({ value: v.id, label: v.name })), cycle: true },
   { key: "cast", label: "Cast", options: [{ value: "all", label: "All 8" }] },
+  { key: "backdrop", label: "Background", options: BACKDROPS.map((b) => ({ value: b, label: b })), cycle: true },
 ]
 
 /**
@@ -25,7 +27,7 @@ export default function AssistantLab() {
   const Variant = variant.Component
   return (
     <>
-      <Variant key={`${values.variant}-${values.cast}-${run}`} cast={CASTS[values.cast]} />
+      <Variant key={`${values.variant}-${values.cast}-${run}`} cast={CASTS[values.cast]} backdrop={values.backdrop as Backdrop} />
       <DevToolbar controls={CONTROLS} values={values} onChange={set} actions={[{ key: "restart", label: "Restart", onClick: () => setRun((r) => r + 1) }]} />
     </>
   )

@@ -8,12 +8,13 @@ import { assistantArt, assistantOption } from "@/components/wizard/auto/guided/s
 import { useJustPicked } from "@/components/wizard/auto/guided/shared/AssistantPicker/useJustPicked"
 import { LiveBuddy, SpeechBubble, useGreeting } from "@/components/wizard/auto/guided/shared/live/LiveBuddy"
 import { Orb } from "@/components/wizard/auto/guided/shared/Orb"
-import { AssistantSpotlight } from "@/components/wizard/auto/guided/shared/AssistantPicker/AssistantSpotlight"
+import { AssistantSpotlight, type Backdrop } from "@/components/wizard/auto/guided/shared/AssistantPicker/AssistantSpotlight"
 import "./lab.css"
 
 type Char = Exclude<AssistantId, "orb">
 export interface VariantProps {
   cast: Char[]
+  backdrop?: Backdrop
 }
 
 /* The onboarding's accent on the picker parts (blue on stable, violet on beta). */
@@ -339,8 +340,8 @@ function Dots({ all, current, onPick }: { all: AssistantId[]; current: Assistant
 }
 
 /** Spotlight: the real picker (AssistantSpotlight), shown here to compare against the others. */
-function SelectSpotlight() {
-  return <AssistantSpotlight className={`animate-onboarding-fade-in h-full w-full px-10 py-6 ${ACCENT}`} header={<Header />} />
+function SelectSpotlight({ backdrop }: VariantProps) {
+  return <AssistantSpotlight backdrop={backdrop} className={`animate-onboarding-fade-in h-full w-full px-10 py-6 ${ACCENT}`} header={<Header />} />
 }
 
 export const VARIANTS = [

@@ -10,6 +10,22 @@ import { useJustPicked } from "./useJustPicked"
 import { usePreloadPoses } from "./usePreloadPoses"
 import "./spotlight.css"
 
+/**
+ * The stage's background: `painted` the character's own painted scene; `soft` the same, blurred and
+ * dimmed; `flat` a simpler painting with few shapes; `book` the character's world rising out of an
+ * open pop-up book; `color` no painting, only its colours, pattern and floating bits.
+ */
+export type Backdrop = "painted" | "soft" | "flat" | "book" | "color"
+export const BACKDROPS: Backdrop[] = ["painted", "soft", "flat", "book", "color"]
+const BACKDROP_FILE: Partial<Record<Backdrop, string>> = { painted: "stage", soft: "stage", flat: "stage-flat", book: "stage-book" }
+
+/** Dev only: ?backdrop=… previews another background on the real screens. */
+function devBackdrop(): Backdrop | null {
+  if (!import.meta.env.DEV || typeof window === "undefined") return null
+  const value = new URLSearchParams(window.location.search).get("backdrop")
+  return BACKDROPS.find((b) => b === value) ?? null
+}
+
 /** How long after the last pick the live region speaks. */
 const ANNOUNCE_MS = 600
 
@@ -24,7 +40,7 @@ const ANNOUNCE_MS = 600
  * once they stop (ANNOUNCE_MS after the last pick), so arrowing through the list isn't read out
  * row by row. Colours follow the app's tokens unless the screen sets `--as-*` (the onboarding does).
  */
-export function AssistantSpotlight({ header, footer, dense = false, className, listClassName, stageClassName }: { header?: ReactNode; footer?: ReactNode; /** Tighter rows, for a short card. */ dense?: boolean; className?: string; listClassName?: string; stageClassName?: string }) {
+export function AssistantSpotlight({ header, footer, dense = false, backdrop, className, listClassName, stageClassName }: { header?: ReactNode; footer?: ReactNode; /** Tighter rows, for a short card. */ dense?: boolean; backdrop?: Backdrop; className?: string; listClassName?: string; stageClassName?: string }) {
   const { t, i18n } = useLingui()
   const group = useId()
   const [prefs] = useAssistantPrefs()
@@ -43,7 +59,8 @@ export function AssistantSpotlight({ header, footer, dense = false, className, l
     return () => clearTimeout(timer)
   }, [picked, pick?.n, t])
 
-  const painted = current !== "orb"
+  const bg = backdrop ?? devBackdrop() ?? "painted"
+  const file = current === "orb" ? undefined : BACKDROP_FILE[bg]
   return (
     <div data-char={current} style={{ "--spot-accent": look.accent } as CSSProperties} className={cn("as-root flex items-stretch gap-6", className)}>
       <div className={cn("flex w-[38%] min-w-0 flex-col justify-center", listClassName)}>
@@ -64,9 +81,9 @@ export function AssistantSpotlight({ header, footer, dense = false, className, l
         </div>
         {footer}
       </div>
-      <div data-char={current} data-painted={painted || undefined} className={cn("as-spot relative flex min-w-0 flex-1 flex-col items-center justify-end overflow-hidden rounded-[22px] px-6 pb-7", stageClassName)}>
+      <div data-char={current} data-painted={file ? true : undefined} data-backdrop={bg} className={cn("as-spot relative flex min-w-0 flex-1 flex-col items-center justify-end overflow-hidden rounded-[22px] px-6 pb-7", stageClassName)}>
         <div key={`deco-${current}`} aria-hidden className="as-spot-deco" />
-        {painted && <div key={`paint-${current}`} aria-hidden className="as-spot-paint" style={{ backgroundImage: `url(/add-book/assistants/${current}/stage.webp)` }} />}
+        {file && <div key={`paint-${bg}-${current}`} aria-hidden className="as-spot-paint" style={{ backgroundImage: `url(/add-book/assistants/${current}/${file}.webp)` }} />}
         <SpotParticles key={`p-${current}`} id={current} />
         <div aria-hidden className="as-spot-cone" />
         <div key={current} aria-hidden className="as-spot-name">

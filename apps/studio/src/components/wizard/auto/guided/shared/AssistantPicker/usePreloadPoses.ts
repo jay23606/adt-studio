@@ -1,15 +1,19 @@
 import { useEffect } from "react"
 import { ASSISTANT_IDS } from "@/hooks/use-assistant-prefs"
-import { assistantArt, type AssistantArt } from "../assistants"
+import { assistantArt } from "../assistants"
+import { LIVE } from "../live/face"
 
-/** The pictures a pick shows at once: the greeting, and the cheer it plays first. */
-const POSES: AssistantArt[] = ["hello", "celebrate"]
+/** What a pick shows at once: the character greeting on its painted stage. */
+function pictures(id: Exclude<(typeof ASSISTANT_IDS)[number], "orb">): string[] {
+  const dir = `/add-book/assistants/${id}`
+  return [`${dir}/stage.webp`, LIVE[id] ? `${dir}/hello-face.webp` : assistantArt(id, "hello"), ...(LIVE[id]?.front ? [`${dir}/hello-front.webp`] : [])]
+}
 
 /** Set once the pictures are on their way, so they load once per page load. */
 let preloaded = false
 
 /**
- * Fetches and decodes every character's greeting and cheer shortly after the picker appears, so a
+ * Fetches and decodes every character's greeting and stage shortly after the picker appears, so a
  * pick swaps pictures without a blank frame. Waits for the browser to be idle (or a moment where
  * it can't say), and only once per page load.
  */
@@ -20,10 +24,10 @@ export function usePreloadPoses() {
       preloaded = true
       for (const id of ASSISTANT_IDS) {
         if (id === "orb") continue
-        for (const pose of POSES) {
+        for (const src of pictures(id)) {
           const img = new Image()
           img.decoding = "async"
-          img.src = assistantArt(id, pose)
+          img.src = src
           img.decode?.().catch(() => {})
         }
       }

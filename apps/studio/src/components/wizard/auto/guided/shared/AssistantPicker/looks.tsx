@@ -5,7 +5,7 @@ import type { MessageDescriptor } from "@lingui/core"
 import type { AssistantId } from "@/hooks/use-assistant-prefs"
 
 /**
- * Each character's stage in the Spotlight picker: its accent colour, a one-line personality, and a
+ * Each character's stage in the assistant picker: its accent colour, a one-line personality, and a
  * few small things floating around it in its own style (stars for Space, hearts for Sweet, notes
  * for Emo…). The particles drift slowly; with reduced motion they stay still.
  */
@@ -103,12 +103,12 @@ const SPOTS: [number, number, number, number][] = [
 export function SpotParticles({ id }: { id: AssistantId }) {
   const look = LOOKS[id]
   return (
-    <div aria-hidden className="lab-particles" data-motion={look.motion}>
+    <div aria-hidden className="as-particles" data-motion={look.motion}>
       {SPOTS.map(([x, y, s, delay], i) => (
         <svg
           key={i}
           viewBox="-14 -14 28 28"
-          className="lab-particle"
+          className="as-particle"
           style={{ left: `${x}%`, top: `${y}%`, width: 28 * s, height: 28 * s, animationDelay: `${delay}s, ${delay * 0.37}s`, "--i": i } as CSSProperties}
         >
           {look.shapes[i % look.shapes.length](look.colors[i % look.colors.length])}

@@ -4858,8 +4858,8 @@ msgstr "Lëshoni një .zip të eksportuar nga ADT Studio."
 msgid "Drop a part <0>.zip</0> here, or browse"
 msgstr "Lëshoni një pjesë <0>.zip</0> këtu, ose shfletoni"
 
-msgid "Drop a PDF and I'll read it. Together we pick the best settings for this book."
-msgstr "Lëshoni një PDF dhe unë e lexoj. Së bashku zgjedhim cilësimet më të mira për këtë libër."
+#~ msgid "Drop a PDF and I'll read it. Together we pick the best settings for this book."
+#~ msgstr "Lëshoni një PDF dhe unë e lexoj. Së bashku zgjedhim cilësimet më të mira për këtë libër."
 
 msgid "Drop a ZIP archive here"
 msgstr "Lëshoni një arkiv ZIP këtu"
@@ -6926,8 +6926,8 @@ msgstr "Importuar:"
 msgid "Importing..."
 msgstr "Duke importuar..."
 
-msgid "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
-msgstr "Te Shto Libër, e lexon PDF-në tuaj bashkë me ju dhe sugjeron cilësimet më të mira. Zgjidhni atë që ju pëlqen: ndihmon njësoj, cilindo që të zgjidhni."
+#~ msgid "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
+#~ msgstr "Te Shto Libër, e lexon PDF-në tuaj bashkë me ju dhe sugjeron cilësimet më të mira. Zgjidhni atë që ju pëlqen: ndihmon njësoj, cilindo që të zgjidhni."
 
 msgid "In book:"
 msgstr "Në libër:"

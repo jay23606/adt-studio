@@ -8,7 +8,7 @@ import { assistantArt, assistantOption } from "@/components/wizard/auto/guided/s
 import { useJustPicked } from "@/components/wizard/auto/guided/shared/AssistantPicker/useJustPicked"
 import { LiveBuddy, SpeechBubble, useGreeting } from "@/components/wizard/auto/guided/shared/live/LiveBuddy"
 import { Orb } from "@/components/wizard/auto/guided/shared/Orb"
-import { LOOKS, SpotParticles } from "./spotlight"
+import { AssistantSpotlight } from "@/components/wizard/auto/guided/shared/AssistantPicker/AssistantSpotlight"
 import "./lab.css"
 
 type Char = Exclude<AssistantId, "orb">
@@ -18,7 +18,7 @@ export interface VariantProps {
 
 /* The onboarding's accent on the picker parts (blue on stable, violet on beta). */
 // eslint-disable-next-line lingui/no-unlocalized-strings -- Tailwind classes
-const ACCENT = "[--ap-accent:var(--ob-accent)] [--ap-accent-fg:var(--ob-accent-strong)] [--ap-accent-soft:rgba(var(--ob-accent-rgb),0.16)]"
+const ACCENT = "[--as-fg:var(--ob-fg)] [--as-muted:var(--ob-muted)] [--as-surface:var(--ob-surface)] [--as-border:var(--ob-border)] [--as-focus:var(--ob-accent)]"
 
 /** The pick on this screen: the saved assistant (if it is in the cast), `choose` to change it, and the greeting it plays. */
 function usePicked(cast: Char[]) {
@@ -338,47 +338,9 @@ function Dots({ all, current, onPick }: { all: AssistantId[]; current: Assistant
   )
 }
 
-/** Spotlight: a list of names on the left; on the right the picked one stands in a spotlight with its name big. */
-export function SelectSpotlight({ cast, painted = false }: VariantProps & { painted?: boolean }) {
-  const { t } = useLingui()
-  const { i18n } = useLinguiRuntime()
-  const group = useId()
-  const name = useName()
-  const { current, choose, greet } = usePicked(cast)
-  const all: AssistantId[] = [...cast, "orb"]
-  const look = LOOKS[current]
-  return (
-    <div data-char={current} style={{ "--spot-accent": look.accent } as CSSProperties} className={`lab-spot-root animate-onboarding-fade-in flex h-full w-full items-stretch gap-6 px-10 py-6 ${ACCENT}`}>
-      <div className="flex w-[38%] min-w-0 flex-col justify-center">
-        <Header />
-        <div role="radiogroup" aria-label={t`Assistant`} className="mt-3 flex flex-col gap-1">
-          {all.map((id) => (
-            <Radio key={id} group={group} id={id} checked={current === id} onPick={choose} className="lab-row flex items-center gap-2.5 rounded-xl px-2 py-1" style={{ "--row-accent": LOOKS[id].accent } as CSSProperties}>
-              <span className="lab-row-art grid size-9 shrink-0 place-items-center rounded-full">{id === "orb" ? <Orb size={20} still /> : <img src={assistantArt(id, "avatar")} alt="" draggable={false} className="size-full object-contain" />}</span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[14px] font-semibold leading-tight">{name(id)}</span>
-                <span className="block truncate text-[12px] leading-tight text-[var(--ob-muted)]">{i18n._(assistantOption(id).look)}</span>
-              </span>
-            </Radio>
-          ))}
-        </div>
-      </div>
-      <div data-char={current} data-painted={(painted && current !== "orb") || undefined} className="lab-spot relative flex min-w-0 flex-1 flex-col items-center justify-end overflow-hidden rounded-[22px] px-6 pb-7">
-        <div key={`deco-${current}`} className="lab-spot-deco" />
-        {painted && current !== "orb" && <div key={`paint-${current}`} className="lab-spot-paint" style={{ backgroundImage: `url(/add-book/assistants/${current}/stage.webp)` }} />}
-        <SpotParticles key={`p-${current}`} id={current} />
-        <div className="lab-spot-cone" />
-        <div key={current} className="lab-spot-name">{name(current)}</div>
-        <div key={`vibe-${current}`} className="lab-spot-vibe">{i18n._(look.vibe)}</div>
-        <div className="relative">
-          <span className="lab-spot-floor" />
-          <div className="relative">
-            <Greeter key={current} id={current} greet={greet} size={210} bubbleClass="lab-spot-bubble" />
-          </div>
-        </div>
-      </div>
-    </div>
-  )
+/** Spotlight: the real picker (AssistantSpotlight), shown here to compare against the others. */
+function SelectSpotlight() {
+  return <AssistantSpotlight className={`animate-onboarding-fade-in h-full w-full px-10 py-6 ${ACCENT}`} header={<Header />} />
 }
 
 export const VARIANTS = [
@@ -387,6 +349,5 @@ export const VARIANTS = [
   { id: "shelf-step", name: "Step forward", Component: ShelfStep },
   { id: "select-stage", name: "Stage + arrows", Component: SelectStage },
   { id: "select-carousel", name: "Carousel", Component: SelectCarousel },
-  { id: "select-spotlight", name: "Spotlight", Component: SelectSpotlight },
-  { id: "select-spotlight-painted", name: "Spotlight painted", Component: (p: VariantProps) => <SelectSpotlight {...p} painted /> },
+  { id: "select-spotlight-painted", name: "Spotlight (real)", Component: SelectSpotlight },
 ] as const

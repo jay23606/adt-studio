@@ -7,9 +7,7 @@ import { ComingSoon, SettingsCard, SettingsHeading, SettingsLead, SettingRow } f
 import { THEME_OPTIONS, type ThemeMode, type ThemeOption } from "./options"
 import { readThemeMode, setThemeMode } from "@/lib/theme"
 import { SETTINGS_ANCHORS } from "./nav"
-import { AssistantPicker } from "@/components/wizard/auto/guided/shared/AssistantPicker/AssistantPicker"
-import { AssistantPreview } from "@/components/wizard/auto/guided/shared/AssistantPicker/AssistantPreview"
-import { useJustPicked } from "@/components/wizard/auto/guided/shared/AssistantPicker/useJustPicked"
+import { AssistantSpotlight } from "@/components/wizard/auto/guided/shared/AssistantPicker/AssistantSpotlight"
 
 const EASE = "ease-[cubic-bezier(0.23,1,0.32,1)]"
 
@@ -85,7 +83,6 @@ function ThemeCard({ th, selected, onSelect, index }: { th: ThemeOption; selecte
 export function AppearanceSection() {
   const { t } = useLingui()
   const [theme, setTheme] = useState<ThemeMode>(readThemeMode)
-  const { pick, choose } = useJustPicked()
 
   return (
     <>
@@ -120,9 +117,8 @@ export function AppearanceSection() {
       <p className="mb-3 text-[13px] text-muted-foreground">
         <Trans>Who helps you in Add Book. It helps the same way whichever you pick.</Trans>
       </p>
-      <div id={SETTINGS_ANCHORS.assistant} className="mb-6 grid scroll-mt-24 gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
-        <AssistantPreview pick={pick} />
-        <AssistantPicker label={t`Assistant`} pick={pick} onPick={choose} />
+      <div id={SETTINGS_ANCHORS.assistant} className="mb-6 scroll-mt-24">
+        <AssistantSpotlight listClassName="justify-start" stageClassName="min-h-[460px]" />
       </div>
 
       <SettingsCard>

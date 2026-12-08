@@ -4856,8 +4856,8 @@ msgstr "Suelta un .zip exportado desde ADT Studio."
 msgid "Drop a part <0>.zip</0> here, or browse"
 msgstr "Suelta una parte <0>.zip</0> aquí o examina"
 
-msgid "Drop a PDF and I'll read it. Together we pick the best settings for this book."
-msgstr "Arrastra aquí tu PDF y lo leo por ti. Juntos elegimos la mejor configuración para este libro."
+#~ msgid "Drop a PDF and I'll read it. Together we pick the best settings for this book."
+#~ msgstr "Arrastra aquí tu PDF y lo leo por ti. Juntos elegimos la mejor configuración para este libro."
 
 msgid "Drop a ZIP archive here"
 msgstr "Suelta aquí un archivo ZIP"
@@ -6924,8 +6924,8 @@ msgstr "Importado:"
 msgid "Importing..."
 msgstr "Importando..."
 
-msgid "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
-msgstr "En Agregar libro lee tu PDF contigo y te sugiere la mejor configuración. Elige el que más te guste: ayuda igual sea cual sea."
+#~ msgid "In Add Book it reads your PDF with you and suggests the best settings. Pick the one you like: it helps the same way whichever you choose."
+#~ msgstr "En Agregar libro lee tu PDF contigo y te sugiere la mejor configuración. Elige el que más te guste: ayuda igual sea cual sea."
 
 msgid "In book:"
 msgstr "En el libro:"

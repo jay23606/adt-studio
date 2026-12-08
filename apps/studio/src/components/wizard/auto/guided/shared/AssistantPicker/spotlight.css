@@ -1,0 +1,81 @@
+/* The assistant picker (onboarding "Meet your assistant" and Settings -> Appearance): a list of the
+   characters and a stage where the picked one stands in its own painted scene and greets.
+   Colours follow the app's tokens; the onboarding sets --as-* to its own. */
+.as-root { --as-fg: var(--foreground); --as-muted: var(--muted-foreground); --as-surface: var(--muted); --as-border: var(--border); --as-focus: var(--ring); color: var(--as-fg); }
+.as-row { border: 1px solid transparent; transition: background 150ms; }
+.as-row:hover { background: var(--as-surface); }
+.as-row:has(input:focus-visible) { outline: 2px solid var(--as-focus); outline-offset: 2px; border-radius: 12px; }
+/* Each character's stage wears its colours (deep, so the bubble and the character pop in
+   light and dark), with a faint pattern of its own. The colours ease from one character to the next. */
+@property --spot-a { syntax: "<color>"; inherits: true; initial-value: #1b1f2c; }
+@property --spot-b { syntax: "<color>"; inherits: true; initial-value: #262b3b; }
+@property --spot-glow { syntax: "<color>"; inherits: true; initial-value: rgba(120,150,255,.3); }
+.as-spot { --spot-name: rgba(255,255,255,.09); background: radial-gradient(90% 60% at 50% 100%, var(--spot-glow), transparent 70%), linear-gradient(var(--spot-a), var(--spot-b)); transition: --spot-a 500ms ease, --spot-b 500ms ease, --spot-glow 500ms ease; }
+.as-spot[data-char="wizard"]   { --spot-a: #10204f; --spot-b: #1d3a8a; --spot-glow: rgba(255, 214, 92, .32); }
+.as-spot[data-char="nerdy"]    { --spot-a: #0f2a1a; --spot-b: #1d5a32; --spot-glow: rgba(140, 255, 160, .3); }
+.as-spot[data-char="emo"]      { --spot-a: #1a1029; --spot-b: #3a1f5e; --spot-glow: rgba(190, 140, 255, .32); }
+.as-spot[data-char="rocker"]   { --spot-a: #2a0606; --spot-b: #7a1410; --spot-glow: rgba(255, 140, 80, .36); }
+.as-spot[data-char="singer"]   { --spot-a: #0e2240; --spot-b: #2c5a8e; --spot-glow: rgba(190, 225, 255, .4); }
+.as-spot[data-char="skater"]   { --spot-a: #1c1a4a; --spot-b: #4a3f9a; --spot-glow: rgba(255, 190, 130, .34); }
+.as-spot[data-char="painter"]  { --spot-a: #3a2a06; --spot-b: #8a6a10; --spot-glow: rgba(255, 230, 120, .38); }
+.as-spot[data-char="pirate"]   { --spot-a: #2a1606; --spot-b: #6a3a12; --spot-glow: rgba(255, 196, 92, .34); }
+.as-spot[data-char="orb"]      { --spot-a: #141a2c; --spot-b: #23304f; --spot-glow: rgba(130, 175, 255, .35); }
+.as-spot-deco { position: absolute; inset: 0; pointer-events: none; opacity: .5; }
+.as-spot[data-char="wizard"] .as-spot-deco { background-image: radial-gradient(circle, rgba(255,230,140,.7) 1.2px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.4) 1px, transparent 1.4px); background-size: 70px 60px, 43px 37px; background-position: 10px 8px, 30px 22px; mask-image: linear-gradient(#000, transparent 70%); }
+.as-spot[data-char="nerdy"] .as-spot-deco { opacity: .35; background-image: linear-gradient(rgba(160,255,180,.25) 1px, transparent 1px), linear-gradient(90deg, rgba(160,255,180,.25) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(#000, transparent 75%); }
+.as-spot[data-char="rocker"] .as-spot-deco { opacity: .3; background-image: repeating-conic-gradient(from 0deg at 50% 0%, rgba(255,120,60,.5) 0 5deg, transparent 5deg 20deg); }
+.as-spot[data-char="singer"] .as-spot-deco { opacity: .45; background-image: radial-gradient(circle, rgba(255,255,255,.8) 1.2px, transparent 1.7px), radial-gradient(circle, rgba(190,225,255,.7) 1px, transparent 1.5px); background-size: 37px 41px, 59px 53px; background-position: 6px 4px, 20px 26px; }
+.as-spot[data-char="skater"] .as-spot-deco { opacity: .25; background-image: repeating-radial-gradient(circle at 50% 120%, transparent 0 30px, rgba(255,255,255,.35) 30px 32px); }
+.as-spot[data-char="painter"] .as-spot-deco { opacity: .3; background-image: radial-gradient(circle at 20% 30%, rgba(255,107,107,.6) 0 10px, transparent 11px), radial-gradient(circle at 75% 20%, rgba(74,179,255,.6) 0 8px, transparent 9px), radial-gradient(circle at 60% 70%, rgba(126,224,126,.5) 0 9px, transparent 10px); background-size: 120px 110px; }
+.as-spot[data-char="pirate"] .as-spot-deco { opacity: .25; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 2px, transparent 2px 34px); mask-image: linear-gradient(transparent 45%, #000); }
+.as-spot[data-char="emo"] .as-spot-deco { opacity: .4; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 10px, transparent 10px 24px); }
+.as-spot-cone { position: absolute; left: 50%; top: -10%; width: 70%; height: 120%; transform: translateX(-50%); background: conic-gradient(from 160deg at 50% 0%, transparent, rgba(255,255,240,.16) 20deg, transparent 40deg); pointer-events: none; }
+.as-spot-name { position: absolute; top: 10px; inset-inline: 0; text-align: center; font-size: 56px; font-weight: 800; letter-spacing: -.03em; color: var(--spot-name); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .as-spot-name { animation: as-rise 400ms ease-out both; }
+  .as-spot-deco { animation: as-fade 600ms ease-out both; }
+}
+@keyframes as-fade { from { opacity: 0; } }
+@keyframes as-rise { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .as-spot { transition: none; } }
+/* Spotlight, customised per character: accent on the list, a personality pill, a lit floor, a tinted
+   cone and bubble edge, and floating particles in the character's style. */
+.as-root .as-row[data-checked] { background: color-mix(in oklab, var(--spot-accent) 22%, var(--as-surface)); border-color: color-mix(in oklab, var(--spot-accent) 70%, var(--as-border)); color: var(--as-fg); }
+.as-row-art { transition: background 200ms, transform 200ms; }
+.as-row:hover .as-row-art { background: color-mix(in oklab, var(--row-accent) 30%, transparent); transform: rotate(-6deg) scale(1.06); }
+.as-root .as-row[data-checked] .as-row-art { background: color-mix(in oklab, var(--spot-accent) 45%, transparent); }
+.as-spot { --spot-name: color-mix(in oklab, var(--spot-accent, #fff) 18%, transparent); }
+.as-spot-cone { background: conic-gradient(from 160deg at 50% 0%, transparent, color-mix(in oklab, var(--spot-accent, #fff) 22%, transparent) 20deg, transparent 40deg) !important; }
+.as-spot-vibe { position: absolute; top: 94px; inset-inline: 0; margin: auto; width: max-content; padding: 4px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600; color: var(--spot-accent); background: color-mix(in oklab, var(--spot-accent) 14%, transparent); border: 1px solid color-mix(in oklab, var(--spot-accent) 40%, transparent); }
+.as-spot-floor { position: absolute; left: 50%; bottom: -6px; width: 230px; height: 46px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--spot-accent) 55%, transparent), transparent); filter: blur(2px); }
+.as-spot-bubble { box-shadow: 0 0 0 2px color-mix(in oklab, var(--spot-accent) 70%, transparent), 0 10px 30px -12px rgba(0,0,0,.6) !important; }
+.as-particles { position: absolute; inset: 0; pointer-events: none; }
+.as-particle { position: absolute; transform: translate(-50%, -50%); opacity: .75; overflow: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .as-particles[data-motion="rise"] .as-particle { animation: as-p-rise 7s linear infinite, as-p-sway 3.2s ease-in-out infinite alternate; }
+  .as-particles[data-motion="fall"] .as-particle { animation: as-p-fall 9s linear infinite, as-p-sway 2.6s ease-in-out infinite alternate; }
+  .as-particles[data-motion="twinkle"] .as-particle { animation: as-p-twinkle 2.4s ease-in-out infinite, as-p-spin 9s linear infinite; }
+  .as-particles[data-motion="drift"] .as-particle { animation: as-p-drift 6s ease-in-out infinite alternate, as-p-twinkle 3.6s ease-in-out infinite; }
+  .as-spot-vibe { animation: as-rise 450ms 120ms ease-out both; }
+  .as-particles { animation: as-fade 700ms ease-out both; }
+}
+@keyframes as-p-rise { 0% { translate: 0 40px; opacity: 0; } 15% { opacity: .8; } 85% { opacity: .8; } 100% { translate: 0 -90px; opacity: 0; } }
+@keyframes as-p-fall { 0% { translate: 0 -40px; opacity: 0; rotate: -20deg; } 15% { opacity: .85; } 85% { opacity: .85; } 100% { translate: 0 90px; opacity: 0; rotate: 40deg; } }
+@keyframes as-p-sway { from { margin-left: -6px; } to { margin-left: 6px; } }
+@keyframes as-p-twinkle { 0%, 100% { opacity: .25; scale: .7; } 50% { opacity: .95; scale: 1.1; } }
+@keyframes as-p-spin { to { rotate: 360deg; } }
+@keyframes as-p-drift { from { translate: -10px 6px; } to { translate: 10px -8px; } }
+/* Spotlight painted: the character's own painted scene behind it, crossfading on each pick; a soft
+   shade at the top keeps the name and pill readable. The pattern and cone step back. */
+.as-spot-paint { position: absolute; inset: 0; background-size: cover; background-position: center 60%; pointer-events: none; }
+.as-spot-paint::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.08) 40%, transparent 60%); }
+.as-spot[data-painted] .as-spot-deco { display: none; }
+.as-spot[data-painted] .as-spot-cone { opacity: .5; }
+.as-spot[data-painted] .as-particles { opacity: .6; }
+.as-spot[data-painted] { --spot-name: rgba(255,255,255,.2); }
+.as-spot[data-painted] .as-spot-vibe { background: rgba(0,0,0,.35); backdrop-filter: blur(4px); }
+@media (prefers-reduced-motion: no-preference) {
+  .as-spot-paint { animation: as-paint-in 600ms ease-out both; }
+}
+@keyframes as-paint-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+

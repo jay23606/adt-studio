@@ -1,0 +1,91 @@
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react"
+import { useLingui } from "@lingui/react/macro"
+import { cn } from "@/lib/utils"
+import { ASSISTANT_IDS, useAssistantPrefs, type AssistantId } from "@/hooks/use-assistant-prefs"
+import { assistantArt, assistantOption } from "../assistants"
+import { LiveBuddy, SpeechBubble, useGreeting } from "../live/LiveBuddy"
+import { Orb } from "../Orb"
+import { LOOKS, SpotParticles } from "./looks"
+import { useJustPicked } from "./useJustPicked"
+import { usePreloadPoses } from "./usePreloadPoses"
+import "./spotlight.css"
+
+/** How long after the last pick the live region speaks. */
+const ANNOUNCE_MS = 600
+
+/**
+ * Pick the assistant: the characters (and the calm light) in a list, each a native radio, so the
+ * arrow keys move between them and pick; beside it a stage where the picked one stands in its own
+ * painted scene, says hello word by word and follows the pointer. Saved on this machine; every Add
+ * Book screen follows at once. The one picker for the onboarding's "Meet your assistant" step and
+ * Settings -> Appearance.
+ *
+ * A polite live region says who was picked, only after the person picks (not on load), and only
+ * once they stop (ANNOUNCE_MS after the last pick), so arrowing through the list isn't read out
+ * row by row. Colours follow the app's tokens unless the screen sets `--as-*` (the onboarding does).
+ */
+export function AssistantSpotlight({ header, footer, dense = false, className, listClassName, stageClassName }: { header?: ReactNode; footer?: ReactNode; /** Tighter rows, for a short card. */ dense?: boolean; className?: string; listClassName?: string; stageClassName?: string }) {
+  const { t, i18n } = useLingui()
+  const group = useId()
+  const [prefs] = useAssistantPrefs()
+  const { pick, choose } = useJustPicked()
+  usePreloadPoses()
+  const current = prefs.assistant
+  const greet = useGreeting(current, `${current}-${pick?.n ?? 0}`)
+  const look = LOOKS[current]
+  const name = (id: AssistantId) => i18n._(assistantOption(id).label)
+
+  const picked = pick ? name(pick.id) : null
+  const [said, setSaid] = useState("")
+  useEffect(() => {
+    if (!picked) return
+    const timer = setTimeout(() => setSaid(t`${picked} is now your assistant.`), ANNOUNCE_MS)
+    return () => clearTimeout(timer)
+  }, [picked, pick?.n, t])
+
+  const painted = current !== "orb"
+  return (
+    <div data-char={current} style={{ "--spot-accent": look.accent } as CSSProperties} className={cn("as-root flex items-stretch gap-6", className)}>
+      <div className={cn("flex w-[38%] min-w-0 flex-col justify-center", listClassName)}>
+        {header}
+        <div role="radiogroup" aria-label={t`Assistant`} className={cn("flex flex-col", dense ? "mt-2 gap-0.5" : "mt-3 gap-1")}>
+          {ASSISTANT_IDS.map((id) => (
+            <label key={id} data-checked={current === id || undefined} className={cn("as-row flex cursor-pointer items-center gap-2.5 rounded-xl px-2", dense ? "py-0.5" : "py-1")} style={{ "--row-accent": LOOKS[id].accent } as CSSProperties}>
+              <input type="radio" name={group} value={id} checked={current === id} onChange={() => choose(id)} className="sr-only" />
+              <span aria-hidden className={cn("as-row-art grid shrink-0 place-items-center rounded-full", dense ? "size-8" : "size-9")}>
+                {id === "orb" ? <Orb size={20} still /> : <img src={assistantArt(id, "avatar")} alt="" draggable={false} className="size-full object-contain" />}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[14px] font-semibold leading-tight">{name(id)}</span>
+                <span className="block truncate text-[12px] leading-tight text-[var(--as-muted)]">{i18n._(assistantOption(id).look)}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+        {footer}
+      </div>
+      <div data-char={current} data-painted={painted || undefined} className={cn("as-spot relative flex min-w-0 flex-1 flex-col items-center justify-end overflow-hidden rounded-[22px] px-6 pb-7", stageClassName)}>
+        <div key={`deco-${current}`} aria-hidden className="as-spot-deco" />
+        {painted && <div key={`paint-${current}`} aria-hidden className="as-spot-paint" style={{ backgroundImage: `url(/add-book/assistants/${current}/stage.webp)` }} />}
+        <SpotParticles key={`p-${current}`} id={current} />
+        <div aria-hidden className="as-spot-cone" />
+        <div key={current} aria-hidden className="as-spot-name">
+          {name(current)}
+        </div>
+        <div key={`vibe-${current}`} className="as-spot-vibe">
+          {i18n._(look.vibe)}
+        </div>
+        <div className="relative">
+          <span aria-hidden className="as-spot-floor" />
+          <div key={current} className="relative flex flex-col items-center gap-2">
+            <SpeechBubble words={greet.words} shown={greet.shown} tail="down" className="as-spot-bubble max-w-[300px]" />
+            <LiveBuddy id={current} size={210} phase={greet.phase} beat={greet.shown} onPoke={greet.poke} />
+          </div>
+        </div>
+      </div>
+      <p aria-live="polite" className="sr-only">
+        {said}
+      </p>
+    </div>
+  )
+}

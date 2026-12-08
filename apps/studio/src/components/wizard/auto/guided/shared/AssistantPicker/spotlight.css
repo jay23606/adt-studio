@@ -174,3 +174,9 @@
   .sb-wrap[data-shape="cloud"] .sb-puffs i:nth-child(3) { animation-delay: -1.2s; }
 }
 @keyframes sb-puff { 50% { translate: 0 -2px; } }
+/* Print-style stages (posters.tsx): flat inks on paper, so the glossy extras go — no glow, cone,
+   particles, pattern or big name; the floor is a plain ink shadow and the pill is set in the ink. */
+.as-spot[data-print] .as-spot-paint::after, .as-spot[data-print] .as-spot-cone, .as-spot[data-print] .as-particles, .as-spot[data-print] .as-spot-name { display: none; }
+.as-spot[data-print] .as-spot-floor { bottom: 0; height: 22px; width: 190px; background: rgba(0,0,0,.28); filter: none; }
+.as-spot[data-print] .as-spot-vibe { top: 18px; background: var(--ink-paper); color: var(--ink-a); border: 2px solid var(--ink-a); backdrop-filter: none; font-weight: 700; }
+.as-spot[data-print] { background: var(--ink-paper); }

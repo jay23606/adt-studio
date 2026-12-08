@@ -7,7 +7,7 @@ import { ComingSoon, SettingsCard, SettingsHeading, SettingsLead, SettingRow } f
 import { THEME_OPTIONS, type ThemeMode, type ThemeOption } from "./options"
 import { readThemeMode, setThemeMode } from "@/lib/theme"
 import { SETTINGS_ANCHORS } from "./nav"
-import { AssistantSpotlight } from "@/components/wizard/auto/guided/shared/AssistantPicker/AssistantSpotlight"
+import { AssistantPicker } from "@/components/wizard/auto/guided/shared/AssistantPicker/AssistantPicker"
 
 const EASE = "ease-[cubic-bezier(0.23,1,0.32,1)]"
 
@@ -114,11 +114,15 @@ export function AppearanceSection() {
       <div className="mb-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
         <Trans>ADT's personality</Trans>
       </div>
-      <p className="mb-3 text-[13px] text-muted-foreground">
-        <Trans>How ADT looks and talks in Add Book. It helps the same way whichever you pick.</Trans>
-      </p>
       <div id={SETTINGS_ANCHORS.assistant} className="mb-6 scroll-mt-24">
-        <AssistantSpotlight stageClassName="min-h-[320px]" />
+        <AssistantPicker
+          className="h-[440px]"
+          heading={
+            <p className="text-[13px] text-muted-foreground">
+              <Trans>How ADT looks and talks in Add Book. It helps the same way whichever you pick.</Trans>
+            </p>
+          }
+        />
       </div>
 
       <SettingsCard>

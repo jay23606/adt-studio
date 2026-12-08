@@ -3,7 +3,6 @@ import { useNavigate } from "@tanstack/react-router";
 import { OnboardingLayout } from "./OnboardingLayout";
 import { OnboardingCardBody } from "./OnboardingCardBody";
 import { ONBOARDING_STEPS } from "./steps";
-import { ASSISTANT_LAB } from "./scenes/AssistantScene";
 import {
   finishOnboardingViaBridge,
   markOnboardingCompleted,
@@ -11,8 +10,7 @@ import {
 
 export function OnboardingFlow() {
   const navigate = useNavigate();
-  // The assistant lab (dev only) opens straight on its step.
-  const [index, setIndex] = useState(() => (ASSISTANT_LAB ? ONBOARDING_STEPS.findIndex((s) => s.id === "assistant") : 0));
+  const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<"forward" | "back">("forward");
 
   const onNext = useCallback(() => {

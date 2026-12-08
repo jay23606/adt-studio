@@ -3,17 +3,17 @@ import { ASSISTANT_IDS } from "@/hooks/use-assistant-prefs"
 import { assistantArt } from "../assistants"
 import { LIVE } from "../live/face"
 
-/** What a pick shows at once: the character greeting on its painted stage. */
+/** What a pick shows at once: the greeting pose (the roster's picture), and the live face's layers. */
 function pictures(id: Exclude<(typeof ASSISTANT_IDS)[number], "orb">): string[] {
   const dir = `/add-book/assistants/${id}`
-  return [`${dir}/stage.webp`, LIVE[id] ? `${dir}/hello-face.webp` : assistantArt(id, "hello"), ...(LIVE[id]?.front ? [`${dir}/hello-front.webp`] : [])]
+  return [assistantArt(id, "hello"), ...(LIVE[id] ? [`${dir}/hello-face.webp`] : []), ...(LIVE[id]?.front ? [`${dir}/hello-front.webp`] : [])]
 }
 
 /** Set once the pictures are on their way, so they load once per page load. */
 let preloaded = false
 
 /**
- * Fetches and decodes every character's greeting and stage shortly after the picker appears, so a
+ * Fetches and decodes every character's greeting shortly after the picker appears, so a
  * pick swaps pictures without a blank frame. Waits for the browser to be idle (or a moment where
  * it can't say), and only once per page load.
  */

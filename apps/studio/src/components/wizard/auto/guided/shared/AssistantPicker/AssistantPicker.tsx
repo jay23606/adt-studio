@@ -1,16 +1,16 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { Dices, Pause, Play } from "lucide-react"
-import { useAssistantPrefs, type AssistantId } from "@/hooks/use-assistant-prefs"
-import { assistantArt, assistantOption } from "@/components/wizard/auto/guided/shared/assistants"
-import { useJustPicked } from "@/components/wizard/auto/guided/shared/AssistantPicker/useJustPicked"
-import { LOOKS } from "@/components/wizard/auto/guided/shared/AssistantPicker/looks"
-import { SpotBubble } from "@/components/wizard/auto/guided/shared/AssistantPicker/SpotBubble"
-import { LiveBuddy, useGreeting } from "@/components/wizard/auto/guided/shared/live/LiveBuddy"
-import { Orb } from "@/components/wizard/auto/guided/shared/Orb"
-import "@/components/wizard/auto/guided/shared/AssistantPicker/spotlight.css"
-import { ACCENT, type VariantProps } from "../variants"
-import "./SelectArcade.css"
+import { cn } from "@/lib/utils"
+import { ASSISTANT_IDS, useAssistantPrefs, type AssistantId } from "@/hooks/use-assistant-prefs"
+import { assistantArt, assistantOption } from "../assistants"
+import { LiveBuddy, useGreeting } from "../live/LiveBuddy"
+import { Orb } from "../Orb"
+import { LOOKS } from "./looks"
+import { SpotBubble } from "./SpotBubble"
+import { useJustPicked } from "./useJustPicked"
+import { usePreloadPoses } from "./usePreloadPoses"
+import "./picker.css"
 
 /** How long after the last pick the live region speaks. */
 const ANNOUNCE_MS = 600
@@ -39,21 +39,31 @@ function cursorPath(w: number, h: number) {
   return `M${s},${s + r} A${r},${r} 0 0 1 ${s + r},${s} L${w - s - c},${s} L${w - s},${s + c} L${w - s},${h - s - r} A${r},${r} 0 0 1 ${w - s - r},${h - s} L${s + r},${h - s} A${r},${r} 0 0 1 ${s},${h - s - r} Z`
 }
 
+/** The personalities on the roster, the calm light last. */
+const ROSTER: AssistantId[] = [...ASSISTANT_IDS.filter((id) => id !== "orb"), "orb"]
+
 /**
- * Character select, arcade cut: a card on the left with the picked one big and live and
- * its name on a slanted plate, and a 3×3 roster of clipped-corner tiles on the right (native radios).
- * A thick cursor slides to the pick; the plate stamps in and the character shakes once.
- * "Surprise me" runs the cursor across the roster before it lands.
+ * Pick ADT's personality: a card on the left with the picked one big and live (greeting, "Your ADT"
+ * over its name on a slanted plate, its vibe, Pause), and a 3×3 roster of clipped-corner tiles on the
+ * right, each a native radio, so the arrow keys move between them and pick. Saved on this machine;
+ * every Add Book screen follows at once. A thick cursor slides to the pick; the card's colour wipes
+ * in, the plate stamps in and the character shakes once. "Surprise me" runs the cursor across the
+ * roster before it lands. The one picker for the onboarding's "Meet ADT" step and Settings ->
+ * Appearance.
+ *
+ * A polite live region says the new personality only after a pick, and only once the person stops
+ * (ANNOUNCE_MS), so arrowing through the roster isn't read out tile by tile. Looping motion stops
+ * after STILL_MS; Pause stops it at once.
  */
-export function SelectArcade({ cast }: VariantProps) {
+export function AssistantPicker({ heading, footer, className }: { /** Replaces the roster's heading ("Pick ADT's personality"). */ heading?: ReactNode; /** Under the roster. */ footer?: ReactNode; className?: string }) {
   const { t, i18n } = useLingui()
   const group = useId()
   const [prefs] = useAssistantPrefs()
   const { pick, choose } = useJustPicked()
-  const saved = prefs.assistant
-  const current: AssistantId = saved === "orb" || (cast as AssistantId[]).includes(saved) ? saved : cast[0]
+  usePreloadPoses()
+  const current = prefs.assistant
   const greet = useGreeting(current, `${current}-${pick?.n ?? 0}`)
-  const all: AssistantId[] = [...cast, "orb"]
+  const all = ROSTER
   const name = (id: AssistantId) => i18n._(assistantOption(id).label)
   const accent = LOOKS[current].accent
 
@@ -131,15 +141,15 @@ export function SelectArcade({ cast }: VariantProps) {
       data-paused={paused || undefined}
       data-still={still || undefined}
       data-rolling={rolling ? true : undefined}
-      style={{ "--spot-accent": accent, "--sa4-accent": accent, "--sa4-under": fx > 0 ? tint.under : accent } as CSSProperties}
-      className={`sa4-root animate-onboarding-fade-in flex h-full w-full items-stretch gap-6 px-10 py-6 ${ACCENT}`}
+      style={{ "--ap-accent": accent, "--ap-under": fx > 0 ? tint.under : accent } as CSSProperties}
+      className={cn("ap-root flex items-stretch gap-6", className)}
     >
       {/* The picked one */}
-      <section aria-label={t`ADT's personality`} className="sa4-card relative flex w-[45%] min-w-0 flex-col items-center overflow-hidden rounded-2xl border border-[var(--ob-border)] px-5 pb-4 pt-4">
-        {fx > 0 && <span key={`wipe-${fx}`} aria-hidden className="sa4-wipe" />}
+      <section aria-label={t`ADT's personality`} className="ap-card relative flex w-[45%] min-w-0 flex-col items-center overflow-hidden rounded-2xl px-5 pb-4 pt-4">
+        {fx > 0 && <span key={`wipe-${fx}`} aria-hidden className="ap-wipe" />}
         <div className="relative flex min-h-0 w-full flex-1 flex-col items-center justify-center">
-          <SpotBubble key={greet.n} words={greet.words} shown={greet.shown} name={name(current)} look="comic" shape="rounded" className="mb-2 max-w-[290px] text-[14px]" />
-          <div key={`shake-${fx}`} className={fx > 0 ? "sa4-shake" : undefined}>
+          <SpotBubble key={greet.n} words={greet.words} shown={greet.shown} className="mb-2 max-w-[290px]" />
+          <div key={`shake-${fx}`} className={fx > 0 ? "ap-shake" : undefined}>
             {paused ? (
               <div aria-hidden className="grid size-[170px] place-items-center">
                 {current === "orb" ? <Orb size={104} still /> : <img src={assistantArt(current, "hello")} alt="" draggable={false} className="size-full object-contain" />}
@@ -150,19 +160,19 @@ export function SelectArcade({ cast }: VariantProps) {
           </div>
         </div>
         <div className="relative mt-2 flex flex-col items-center text-center">
-          <div aria-hidden className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ob-muted)]">
+          <div aria-hidden className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ap-muted)]">
             <Trans comment="Above the personality's name plate: this is your ADT, in the picked personality">Your ADT</Trans>
           </div>
-          <div key={`plate-${fx}`} className={`sa4-plate mt-1${fx > 0 ? " sa4-stamp" : ""}`}>
+          <div key={`plate-${fx}`} className={`ap-plate mt-1${fx > 0 ? " ap-stamp" : ""}`}>
             {name(current)}
           </div>
-          <div className="mt-2 text-[13px] text-[var(--ob-muted)]">{i18n._(LOOKS[current].vibe)}</div>
+          <div className="mt-2 text-[13px] text-[var(--ap-muted)]">{i18n._(LOOKS[current].vibe)}</div>
         </div>
         <button
           type="button"
           aria-pressed={paused}
           onClick={() => setPaused((p) => !p)}
-          className="sa4-btn relative mt-2 inline-flex items-center gap-1.5 self-end rounded-lg border border-[var(--ob-border-strong)] bg-[var(--ob-surface)] px-2.5 py-1 text-[12px] font-medium text-[var(--ob-fg)]"
+          className="ap-btn relative mt-2 inline-flex items-center gap-1.5 self-end rounded-lg px-2.5 py-1 text-[12px] font-medium"
         >
           {paused ? <Play className="h-3.5 w-3.5" strokeWidth={2.4} /> : <Pause className="h-3.5 w-3.5" strokeWidth={2.4} />}
           <Trans>Pause</Trans>
@@ -172,14 +182,18 @@ export function SelectArcade({ cast }: VariantProps) {
       {/* The roster */}
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="mb-3.5 flex items-center justify-between gap-3">
-          <h2 id={`${group}-label`} className="text-[20px] font-semibold tracking-[-0.01em] text-[var(--ob-fg)]">
-            <Trans>Pick ADT's personality</Trans>
-          </h2>
+          <div id={`${group}-label`} className="min-w-0">
+            {heading ?? (
+              <h2 className="text-[20px] font-semibold tracking-[-0.01em]">
+                <Trans>Pick ADT's personality</Trans>
+              </h2>
+            )}
+          </div>
           <button
             type="button"
             onClick={surprise}
             disabled={rolling !== null}
-            className="sa4-btn inline-flex items-center gap-1.5 rounded-lg border border-[var(--ob-border-strong)] bg-[var(--ob-surface)] px-3 py-1.5 text-[12.5px] font-medium text-[var(--ob-fg)] disabled:opacity-70"
+            className="ap-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12.5px] font-medium disabled:opacity-70"
           >
             <Dices className="h-4 w-4" strokeWidth={2.2} />
             <Trans>Surprise me</Trans>
@@ -197,15 +211,15 @@ export function SelectArcade({ cast }: VariantProps) {
                 }}
                 data-checked={on || undefined}
                 style={{ "--tile-accent": LOOKS[id].accent } as CSSProperties}
-                className="sa4-tile relative flex min-h-0 cursor-pointer flex-col items-center justify-end px-1.5 pb-1.5 pt-2"
+                className="ap-tile relative flex min-h-0 cursor-pointer flex-col items-center justify-end px-1.5 pb-1.5 pt-2"
               >
                 <input type="radio" name={group} value={id} checked={on} onChange={() => choose(id)} aria-label={name(id)} className="sr-only" />
-                <span aria-hidden className="sa4-tile-edge" />
-                <span aria-hidden className="sa4-tile-fill" />
+                <span aria-hidden className="ap-tile-edge" />
+                <span aria-hidden className="ap-tile-fill" />
                 <span aria-hidden className="relative grid min-h-0 w-full flex-1 place-items-center">
                   {id === "orb" ? <Orb size={44} still /> : <img src={assistantArt(id, "hello")} alt="" draggable={false} className="h-full max-h-[78px] w-full object-contain object-bottom" />}
                 </span>
-                <span aria-hidden className="sa4-tile-name relative mt-1 w-full truncate text-center text-[12px] leading-tight text-[var(--ob-fg)]">
+                <span aria-hidden className="ap-tile-name relative mt-1 w-full truncate text-center text-[12px] leading-tight text-[var(--ap-fg)]">
                   {name(id)}
                 </span>
               </label>
@@ -214,10 +228,10 @@ export function SelectArcade({ cast }: VariantProps) {
           {box && (
             <div
               aria-hidden
-              className="sa4-cursor"
+              className="ap-cursor"
               style={
                 {
-                  "--cur-frame": `color-mix(in oklab, ${LOOKS[cursorOn].accent} 72%, var(--ob-fg))`,
+                  "--cur-frame": `color-mix(in oklab, ${LOOKS[cursorOn].accent} 72%, var(--ap-fg))`,
                   width: box.w,
                   height: box.h,
                   transform: `translate(${box.x}px, ${box.y}px)`,
@@ -225,11 +239,12 @@ export function SelectArcade({ cast }: VariantProps) {
               }
             >
               <svg width={box.w} height={box.h} className="absolute inset-0 overflow-visible">
-                <path d={cursorPath(box.w, box.h)} fill="none" strokeWidth={STROKE} className="sa4-cursor-line" />
+                <path d={cursorPath(box.w, box.h)} fill="none" strokeWidth={STROKE} className="ap-cursor-line" />
               </svg>
             </div>
           )}
         </div>
+        {footer}
       </div>
       <p aria-live="polite" className="sr-only">
         {said}

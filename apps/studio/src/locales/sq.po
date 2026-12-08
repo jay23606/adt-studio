@@ -1914,6 +1914,10 @@ msgstr "Shton tabelat që i duhen. Çdo gjë që është tashmë aty lihet vetë
 msgid "Adds Universal Design for Learning guidance (plain language, keyboard + click fallback for drag, aria-live grading, no color-only feedback). Turn off to compare output without this guidance."
 msgstr "Shton udhëzime për Dizajnin Universal për të Nxënit (gjuhë e thjeshtë, alternativë me tastierë + klikim për tërheqjen, vlerësim aria-live, pa reagime vetëm me ngjyra). Çaktivizoje për të krahasuar rezultatin pa këto udhëzime."
 
+#. Above the personality's name plate: this is ADT, in the picked personality
+msgid "ADT"
+msgstr "ADT"
+
 msgid "ADT Assistant"
 msgstr "Asistenti ADT"
 
@@ -1985,6 +1989,12 @@ msgstr "Magjistari ADT"
 msgid "ADT_DEBUG=1"
 msgstr "ADT_DEBUG=1"
 
+msgid "ADT's personality"
+msgstr "Personaliteti i ADT"
+
+msgid "ADT's personality is now {picked}."
+msgstr "Personaliteti i ADT tani është {picked}."
+
 msgid "Advanced"
 msgstr "Avancuar"
 
@@ -2031,8 +2041,11 @@ msgstr "Agjent"
 msgid "Agent task failed"
 msgstr "Detyra e agjentit dështoi"
 
-msgid "Ahoy! Got a PDF? Let's find the treasure inside."
-msgstr "Ahoj! Ke një PDF? Le ta gjejmë thesarin brenda tij."
+msgid "Ahoy! ADT at yer service. Got a PDF? Let's find the treasure."
+msgstr "Ahoj! ADT në shërbimin tënd. Ke një PDF? Le të gjejmë thesarin."
+
+#~ msgid "Ahoy! Got a PDF? Let's find the treasure inside."
+#~ msgstr "Ahoj! Ke një PDF? Le ta gjejmë thesarin brenda tij."
 
 msgid "AI"
 msgstr "AI"
@@ -2466,6 +2479,15 @@ msgstr "Jeni të sigurt që dëshironi të gjeneroni vulat kohore në nivel fjal
 msgid "areas"
 msgstr "zona"
 
+msgid "Arr, chartin' page 4 of yer book!"
+msgstr "Arr, po hartoj faqen 4 të librit tënd!"
+
+msgid "Arr, I found 3 problems in the hold!"
+msgstr "Arr, gjeta 3 probleme në hambar!"
+
+msgid "Arr, yer book is ready, matey! Treasure!"
+msgstr "Arr, libri yt është gati, detar! Një thesar!"
+
 msgid "Arrange all items into one correct sequence."
 msgstr "Rendit të gjithë elementet në një varg të vetëm të saktë."
 
@@ -2814,6 +2836,9 @@ msgstr "Teksti kryesor përdor këtë font të bashkëngjitur. Ndryshoni rolin �
 
 msgid "Body text uses this font today. Attach a font below and assign it the “Body text” role to replace it in generated pages."
 msgstr "Teksti kryesor përdor këtë font sot. Bashkëngjitni një font më poshtë dhe caktojini rolin “Teksti kryesor” për ta zëvendësuar në faqet e gjeneruara."
+
+msgid "Bold"
+msgstr "I guximshëm"
 
 msgid "Bold treasure hunter"
 msgstr "Gjuetar thesaresh i guximshëm"
@@ -3359,6 +3384,12 @@ msgstr "Po kontrollohet konfigurimi juaj i ndarjes…"
 msgid "Checklist item"
 msgstr "Artikull liste kontrolli"
 
+msgid "Cheerful"
+msgstr "I gëzuar"
+
+msgid "Chill"
+msgstr "I qetë"
+
 msgid "Chill, a little moody"
 msgstr "I qetë, pak i menduar"
 
@@ -3469,6 +3500,9 @@ msgstr "Zgjidhni cilat artikuj validimi për faqe duhet të kontrollojnë rishik
 
 msgid "Choose your AI provider"
 msgstr "Zgjidhni ofruesin tuaj të IA-së"
+
+msgid "Choose your buddy"
+msgstr "Zgjidh shokun tënd"
 
 msgid "Ciências da Natureza - Ensino Fundamental"
 msgstr "Ciências da Natureza - Ensino Fundamental"
@@ -4258,6 +4292,9 @@ msgstr "Krijimi i lidhjes suaj të ndarjes"
 msgid "Creating..."
 msgstr "Po krijohet..."
 
+msgid "Creative"
+msgstr "Krijues"
+
 msgid "Creative and colourful"
 msgstr "Krijues dhe plot ngjyra"
 
@@ -4308,6 +4345,12 @@ msgstr "Prompt-i i prerjes"
 
 msgid "Crops each image to its visible bounding box."
 msgstr "Pret çdo imazh sipas kufirit të tij të dukshëm."
+
+msgid "Cruising through your pages, no rush."
+msgstr "Po rrëshqas nëpër faqet e tua, pa nxitim."
+
+msgid "Curious"
+msgstr "Kureshtar"
 
 msgid "Curious, loves the details"
 msgstr "Kurioz, i do detajet"
@@ -4791,6 +4834,9 @@ msgstr "U krye"
 
 msgid "Done reading."
 msgstr "Mbarova së lexuari."
+
+msgid "Done. Your book is ready: 12 of 12 pages."
+msgstr "U krye. Libri yt është gati: 12 nga 12 faqe."
 
 msgid "Download"
 msgstr "Shkarko"
@@ -5413,6 +5459,9 @@ msgstr "Gjithçka rirenditet në një kolonë të vetme e të lehtë."
 msgid "Everything was installed, but Cloudflare sometimes takes a minute to switch on a brand-new web address. Wait a moment and try again."
 msgstr "Gjithçka u instalua, por Cloudflare ndonjëherë merr një minutë për të aktivizuar një adresë të re interneti. Prisni një moment dhe provoni përsëri."
 
+msgid "Example book"
+msgstr "Libër shembull"
+
 msgid "Example Books"
 msgstr "Libra shembull"
 
@@ -5946,6 +5995,9 @@ msgstr "Formularë dhe kontrolle"
 msgid "Found"
 msgstr "U gjet"
 
+msgid "Found 3 problems. No biggie, dude."
+msgstr "Gjeta 3 probleme. S'ka gjë, shok."
+
 msgid "Found in the PDF's text."
 msgstr "U gjet në tekstin e PDF-së."
 
@@ -6429,26 +6481,44 @@ msgstr "Hehe, më gudulis!"
 msgid "Height"
 msgstr "Lartësia"
 
-msgid "Hello! Hand me a PDF and I'll bring it to life."
-msgstr "Përshëndetje! Më jep një PDF dhe do ta sjell në jetë."
+msgid "Hello, I'm ADT. Drop a PDF and I'll read it with you."
+msgstr "Përshëndetje, jam ADT. Lësho një PDF dhe do ta lexoj me ty."
 
-msgid "Hello. Drop a PDF and I'll read it with you."
-msgstr "Përshëndetje. Lësho një PDF dhe do ta lexoj me ty."
+#~ msgid "Hello! Hand me a PDF and I'll bring it to life."
+#~ msgstr "Përshëndetje! Më jep një PDF dhe do ta sjell në jetë."
+
+msgid "Hello! I'm ADT. Hand me a PDF and I'll bring it to life."
+msgstr "Përshëndetje! Jam ADT. Më jep një PDF dhe do t'i jap jetë."
+
+#~ msgid "Hello. Drop a PDF and I'll read it with you."
+#~ msgstr "Përshëndetje. Lësho një PDF dhe do ta lexoj me ty."
 
 msgid "Help"
 msgstr "Ndihmë"
 
-msgid "Hey. Didn't see you there. Got a PDF? I'm in."
-msgstr "Hej. S'të pashë. Ke një PDF? Jam gati."
+msgid "Helps with: reading, checking and making your book"
+msgstr "Ndihmon me: leximin, kontrollin dhe krijimin e librit tënd"
+
+#~ msgid "Hey. Didn't see you there. Got a PDF? I'm in."
+#~ msgstr "Hej. S'të pashë. Ke një PDF? Jam gati."
+
+msgid "Hey. I'm ADT. Got a PDF? I'm in."
+msgstr "Hej. Jam ADT. Ke një PDF? Jam brenda."
 
 msgid "Hi again!"
 msgstr "Përshëndetje sërish!"
 
-msgid "Hi, hi! Drop a PDF and let's make it a hit."
-msgstr "Përshëndetje! Lësho një PDF dhe le ta bëjmë hit."
+#~ msgid "Hi, hi! Drop a PDF and let's make it a hit."
+#~ msgstr "Përshëndetje! Lësho një PDF dhe le ta bëjmë hit."
 
-msgid "Hi! I'm your book wizard. Drop a PDF and I'll read it with you."
-msgstr "Përshëndetje! Jam magjistari yt i librave. Lësho një PDF dhe do ta lexoj me ty."
+msgid "Hi, hi! It's ADT! Drop a PDF and let's make it a hit."
+msgstr "Hej, hej! Jam ADT! Lësho një PDF dhe le të bëjmë një hit."
+
+msgid "Hi! I'm ADT. Drop a PDF and I'll read it with you."
+msgstr "Përshëndetje! Jam ADT. Lësho një PDF dhe do ta lexoj me ty."
+
+#~ msgid "Hi! I'm your book wizard. Drop a PDF and I'll read it with you."
+#~ msgstr "Përshëndetje! Jam magjistari yt i librave. Lësho një PDF dhe do ta lexoj me ty."
 
 msgid "Hidden because its group is hidden"
 msgstr "I fshehur sepse grupi i tij është i fshehur"
@@ -6555,6 +6625,9 @@ msgstr "Vendos kursorin mbi një cilësim për të parë si ndryshon prerja LLM,
 msgid "How activities are rendered in each section."
 msgstr "Si renderohen aktivitetet në çdo seksion."
 
+msgid "How ADT looks and talks in Add Book. It helps the same way whichever you pick."
+msgstr "Si duket dhe flet ADT te Shto libër. Ndihmon njësoj, çfarëdo që të zgjedhësh."
+
 msgid "How ADT Studio looks on this machine."
 msgstr "Si duket ADT Studio në këtë makinë."
 
@@ -6575,6 +6648,9 @@ msgstr "Si ndahet çdo faqe"
 
 msgid "How Easy Read works"
 msgstr "Si funksionon Easy Read"
+
+msgid "How it talks"
+msgstr "Si flet"
 
 msgid "How it works"
 msgstr "Si funksionon"
@@ -6644,6 +6720,21 @@ msgstr "Nuk e dallova dot nga PDF-ja. Gjendet kur lexohen faqet."
 
 msgid "I couldn't tell the book's language from the PDF, so I'll keep whatever language it's in."
 msgstr "Nuk e dallova dot gjuhën e librit nga PDF-ja, ndaj do ta mbaj në gjuhën që është."
+
+msgid "I found 3 problems, a few smudges to touch up."
+msgstr "Gjeta 3 probleme, disa njolla për t'u rregulluar."
+
+msgid "I found 3 problems."
+msgstr "Gjeta 3 probleme."
+
+msgid "I found 3 problems. Of course I did."
+msgstr "Gjeta 3 probleme. Sigurisht."
+
+msgid "I found 3 problems. We'll fix them together."
+msgstr "Gjeta 3 probleme. Do t'i rregullojmë bashkë."
+
+msgid "I found exactly 3 problems, sorted by page."
+msgstr "Gjeta saktësisht 3 probleme, të renditura sipas faqes."
 
 msgid "I know which one I want"
 msgstr "E di cilën dua"
@@ -7417,6 +7508,9 @@ msgstr "N{0}"
 msgid "L{level}"
 msgstr "N{level}"
 
+msgid "La la la, reading your pages, so cute!"
+msgstr "La la la, po lexoj faqet e tua, sa të lezetshme!"
+
 msgid "Label"
 msgstr "Etiketë"
 
@@ -7570,6 +7664,9 @@ msgstr "Lëre agjentin të zgjedhë"
 
 msgid "Let the model write descriptive chapter titles based on each section's contents. Best for storybooks or when headings are missing."
 msgstr "Lëre modelin të shkruajë tituj përshkrues kapitujsh bazuar në përmbajtjen e çdo seksioni. Më i miri për libra tregimesh ose kur titujt mungojnë."
+
+msgid "LET'S GO! Shredding through page 4!"
+msgstr "TË SHKOJMË! Po e shkatërroj faqen 4!"
 
 msgid "Let's start"
 msgstr "Le të fillojmë"
@@ -7914,6 +8011,9 @@ msgstr "Kërko përkufizime për termat kyç"
 msgid "Loop over an array"
 msgstr "Itero mbi një array"
 
+msgid "Loud"
+msgstr "I zhurmshëm"
+
 msgid "Loud, bold, all in"
 msgstr "I zhurmshëm, i guximshëm, me gjithë shpirt"
 
@@ -8094,6 +8194,9 @@ msgstr "Referenca mjekësore"
 
 msgid "Medium"
 msgstr "Mesatar"
+
+msgid "Meet ADT"
+msgstr "Njihu me ADT"
 
 msgid "Meet your assistant"
 msgstr "Njihuni me asistentin tuaj"
@@ -8339,6 +8442,9 @@ msgstr "I moderuar"
 
 msgid "Monospace"
 msgstr "Monospace"
+
+msgid "Moody"
+msgstr "I trishtë"
 
 msgid "More ({hidden})"
 msgstr "Më shumë ({hidden})"
@@ -9346,8 +9452,11 @@ msgstr "Joaktiv"
 msgid "Offset"
 msgstr "Zhvendosje"
 
-msgid "Oh, hello! I love a good PDF. Shall we study one together?"
-msgstr "Oh, përshëndetje! Më pëlqen një PDF i mirë. A studiojmë një bashkë?"
+msgid "Oh, hello! ADT here. I love a good PDF. Shall we study one?"
+msgstr "Oh, përshëndetje! ADT këtu. Më pëlqen një PDF i mirë. Ta studiojmë një?"
+
+#~ msgid "Oh, hello! I love a good PDF. Shall we study one together?"
+#~ msgstr "Oh, përshëndetje! Më pëlqen një PDF i mirë. A studiojmë një bashkë?"
 
 msgid "OK"
 msgstr "Në rregull"
@@ -9499,6 +9608,12 @@ msgstr "Mbështeten vetëm skedarë ZIP"
 
 msgid "Only ZIP files can be imported"
 msgstr "Mund të importohen vetëm skedarë ZIP"
+
+msgid "Ooh, I found 3 teeny problems!"
+msgstr "Oh, gjeta 3 probleme të vogla!"
+
+msgid "Ooh, page 4 is a feast of colour!"
+msgstr "Oh, faqja 4 është një festë ngjyrash!"
 
 msgid "Opacity"
 msgstr "Transparenca"
@@ -10013,6 +10128,15 @@ msgstr "Faqja {start} është e zgjedhur."
 msgid "Page {start} of {numPages}"
 msgstr "Faqja {start} nga {numPages}"
 
+msgid "Page 11 has no title"
+msgstr "Faqja 11 nuk ka titull"
+
+msgid "Page 7 has no alt text"
+msgstr "Faqja 7 nuk ka tekst alternativ"
+
+msgid "Page 9 text is hard to read"
+msgstr "Teksti i faqes 9 lexohet me vështirësi"
+
 msgid "Page context"
 msgstr "Konteksti i faqes"
 
@@ -10210,6 +10334,9 @@ msgstr "Paragraf"
 msgid "Parent:"
 msgstr "Prindi:"
 
+msgid "Parsing page 4: two columns, one figure."
+msgstr "Po analizoj faqen 4: dy kolona, një figurë."
+
 msgid "Part"
 msgstr "Pjesa"
 
@@ -10256,6 +10383,12 @@ msgstr "Ngjitni çelësin tuaj për të lidhur këtë ofrues."
 
 msgid "Patterns in the noise"
 msgstr "Modele në zhurmë"
+
+msgid "Pause"
+msgstr "Pauzë"
+
+msgid "Pause animations"
+msgstr "Ndalo animacionet"
 
 msgid "Payload"
 msgstr "Ngarkesa"
@@ -10367,6 +10500,9 @@ msgstr "Zgjidhni një varg nëse ju duhen vetëm disa prej tyre."
 msgid "Pick a source section. Its layout will be applied to this section while keeping this section's content and data-ids."
 msgstr "Zgjidhni një seksion burimor. Struktura e tij do të zbatohet në këtë seksion duke ruajtur përmbajtjen dhe data-id-të e këtij seksioni."
 
+msgid "Pick ADT's personality"
+msgstr "Zgjidh personalitetin e ADT"
+
 msgid "Pick another language only if you want the whole book translated into it."
 msgstr "Zgjidhni një gjuhë tjetër vetëm nëse doni që i gjithë libri të përkthehet në të."
 
@@ -10378,6 +10514,9 @@ msgstr "Zgjidhni nga libri"
 
 msgid "Pick from Book"
 msgstr "Zgjidhni nga Libri"
+
+msgid "Pick its personality. ADT helps the same way whichever you pick."
+msgstr "Zgjidh personalitetin e tij. ADT ndihmon njësoj, çfarëdo që të zgjedhësh."
 
 msgid "Pick one if it fits your book better."
 msgstr "Zgjidhni një tjetër nëse i përshtatet më mirë librit tuaj."
@@ -10508,6 +10647,9 @@ msgstr "Platforma"
 
 msgid "Play a sound"
 msgstr "Luaj një tingull"
+
+msgid "Play animations"
+msgstr "Luaj animacionet"
 
 msgid "Play video"
 msgstr "Luaj videon"
@@ -10888,6 +11030,9 @@ msgstr "Në radhë"
 msgid "Quick fill"
 msgstr "Plotësim i shpejtë"
 
+msgid "Quiet"
+msgstr "I qetë"
+
 msgid "Quiet and neutral"
 msgstr "E qetë dhe neutrale"
 
@@ -11161,14 +11306,23 @@ msgstr "Leximi dhe ushtrimet e një faqeje bëhen pjesë të veçanta, që çdo 
 msgid "Reading order"
 msgstr "Rendi i leximit"
 
+msgid "Reading page 4 of 12"
+msgstr "Po lexoj faqen 4 nga 12"
+
 msgid "Reading the archive"
 msgstr "Po lexohet arkivi"
 
 msgid "Reading well on any screen matters more than the printed look."
 msgstr "Leximi i mirë në çdo ekran ka më shumë rëndësi se pamja e shtypur."
 
+msgid "Reading your pages now."
+msgstr "Po lexoj faqet e tua tani."
+
 msgid "Reading,"
 msgstr "Lexim,"
+
+msgid "Reading. Page 4. It's fine."
+msgstr "Po lexoj. Faqja 4. Në rregull."
 
 msgid "Readium Web"
 msgstr "Readium Web"
@@ -12769,6 +12923,9 @@ msgstr "Cilësime të përgatitura për raporte, artikuj dhe udhëzues."
 msgid "Settings were saved. Review replacement again using the updated configuration and page window."
 msgstr "Cilësimet u ruajtën. Rishikoni zëvendësimin me cilësimet dhe intervalin e përditësuar të faqeve."
 
+msgid "Settling in with your lovely pages, friend."
+msgstr "Po rehatohem me faqet e tua të bukura, mik."
+
 msgid "Setup couldn't finish"
 msgstr "Vendosja nuk mund të përfundonte"
 
@@ -13702,8 +13859,11 @@ msgstr "Diell"
 #~ msgid "Sunny"
 #~ msgstr "Me diell"
 
-#~ msgid "Sweet"
-#~ msgstr "I ëmbël"
+msgid "Surprise me"
+msgstr "Më surprizo"
+
+msgid "Sweet"
+msgstr "I ëmbël"
 
 msgid "Switch languages in a tap."
 msgstr "Ndërro gjuhë me një prekje."
@@ -16177,6 +16337,9 @@ msgstr "Mirë se vini në ADT Studio"
 msgid "Welcome to the ADT Studio beta"
 msgstr "Mirë se vini në beta-n e ADT Studio"
 
+msgid "What {name} sounds like"
+msgstr "Si tingëllon {name}"
+
 msgid "What a reader sees"
 msgstr "Çfarë sheh një lexues"
 
@@ -16327,6 +16490,9 @@ msgstr "Kush u bashkua"
 msgid "Who should help you?"
 msgstr "Kush do të të ndihmojë?"
 
+msgid "WHOA! I found 3 problems! Let's crush 'em!"
+msgstr "UAU! Gjeta 3 probleme! T'i shtypim!"
+
 msgid "Whole book"
 msgstr "I gjithë libri"
 
@@ -16405,6 +16571,9 @@ msgstr "Fletore pune, libra shkollorë me ushtrime, një tregim me një kuiz në
 msgid "Workers Scripts"
 msgstr "Skriptet e Punëtorëve"
 
+msgid "Working"
+msgstr "Duke punuar"
+
 msgid "Working source: imported HTML"
 msgstr "Burimi i punës: HTML e importuar"
 
@@ -16437,8 +16606,14 @@ msgstr "Shkruani fjalinë tuaj me një shënues {0}."
 msgid "Written on version {0} of this book"
 msgstr "Shkruar në versionin {0} të këtij libri"
 
-msgid "Yeah! Let's turn your PDF up to eleven."
-msgstr "Po! Le ta ngremë PDF-në tënde në maksimum."
+msgid "Yay! Your book is ready, it's a hit!"
+msgstr "Ura! Libri yt është gati, është hit!"
+
+msgid "Yeah! ADT in the house! Let's turn your PDF up to eleven."
+msgstr "Po! ADT është këtu! Le ta ngremë PDF-në tënde në maksimum."
+
+#~ msgid "Yeah! Let's turn your PDF up to eleven."
+#~ msgstr "Po! Le ta ngremë PDF-në tënde në maksimum."
 
 msgid "Yellow, with a paint-splashed apron and a palette"
 msgstr "I verdhë, me një përparëse me bojë dhe një paletë"
@@ -16467,8 +16642,14 @@ msgstr "Po, është në rregull"
 msgid "yesterday"
 msgstr "dje"
 
-msgid "Yo! Roll in a PDF and let's ride."
-msgstr "Hej! Sill një PDF dhe le të rrotullohemi."
+msgid "Yo, ADT here. Roll in a PDF and let's ride."
+msgstr "Jo, ADT këtu. Hidh një PDF dhe le të nisemi."
+
+#~ msgid "Yo! Roll in a PDF and let's ride."
+#~ msgstr "Hej! Sill një PDF dhe le të rrotullohemi."
+
+msgid "You"
+msgstr "Ti"
 
 #. placeholder {0}: formatVersion(release.version)
 msgid "You are about to install {0}. Books or settings edited with a newer version may not work as expected. Back up your books before continuing."
@@ -16606,6 +16787,24 @@ msgstr "Libri yt"
 
 msgid "Your book is online"
 msgstr "Libri juaj është online"
+
+msgid "Your book is ready, a true masterpiece!"
+msgstr "Libri yt është gati, një kryevepër e vërtetë!"
+
+msgid "YOUR BOOK IS READY! Encore!"
+msgstr "LIBRI YT ËSHTË GATI! Edhe një herë!"
+
+msgid "Your book is ready! I'm so proud of it."
+msgstr "Libri yt është gati! Jam shumë krenar."
+
+msgid "Your book is ready."
+msgstr "Libri yt është gati."
+
+msgid "Your book is ready. I guess that's nice."
+msgstr "Libri yt është gati. Mendoj se është mirë."
+
+msgid "Your book is ready. Sweet landing."
+msgstr "Libri yt është gati. Ulje e butë."
 
 msgid "Your book was created, but the AI setup's notes couldn't be saved with it."
 msgstr "Libri juaj u krijua, por shënimet e konfigurimit me IA nuk u ruajtën dot me të."

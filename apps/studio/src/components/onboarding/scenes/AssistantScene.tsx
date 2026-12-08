@@ -26,7 +26,7 @@ export function AssistantScene(props: OnboardingStepProps) {
 }
 
 /**
- * "Meet your assistant": the same picker as Settings -> Appearance (AssistantSpotlight), where it
+ * "Meet ADT": the same picker as Settings -> Appearance (AssistantSpotlight), where it
  * can be changed later. Nothing is required: Continue keeps the classic wizard. Enter on a focused
  * row does nothing (the flow's Enter = Continue skips inputs), so arrowing through the list never
  * jumps a step.
@@ -43,8 +43,11 @@ function AssistantPickerScene(_props: OnboardingStepProps) {
             <Trans>Your assistant</Trans>
           </div>
           <h2 className="text-balance text-[26px] font-semibold leading-[1.08] tracking-[-0.02em] text-[var(--ob-fg)]">
-            <Trans>Meet your assistant</Trans>
+            <Trans>Meet ADT</Trans>
           </h2>
+          <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--ob-muted)]">
+            <Trans>Pick its personality. ADT helps the same way whichever you pick.</Trans>
+          </p>
         </>
       }
       footer={

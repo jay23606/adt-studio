@@ -65,7 +65,7 @@ export function AssistantSpotlight({ header, footer, dense = false, layout = "sh
   const [said, setSaid] = useState("")
   useEffect(() => {
     if (!picked) return
-    const timer = setTimeout(() => setSaid(t`${picked} is now your assistant.`), ANNOUNCE_MS)
+    const timer = setTimeout(() => setSaid(t`ADT's personality is now ${picked}.`), ANNOUNCE_MS)
     return () => clearTimeout(timer)
   }, [picked, pick?.n, t])
 
@@ -125,7 +125,7 @@ export function AssistantSpotlight({ header, footer, dense = false, layout = "sh
       <div data-char={current} data-layout="shelf" style={{ "--spot-accent": look.accent } as CSSProperties} className={cn("as-root flex flex-col", className)}>
         {header}
         <div className="mt-3 flex min-h-0 flex-1">{stage}</div>
-        <div role="radiogroup" aria-label={t`Assistant`} className={cn("mt-3 flex flex-col items-center", listClassName)}>
+        <div role="radiogroup" aria-label={t`ADT's personality`} className={cn("mt-3 flex flex-col items-center", listClassName)}>
           <div className="as-shelf w-full">
             <div className="flex items-end justify-around gap-1 px-3">
               {books.map((id) => (
@@ -153,7 +153,7 @@ export function AssistantSpotlight({ header, footer, dense = false, layout = "sh
     <div data-char={current} style={{ "--spot-accent": look.accent } as CSSProperties} className={cn("as-root flex items-stretch gap-6", className)}>
       <div className={cn("flex w-[38%] min-w-0 flex-col justify-center", listClassName)}>
         {header}
-        <div role="radiogroup" aria-label={t`Assistant`} className={cn("flex flex-col", dense ? "mt-2 gap-0.5" : "mt-3 gap-1")}>
+        <div role="radiogroup" aria-label={t`ADT's personality`} className={cn("flex flex-col", dense ? "mt-2 gap-0.5" : "mt-3 gap-1")}>
           {ASSISTANT_IDS.map((id) => (
             <label key={id} data-checked={current === id || undefined} className={cn("as-row flex cursor-pointer items-center gap-2.5 rounded-xl px-2", dense ? "py-0.5" : "py-1")} style={{ "--row-accent": LOOKS[id].accent } as CSSProperties}>
               <input type="radio" name={group} value={id} checked={current === id} onChange={() => choose(id)} className="sr-only" />

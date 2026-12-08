@@ -11,15 +11,15 @@ import "./live.css"
 
 /** What each character says when it arrives. */
 const GREETINGS: Record<AssistantId, MessageDescriptor> = {
-  wizard: msg`Hi! I'm your book wizard. Drop a PDF and I'll read it with you.`,
-  nerdy: msg`Oh, hello! I love a good PDF. Shall we study one together?`,
-  emo: msg`Hey. Didn't see you there. Got a PDF? I'm in.`,
-  rocker: msg`Yeah! Let's turn your PDF up to eleven.`,
-  singer: msg`Hi, hi! Drop a PDF and let's make it a hit.`,
-  skater: msg`Yo! Roll in a PDF and let's ride.`,
-  painter: msg`Hello! Hand me a PDF and I'll bring it to life.`,
-  pirate: msg`Ahoy! Got a PDF? Let's find the treasure inside.`,
-  orb: msg`Hello. Drop a PDF and I'll read it with you.`,
+  wizard: msg`Hi! I'm ADT. Drop a PDF and I'll read it with you.`,
+  nerdy: msg`Oh, hello! ADT here. I love a good PDF. Shall we study one?`,
+  emo: msg`Hey. I'm ADT. Got a PDF? I'm in.`,
+  rocker: msg`Yeah! ADT in the house! Let's turn your PDF up to eleven.`,
+  singer: msg`Hi, hi! It's ADT! Drop a PDF and let's make it a hit.`,
+  skater: msg`Yo, ADT here. Roll in a PDF and let's ride.`,
+  painter: msg`Hello! I'm ADT. Hand me a PDF and I'll bring it to life.`,
+  pirate: msg`Ahoy! ADT at yer service. Got a PDF? Let's find the treasure.`,
+  orb: msg`Hello, I'm ADT. Drop a PDF and I'll read it with you.`,
 }
 /** What it says when you poke it. */
 const GIGGLES = [msg`Hehe, that tickles!`, msg`Hi again!`, msg`Boop!`]

@@ -112,10 +112,10 @@ export function AppearanceSection() {
       </div>
 
       <div className="mb-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-        <Trans>Assistant</Trans>
+        <Trans>ADT's personality</Trans>
       </div>
       <p className="mb-3 text-[13px] text-muted-foreground">
-        <Trans>Who helps you in Add Book. It helps the same way whichever you pick.</Trans>
+        <Trans>How ADT looks and talks in Add Book. It helps the same way whichever you pick.</Trans>
       </p>
       <div id={SETTINGS_ANCHORS.assistant} className="mb-6 scroll-mt-24">
         <AssistantSpotlight stageClassName="min-h-[320px]" />

@@ -62,7 +62,7 @@ export function SelectArcade({ cast }: VariantProps) {
   const [said, setSaid] = useState("")
   useEffect(() => {
     if (!picked) return
-    const timer = setTimeout(() => setSaid(t`${picked} is now your assistant.`), ANNOUNCE_MS)
+    const timer = setTimeout(() => setSaid(t`ADT's personality is now ${picked}.`), ANNOUNCE_MS)
     return () => clearTimeout(timer)
   }, [picked, pick?.n, t])
 
@@ -135,7 +135,7 @@ export function SelectArcade({ cast }: VariantProps) {
       className={`sa4-root animate-onboarding-fade-in flex h-full w-full items-stretch gap-6 px-10 py-6 ${ACCENT}`}
     >
       {/* The picked one */}
-      <section aria-label={t`Your pick`} className="sa4-card relative flex w-[45%] min-w-0 flex-col items-center overflow-hidden rounded-2xl border border-[var(--ob-border)] px-5 pb-4 pt-4">
+      <section aria-label={t`ADT's personality`} className="sa4-card relative flex w-[45%] min-w-0 flex-col items-center overflow-hidden rounded-2xl border border-[var(--ob-border)] px-5 pb-4 pt-4">
         {fx > 0 && <span key={`wipe-${fx}`} aria-hidden className="sa4-wipe" />}
         <div className="relative flex min-h-0 w-full flex-1 flex-col items-center justify-center">
           <SpotBubble key={greet.n} words={greet.words} shown={greet.shown} name={name(current)} look="comic" shape="rounded" className="mb-2 max-w-[290px] text-[14px]" />
@@ -150,7 +150,10 @@ export function SelectArcade({ cast }: VariantProps) {
           </div>
         </div>
         <div className="relative mt-2 flex flex-col items-center text-center">
-          <div key={`plate-${fx}`} className={`sa4-plate${fx > 0 ? " sa4-stamp" : ""}`}>
+          <div aria-hidden className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ob-muted)]">
+            <Trans comment="Above the personality's name plate: this is ADT, in the picked personality">ADT</Trans>
+          </div>
+          <div key={`plate-${fx}`} className={`sa4-plate mt-1${fx > 0 ? " sa4-stamp" : ""}`}>
             {name(current)}
           </div>
           <div className="mt-2 text-[13px] text-[var(--ob-muted)]">{i18n._(LOOKS[current].vibe)}</div>
@@ -170,7 +173,7 @@ export function SelectArcade({ cast }: VariantProps) {
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="mb-3.5 flex items-center justify-between gap-3">
           <h2 id={`${group}-label`} className="text-[20px] font-semibold tracking-[-0.01em] text-[var(--ob-fg)]">
-            <Trans>Choose your buddy</Trans>
+            <Trans>Pick ADT's personality</Trans>
           </h2>
           <button
             type="button"
